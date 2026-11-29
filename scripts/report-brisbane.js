@@ -5,22 +5,27 @@
   const report = document.getElementById('report');
   const sections = ['today', 'foundations', 'reforms', 'projects', 'games', 'funding', 'conclusions'];
   // Paragraphs per chapter (blank-line separated) that the figure positions in render() assume (Q85).
-  const paragraphCounts = [4, 16, 13, 7, 5, 3, 3];
+  const paragraphCounts = [4, 16, 13, 11, 5, 3, 3];
+  // Q132 5-1: bus 432 dropped; M1 (index 0) is in chapter 3, the three railways in chapter 4.
+  // The third field is the pressure each line mainly answers (Q132 item 8).
   const routes = [
     [['南向 Busway · Metro M1', 'South East Busway · Metro M1'], [
-      ['Eight Mile Plains', 'open'], ['Cultural Centre', 'open'], ['Roma Street Busway']]],
+      ['Eight Mile Plains', 'open'], ['Cultural Centre', 'open'], ['Roma Street Busway']],
+      ['離峰變密；尖峰班距不變（第 3 章）', 'More off-peak services; peak frequency unchanged (Chapter 3)']],
     [['市中心跨河鐵路', 'Cross River Rail'], [
       ['Dutton Park', 'works'], ['Boggo Road', 'works'], ['Woolloongabba', 'works'],
-      ['Albert Street', 'works'], ['Roma Street', 'works'], ['Bowen Hills']]],
+      ['Albert Street', 'works'], ['Roma Street', 'works'], ['Bowen Hills']],
+      ['尖峰進城：市中心第二條過河鐵路', 'Peak trips into the city: a second rail river crossing in the city centre']],
     [['南向鐵路', 'Southern rail corridor'], [
       ['Kuraby', 'upgrade'], ['Loganlea', 'upgrade'], ['Beenleigh', 'open'],
-      ['Pimpama', 'open'], ['Hope Island', 'open'], ['Varsity Lakes']]],
+      ['Pimpama', 'open'], ['Hope Island', 'open'], ['Varsity Lakes']],
+      ['尖峰進城、外圍：快車和站站停分開跑，經過 Logan', 'Peak trips and the outskirts: express and all-stops trains run separately, through Logan']],
     [['陽光海岸 · The Wave', 'Sunshine Coast · The Wave'], [
       ['Beerwah', 'planned'], ['Caloundra', 'planned'], ['Birtinya', 'planned', ['轉乘類 Metro 公車', 'Transfer to Metro-style bus']],
-      ['Sunshine Coast Airport']]],
-    [['西區公車 432', 'Western bus route 432'], [
-      ['Indooroopilly Shopping Centre', 'open'], ['UQ St Lucia']]]
+      ['Sunshine Coast Airport']],
+      ['外圍：Caloundra 接上鐵路', 'The outskirts: Caloundra joins the rail network']]
   ];
+  const railways = [1, 2, 3];
   const funding = [
     ['Cross River Rail', ['交付局、Queensland Rail 等；資本預算含私人融資', 'Delivery authority, Queensland Rail and others; capital budget includes private financing'], '0003', '0004'],
     ['Logan and Gold Coast Faster Rail', ['聯邦與州各半', 'Federal and state governments, equal shares'], '0014', '0017'],
@@ -110,15 +115,16 @@
   }
 
   function corridorMap(t) {
-    const corridors = window.BRISBANE_CORRIDORS;
+    // The data file still holds bus 432 as a fifth entry; it is no longer drawn (Q132 5-1).
+    const corridors = window.BRISBANE_CORRIDORS.slice(0, routes.length);
     const boundaries = window.BRISBANE_LGA_BOUNDARIES;
-    const localities = window.BRISBANE_ROUTE_LOCALITIES;
-    const corridorIds = ["m1", "cross-river", "southern-rail", "the-wave", "432"];
+    const localities = window.BRISBANE_ROUTE_LOCALITIES.slice(0, routes.length);
+    const corridorIds = ["m1", "cross-river", "southern-rail", "the-wave"];
     const figure = node('figure', null, { class: 'corridor-map', id: 'corridor-map' });
-    figure.append(node('h3', t(['五條走廊地圖', 'Map of the five corridors'])));
+    figure.append(node('h3', t(['三條鐵路在哪裡', 'Where the three railways run'])));
     figure.append(node('p', t([
-      'M1、432 公車和南向鐵路都有車可搭，南向鐵路部分路段同時在擴建。跨河鐵路正在施工，The Wave 仍在規劃。',
-      'M1, bus 432 and southern rail services are operating. Part of the southern rail corridor is also being upgraded. Cross River Rail is under construction and The Wave is planned.'
+      '跨河鐵路正在施工；南向鐵路有車可搭，部分路段同時在擴建；The Wave 仍在規劃。淡色線是第 3 章已上路的 M1。',
+      'Cross River Rail is under construction; southern rail services are running while part of the corridor is upgraded; The Wave is planned. The pale line is the M1 from Chapter 3, already running.'
     ])));
     const controls = node('div', null, { class: 'map-controls', role: 'group', 'aria-label': t(['選擇走廊', 'Select a corridor']) });
     const canvas = node('canvas', null, { role: 'img', 'aria-describedby': 'corridor-map-summary' });
@@ -141,8 +147,7 @@
       ['Eight Mile Plains → Mount Gravatt → South Brisbane → 市中心', 'Eight Mile Plains → Mount Gravatt → South Brisbane → city centre'],
       ['Dutton Park → Woolloongabba → Brisbane River → 市中心 → Bowen Hills', 'Dutton Park → Woolloongabba → Brisbane River → city centre → Bowen Hills'],
       ['Kuraby → Loganlea → Beenleigh → 黃金海岸；四線化範圍為 Kuraby 至 Beenleigh。', 'Kuraby → Loganlea → Beenleigh → Gold Coast. The upgrade from two tracks to four covers Kuraby to Beenleigh.'],
-      ['Beerwah 接既有鐵路往布里斯本。規劃新線經 Caloundra 到 Birtinya，再轉公車經 Mountain Creek、Maroochydore 到機場。', 'Beerwah connects to the existing railway towards Brisbane. The planned line runs via Caloundra to Birtinya, where passengers would change to a bus via Mountain Creek and Maroochydore to the airport.'],
-      ['Indooroopilly → St Lucia 昆士蘭大學，顯示報告通勤案例路段。', 'Indooroopilly → University of Queensland at St Lucia, showing the section used in the report’s journey example.']
+      ['Beerwah 接既有鐵路往布里斯本。規劃新線經 Caloundra 到 Birtinya，再轉公車經 Mountain Creek、Maroochydore 到機場。', 'Beerwah connects to the existing railway towards Brisbane. The planned line runs via Caloundra to Birtinya, where passengers would change to a bus via Mountain Creek and Maroochydore to the airport.']
     ];
     const places = [
       ['Sunshine Coast', 152.87, -26.70], ['Moreton Bay', 152.86, -27.15],
@@ -153,7 +158,7 @@
     const routeAreas = [
       ['布里斯本市', 'Brisbane City'], ['布里斯本市', 'Brisbane City'],
       ['布里斯本市 → Logan → 黃金海岸市', 'Brisbane City → Logan → Gold Coast City'],
-      ['陽光海岸區', 'Sunshine Coast Region'], ['布里斯本市', 'Brisbane City']
+      ['陽光海岸區', 'Sunshine Coast Region']
     ];
     const buttons = [];
     let selected = -1;
@@ -244,7 +249,8 @@
       corridors.forEach((route, index) => {
         if (index === selected) return;
         for (const [state, coords] of route.segments) {
-          const stroke = selected < 0 ? color('--chart-1') : color('--color-border');
+          // The M1 (index 0) is chapter 3's reform, drawn pale on the overview (Q132 5-2).
+          const stroke = selected < 0 && index > 0 ? color('--chart-1') : color('--color-border');
           line(coords, stroke, state === 'works' ? 4 : 2, routeDash(state, index));
         }
       });
@@ -318,9 +324,9 @@
       selected = index;
       buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index + 1)));
       const description = index < 0
-        ? t(['從陽光海岸經布里斯本到黃金海岸。點選走廊看主要區域。', 'From the Sunshine Coast via Brisbane to the Gold Coast. Select a corridor to zoom in.'])
+        ? t(['從陽光海岸經布里斯本到黃金海岸。點選路線看主要區域。', 'From the Sunshine Coast via Brisbane to the Gold Coast. Select a line to zoom in.'])
         : t(labels[index]) + ' ' + t(['經過行政區：', 'Council areas: ']) + t(routeAreas[index]);
-      canvas.setAttribute('aria-label', index < 0 ? t(['五條走廊總覽地圖', 'Map of the five corridors']) : t(routes[index][0]));
+      canvas.setAttribute('aria-label', index < 0 ? t(['三條鐵路與 M1 總覽地圖', 'Map of the three railways and the M1']) : t(routes[index][0]));
       summary.textContent = description;
       localitySummary.replaceChildren();
       if (index >= 0) {
@@ -334,7 +340,7 @@
       draw();
     }
 
-    const names = [t(['五條走廊總覽', 'Overview of the five corridors']), ...routes.map(([name]) => t(name))];
+    const names = [t(['總覽', 'Overview']), ...routes.map(([name]) => t(name))];
     names.forEach((name, i) => {
       const button = node('button', name, { type: 'button' });
       button.addEventListener('click', () => select(i - 1));
@@ -346,14 +352,17 @@
     return { figure, draw };
   }
 
-  function schematic(t) {
+  // `which` picks rows of `routes`: chapter 3 shows the M1 alone, chapter 4 the three railways
+  // with the pressure each mainly answers (Q132 5-2, item 8).
+  function schematic(t, which, title, withPressure) {
     const figure = node('figure');
-    figure.append(node('h3', t(['五條走廊的主要站點', 'Key stops on the five corridors'])));
+    figure.append(node('h3', t(title)));
     figure.append(node('figcaption', t(routeLegend) + ' ' + t(['只列主要節點，非等比例。', 'Selected stops, schematic only.']), { class: 'figure-note' }));
     const status = { open: ['已營運', 'Operating'], works: ['新線施工中', 'New line under construction'], upgrade: ['營運中，沿線有擴建', 'Operating with upgrade works'], planned: ['規劃中', 'Planned'] };
-    for (const [name, stops] of routes) {
+    for (const [name, stops, pressure] of which.map((i) => routes[i])) {
       const row = node('div', null, { class: 'route' });
       row.append(node('strong', t(name)));
+      if (withPressure) row.append(node('p', t(pressure), { class: 'figure-note' }));
       const list = node('ol', null, { role: 'list' });
       for (const [label, state, transfer] of stops) {
         const stop = node('li', null, state ? { 'data-state': state } : {});
@@ -642,7 +651,8 @@
     const at = (period) => n10.findIndex((row) => row.period === period);
     const zh = t([true, false]);
     const chart = charts.build({
-      title: t(['東南昆士蘭全路網每週搭乘人次（每半年平均，萬人次）', 'Weekly passenger trips on the South East Queensland network (half-year average, millions)']),
+      // Q132 item 2: the title states what the reader should see.
+      title: t(['票價試辦後，全路網每週搭乘人次多了一成四（每半年平均，萬人次）', 'After the fare trial began, weekly trips across the network rose by 14% (half-year average, millions)']),
       type: 'line',
       data: {
         categories: n10.map((row) => {
@@ -694,7 +704,7 @@
   function hourlyChart(charts, t) {
     const n3 = data.figures.n3;
     const chart = charts.build({
-      title: t(['Eight Mile Plains 往市區主線逐時班次（表定）', 'Hourly inbound trunk services at Eight Mile Plains (scheduled)']),
+      title: t(['M1 離峰從每小時 4 班變 12 班，早尖峰都是 12 班（Eight Mile Plains 往市區，表定）', 'M1 off-peak went from 4 services an hour to 12; the morning peak stayed at 12 (Eight Mile Plains inbound, scheduled)']),
       type: 'line',
       data: {
         categories: n3.hours.map((hour) => String(hour).padStart(2, '0') + t([' 時', ':00'])),
@@ -710,6 +720,72 @@
       'Inbound trunk services (old 111 / M1). In the morning peak, both years have 12 services in the hour starting at 7 am and 12 in the hour starting at 8 am; the increase is mainly at other times. Route 555 also serves the stop and is not shown (7 am: 5 to 4 services; 8 am: 4 to 4). Scheduled timetable for one sampled Wednesday in each year, not operating records. [C-21]'
     ])));
     return chart;
+  }
+
+  // Q132 observation units: the title states the finding, the note holds how to read it and its limits.
+  // Chapter 3, peak: same inbound frequency, capacity of the old 111 unknown.
+  function peakTable(t) {
+    const figure = table(t(['早上 7、8 點，舊 111 和 M1 都是每小時 12 班', 'At 7 and 8 am, the old 111 and the M1 both ran 12 services an hour']),
+      [t(['路線（抽查日）', 'Route (sample day)']), t(['早上 7、8 點每小時班次', 'Services an hour, 7 and 8 am']),
+        t(['每輛舒適載客', 'Comfortable capacity per vehicle']), t(['每小時名額', 'Places an hour'])],
+      [[t(['舊 111（2025-05-14 週三）', 'Old 111 (Wed 14 May 2025)']), '12', t(['沒有公開資料', 'Not published']), t(['算不出', 'Cannot be calculated'])],
+        [t(['M1（2026-10-21 週三）', 'M1 (Wed 21 Oct 2026)']), '12', t(['150 人', '150']), t(['約 1,800', 'About 1,800'])]]);
+    figure.append(inline(node('figcaption', null, { class: 'figure-note' }), t([
+      'Eight Mile Plains 往市區的主線，表定班次，各抽查一個週三。M1 每輛 150 人是官方的舒適載客，車長 24.4 公尺，市府說約是一般公車的兩倍長。同站另有 555，未計入（07 時 5 班變 4 班）。〔C-21〕',
+      'Inbound trunk services at Eight Mile Plains, scheduled timetable, one sampled Wednesday each. The M1’s 150 per vehicle is the official comfortable capacity; vehicles are 24.4 metres long, which the council says is about twice a standard bus. Route 555 also serves the stop and is not counted (7 am: 5 services to 4). [C-21]'
+    ])));
+    return figure;
+  }
+
+  // Chapter 4, peak: the inner-city bottleneck Cross River Rail answers (C-41), without the
+  // disputed 2017 demand forecasts (S-182).
+  function crossRiverTable(t) {
+    const figure = table(t(['11 條火車線擠進市中心兩個路段，跨河鐵路加一條過河路線', 'Eleven train lines squeeze into two city-centre sections; Cross River Rail adds a second river crossing']),
+      [t(['項目', 'Item']), t(['現在', 'Now']), t(['跨河鐵路完工後（官方預期）', 'With Cross River Rail (official expectation)'])],
+      [[t(['市中心的過河鐵路', 'Rail crossings of the river in the city centre']), t(['1 條（Merivale Bridge）', 'One (Merivale Bridge)']), t(['2 條', 'Two'])],
+        [t(['匯入市中心的線', 'Lines feeding the city centre']), t(['西南 5 條、北邊 6 條，併入兩個路段', 'Five from the south-west and six from the north merge into two sections']),
+          t(['新增四座地下站', 'Four new underground stations'])],
+        [t(['上限（每方向）', 'Limit (each direction)']), t(['Merivale Bridge 路段尖峰每小時 24 列', '24 trains an hour in the peak through the Merivale Bridge section']),
+          t(['新路段多達 24 列（未說明時段）', 'Up to 24 trains on the new line (no time period stated)'])],
+        [t(['開始載客', 'First passengers']), '—', t(['2029 年（估計）', '2029 (estimate)'])]]);
+    figure.append(inline(node('figcaption', null, { class: 'figure-note' }), t([
+      '「現在」出自州政府 2017 年的跨河鐵路商業個案第 3 章。同一份商業個案的需求預測，Infrastructure Australia 2017 年評為偏高（乘客成長比過去十年實際快 7 倍），所以這裡不用預測。完工後的 24 列出自交付局網站，沒有說明是每小時或尖峰，不能和 Merivale Bridge 的每小時 24 列相加。〔C-06、C-23、C-41〕',
+      '“Now” is from Chapter 3 of the state government’s 2017 Cross River Rail business case. Infrastructure Australia judged that business case’s demand forecasts too high in 2017 (patronage growing 7 times faster than in the previous decade), so no forecasts are used here. The 24 trains for the new line are from the delivery authority’s website, which does not say whether this is per hour or in the peak, so it cannot be added to Merivale Bridge’s 24 an hour. [C-06, C-23, C-41]'
+    ])));
+    return figure;
+  }
+
+  // Chapter 4, peak and outskirts: Logan and Gold Coast Faster Rail before and after (C-23).
+  function loganTable(t) {
+    const figure = table(t(['Logan 線：快車和站站停共用兩條軌道，四線化後分開跑', 'Logan line: express and all-stops trains share two tracks; with four tracks they run separately']),
+      [t(['項目', 'Item']), t(['改建前', 'Before']), t(['四線化後（官方預期）', 'After quadruplication (official expectation)'])],
+      [[t(['Kuraby 至 Beenleigh 的軌道', 'Tracks, Kuraby to Beenleigh']), t(['2 條，快車和站站停共用', 'Two, shared by express and all-stops trains']), t(['4 條，兩種車分開跑', 'Four, with the two kinds of service separated'])],
+        [t(['每小時上限', 'Limit an hour']), t(['最多 12 列', 'Up to 12 trains']), t(['未公布', 'Not published'])],
+        [t(['尖峰', 'Peak']), t(['疫情前快車到 Altandi 已只剩站位', 'Before the pandemic, express trains were standing room only by Altandi']),
+          t(['預期每 5 分鐘一班、隨到隨搭（未指明車站）', 'Turn-up-and-go every 5 minutes expected (stations not specified)'])],
+        [t(['估計交付', 'Estimated delivery']), '—', t(['2031 年', '2031'])]]);
+    figure.append(inline(node('figcaption', null, { class: 'figure-note' }), t([
+      'Infrastructure Australia 2022 年評估的商業個案；每 5 分鐘一班是營運模擬的乘客候車體驗，沒有改建後的軌道上限，所以運能增加多少算不出。交付年份取審計署列出的 2031 年。現在早上八點到 Loganlea，等 4 分鐘搭 08:04 的車，08:44 到 Central（抽查日表定）；完工後停站與班表仍要重新核對。〔C-09、C-23〕',
+      'Business case evaluated by Infrastructure Australia in 2022; every 5 minutes is the passenger waiting experience from operational modelling, and no post-upgrade track limit is given, so the added capacity cannot be calculated. The delivery year is the 2031 listed by the Queensland Audit Office. Today, arriving at Loganlea at 8 am means a 4-minute wait for the 08:04, reaching Central at 08:44 (sampled timetable); stopping patterns and timetables will need checking again after completion. [C-09, C-23]'
+    ])));
+    return figure;
+  }
+
+  // Chapter 7 (Q132 item 3): the three pressures, now and once the projects are finished.
+  function pressureTable(t) {
+    const figure = table(t(['三項壓力：現在與完工後', 'The three pressures: now and once the projects are finished']),
+      [t(['壓力', 'Pressure']), t(['現在（第 3 章）', 'Now (Chapter 3)']), t(['完工後（第 4 章，官方預期）', 'Once finished (Chapter 4, official expectations)'])],
+      [[t(['尖峰進城擠', 'Crowded peak trips into the city']), t(['M1 班距沒變，多載多少算不出；Garden City 直達變少', 'M1 frequency unchanged, added capacity unknown; fewer direct services from Garden City']),
+        t(['跨河鐵路（2029）、Logan 線四線化（2031）增加鐵路容量；能多載多少算不出', 'Cross River Rail (2029) and four tracks on the Logan line (2031) add rail capacity; how much more they carry cannot be calculated'])],
+        [t(['離峰班次少', 'Sparse off-peak services']), t(['M1 走廊每小時 4 班變 12 班，只限這條走廊', 'M1 corridor went from 4 services an hour to 12, on this corridor only']),
+          t(['沒有查到離峰班次規劃', 'No off-peak service plans found'])],
+        [t(['人口往外圍長', 'Population growing on the outskirts']), t(['兩項改革都沒有專門處理', 'Neither reform is aimed at the outskirts']),
+          t(['Logan 線擴建、Caloundra 接上鐵路；Ipswich 在查核範圍內沒有鐵路擴建', 'Logan line expanded and Caloundra joins the rail network; no rail extension for Ipswich within the scope checked'])]]);
+    figure.append(inline(node('figcaption', null, { class: 'figure-note' }), t([
+      '年份是審計署列出、由交付機構提供的估計。工程清單依挑選規則選出，「沒有」只代表查核範圍內沒有。〔C-21、C-22、C-23、C-30、C-42〕',
+      'Years are estimated delivery years provided by the delivery agencies and listed by the Queensland Audit Office. The project list follows the selection rules, so “none” means none within the scope checked. [C-21, C-22, C-23, C-30, C-42]'
+    ])));
+    return figure;
   }
 
   // F8 and F9, chapter 6 (Q59): 億澳幣 in Chinese, A$ million in English, at the source's precision.
@@ -847,16 +923,35 @@
           9: () => [crowdingChart(charts, t)],
           13: () => [trainFrequencyTable(t)] // 2.4, after the network-wide paragraph (Q127)
         },
-        // Chapter 3 opens with the five corridors that chapters 3 and 4 examine (Q121).
+        // Chapter 3 (Q132 item 6): what changed and demand, then peak, off-peak, outskirts.
+        // Each figure comes first and the paragraph after it says what it shows (item 2).
         2: {
-          1: () => [map.figure, schematic(t)],
-          5: () => [weeklyTripsChart(charts, t)],
-          8: () => [hourlyChart(charts, t)],
-          11: () => [comparisonChart(charts,
-            t(['上車刷卡次數', 'Card taps at boarding']), '',
+          2: () => [schematic(t, [0], ['M1：從 Eight Mile Plains 沿公車專用道進市中心', 'M1: from Eight Mile Plains along the busway into the city centre']),
+            weeklyTripsChart(charts, t)],
+          3: () => [comparisonChart(charts,
+            t(['兩個五月，M1 走廊上車刷卡紀錄從 19.4 萬增至 38.3 萬筆', 'Card taps at boarding on the M1 corridor, two Mays: 194,000 to 383,000']), '',
             [['111 + 160 · 2025-05', 193986], ['M1 · 2026-05', 382655]],
             t(['只計 go card 和感應銀行卡。轉乘一次就多一筆紀錄，同期路網也有調整。這不代表搭車的人加倍，也無法區分新乘客和原本乘客搭得更多。兩個月份都在 50 分票價常態化之後；上車紀錄也無法看出有多少人從開車改搭。〔C-04〕',
-              'Go card and contactless bank cards only. Each transfer adds another record, and the network changed at the same time. This does not mean the number of people travelling doubled, and the data cannot separate new passengers from existing passengers travelling more. Both months fall after 50-cent fares became permanent; boarding records also cannot show how many people switched from driving. [C-04]']))]
+              'Go card and contactless bank cards only. Each transfer adds another record, and the network changed at the same time. This does not mean the number of people travelling doubled, and the data cannot separate new passengers from existing passengers travelling more. Both months fall after 50-cent fares became permanent; boarding records also cannot show how many people switched from driving. [C-04]']))],
+          5: () => [peakTable(t)],
+          6: () => [comparisonChart(charts,
+            t(['Garden City 直達市區的班次，從 149 班減為 93 班', 'Direct services from Garden City to the city fell from 149 to 93']), '',
+            [[t(['2025-05-14 週三', 'Wed 14 May 2025']), 149], [t(['2026-10-21 週三', 'Wed 21 Oct 2026']), 93]],
+            t(['從 Garden City 車廠站牌（MacGregor St，兩個站牌）直達 Cultural Centre 的全天表定班次，2026 年只剩 150 路。原本搭 160 的人，有些可能要到 Upper Mt Gravatt 轉搭 M1；沒有轉乘紀錄可以確認。〔C-22〕',
+              'All-day scheduled direct services from the Garden City depot stops (MacGregor St, two stops) to Cultural Centre; in 2026 only route 150 remains. Some former 160 passengers may need to transfer to the M1 at Upper Mt Gravatt; there are no transfer records to confirm this. [C-22]']))],
+          8: () => [hourlyChart(charts, t)]
+        },
+        // Chapter 4 opens with the map of its three railways, the M1 drawn pale (Q132 5-2).
+        3: {
+          1: () => [map.figure, schematic(t, railways,
+            ['三條鐵路的主要站點，與各自主要回應的壓力', 'Key stops on the three railways, and the pressure each mainly answers'], true)],
+          2: () => [crossRiverTable(t)],
+          3: () => [loganTable(t)],
+          7: () => [comparisonChart(charts,
+            t(['The Wave：2046 年陽光海岸的旅次中，私人車輛的比例有沒有鐵路幾乎一樣', 'The Wave: in 2046 the private vehicle share of Sunshine Coast trips is almost the same with or without the railway']), '%',
+            [[t(['沒有這條鐵路', 'Without the railway']), 87.7], [t(['有到 Maroochydore 的整條鐵路', 'With the full railway to Maroochydore']), 87.3]],
+            t(['2024 年商業個案的需求模型，模擬的是從 Beerwah 到 Maroochydore 的整條鐵路；現在的規劃改為鐵路到 Birtinya，再接往機場的 Metro 式服務，所以只能當參考。比例是陽光海岸產生的旅次中，私人車輛（開車或搭車）佔的比例。同一份商業個案說，大眾運輸分擔率只從 1.4% 升到 1.9%。〔C-23〕',
+              'The demand model in the 2024 business case simulated a full railway from Beerwah to Maroochydore; the current plan has changed to rail to Birtinya followed by a Metro-style service to the airport, so these figures are for reference only. The share is private vehicles (as driver or passenger) among trips produced on the Sunshine Coast. The same business case says the public transport mode share rises only from 1.4% to 1.9%. [C-23]']))]
         },
         4: { 3: () => [milestones(t)] },
         5: {
@@ -871,19 +966,12 @@
               ['州預算所列，涵蓋東南昆士蘭一般公共交通營運。〔C-11〕',
                 'State budget figures covering general public transport operations in South East Queensland. [C-11]'])
           ]
-        }
+        },
+        6: { 1: () => [pressureTable(t)] }
       }[i] || {};
       const paragraphs = chapter.body.split('\n\n');
       if (paragraphs.length !== paragraphCounts[i]) {
         console.error('Chapter ' + (i + 1) + ' has ' + paragraphs.length + ' paragraphs; figure positions assume ' + paragraphCounts[i] + '.');
-      }
-      if (i === 3) {
-        // Q89: the projects in chapter 4 are on the corridor map (chapter 3 since Q121).
-        const pointer = node('p');
-        pointer.append(t(['這幾項工程的位置，見第 3 章的', 'The ']),
-          link(t(['走廊地圖', 'corridor map']), '#corridor-map'),
-          t(['。', ' in Chapter 3 shows where these projects are.']));
-        section.append(pointer);
       }
       let subheadings = 0;
       const number = () => (i + 1) + '.' + (++subheadings) + ' ';

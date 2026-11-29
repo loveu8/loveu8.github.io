@@ -37,6 +37,7 @@ figure { margin: var(--space-lg) 0; }
 .route li[data-state="upgrade"]::before { border-top: 4px dashed var(--chart-3); }
 .route li[data-state="planned"]::before { border-top-style: dotted; }
 .route strong { display: block; }
+.route > .figure-note { margin: var(--space-xs) 0 0; }
 .report-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .report-table th, .report-table td { text-align: start; vertical-align: top; border-bottom: 1px solid var(--color-border); padding: var(--space-sm); }
 .report-table thead { background: var(--color-surface-soft); }
