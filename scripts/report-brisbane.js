@@ -5,7 +5,7 @@
   const report = document.getElementById('report');
   const sections = ['today', 'foundations', 'reforms', 'projects', 'games', 'funding', 'conclusions'];
   // Paragraphs per chapter (blank-line separated) that the figure positions in render() assume (Q85).
-  const paragraphCounts = [5, 12, 13, 11, 5, 3, 3];
+  const paragraphCounts = [5, 12, 13, 11, 6, 5, 3];
   // Q132 5-1: bus 432 dropped; M1 (index 0) is in chapter 3, the three railways in chapter 4.
   // The third field is the pressure each line mainly answers (Q132 item 8).
   const routes = [
@@ -434,10 +434,33 @@
     section.append(node('h3', t(['主要里程碑（2024–2032）', 'Key milestones, 2024–2032'])),
       ReportCore.renderTimeline(items, (field) => field));
     section.append(inline(node('p', null, { class: 'figure-note' }), t([
-      '工程年份是審計署列出、由交付機構提供的估計，沒有區分完工或開始營運；跨河鐵路的首批載客另見交付局說法。〔C-03、C-04、C-06、C-07、C-26〕',
-      'Project years are estimated delivery years provided by the delivery agencies and listed by the Queensland Audit Office, without distinguishing completion from the start of operations; for Cross River Rail’s first passenger services, see the delivery authority’s statement. [C-03, C-04, C-06, C-07, C-26]'
+      '工程年份是審計署列出、由交付機構提供的估計，沒有區分完工或開始營運；跨河鐵路的首批載客另見交付局說法。G:link 二期的前例不畫進時間軸：它接上 Helensvale 火車站，啟用前公告預定 2017 年 12 月 18 日開始載客、比原定提前，運動會期間的州政府聲明也確認在 2018 年 4 月運動會前開始服務；總經費 4.2 億澳幣，規模遠小於這次的鐵路。〔C-03、C-04、C-06、C-07、C-25、C-26〕',
+      'Project years are estimated delivery years provided by the delivery agencies and listed by the Queensland Audit Office, without distinguishing completion from the start of operations; for Cross River Rail’s first passenger services, see the delivery authority’s statement. The G:link Stage 2 precedent is not on the timeline: it connects to Helensvale station; the pre-opening announcement scheduled passenger services from 18 December 2017, ahead of the original timeline, and a state statement during the Games confirmed service began before the April 2018 Games; it cost A$420 million in total, far smaller than the rail projects now. [C-03, C-04, C-06, C-07, C-25, C-26]'
     ])));
     return section;
+  }
+
+  // Chapter 5 (Q133 item 2): GIICA's forecast Games-time daily demand in three corridors (C-24).
+  // Demand only: there is no capacity figure on the same basis, so none is drawn.
+  function gamesDemandChart(charts, t) {
+    const rows = [
+      [['布里斯本東區', 'Brisbane east'], 5.1],
+      [['黃金海岸（鐵路）', 'Gold Coast (rail)'], 19.3],
+      [['陽光海岸', 'Sunshine Coast'], 12.6]
+    ];
+    const chart = charts.build({
+      title: t(['GIICA：三處的奧運每日需求都超過現有運能（萬人次）', 'GIICA: Games-time daily demand exceeds existing capacity in all three corridors']),
+      type: 'bar',
+      data: rows.map(([label, wan]) => ({
+        label: t(label), value: wan,
+        display: t([wan.toFixed(1) + ' 萬', Math.round(wan * 10).toLocaleString('en-US') + ',000'])
+      }))
+    });
+    chart.append(inline(node('p', null, { class: 'figure-note' }), t([
+      'GIICA 100 天審查報告的預測，不是實測。三處比較的對象不同：東區和陽光海岸比的是現有公車運能，黃金海岸比的是現有鐵路容量；報告沒有同口徑的運能數字，所以只畫需求。申辦目標是前往場館的旅次九成以上靠大眾運輸、步行或自行車；平時布里斯本市區的全部旅次中，搭大眾運輸的約 8–10%。兩者範圍和方式都不同，不能直接比較，也推不出有多少平時開車的人需要改搭。〔C-24〕',
+      'Forecasts from GIICA’s 100-day review, not measurements. The comparisons differ: the eastern corridor and the Sunshine Coast are compared with current bus capacity, the Gold Coast with existing rail capacity; the report gives no capacity figures on the same basis, so only demand is drawn. The bid target is for at least 90% of trips to venues to be by public transport, walking or cycling; on a normal day about 8–10% of all trips in Brisbane’s urban area are by public transport. The two cover different trips and modes, cannot be compared directly, and do not show how many people who usually drive would need to switch. [C-24]'
+    ])));
+    return chart;
   }
 
   // N1, chapter 2 (Q63): growth rate and people added, highest rate first, 11-LGA total last.
@@ -888,8 +911,8 @@
     const figure = table(t(['八項工程與政策的財源', 'Funding for eight projects and policies']),
       [t(['項目', 'Item']), t(['出資者', 'Funders']), t(['金額與用途', 'Amount and scope']), t(['支出或付款（截至日）', 'Expenditure or payments (as at the date shown)'])], rows);
     figure.append(inline(node('figcaption', null, { class: 'figure-note' }), t([
-      '跨河鐵路全案連同相關工程估計約 190.41 億，其中隧道與地下站的設計、興建與維護約 124 億；新列車計畫 95 億含興建與 20 年營運維護。表中兩案都用資本預算，跨河鐵路採審計摘要的約 98 億（細表 98.25 億）。Metro 開通準備與新版公車路網有共同項目。點金額可開啟來源。〔C-13、C-31〕',
-      'Cross River Rail’s whole project, together with associated works, is estimated at about A$19.041 billion, of which about A$12.4 billion is for the design, construction and maintenance of the tunnels and underground stations; the Queensland Train Manufacturing Program’s A$9.5 billion includes construction and 20 years of operations and maintenance. The table uses capital budgets for both. For Cross River Rail it uses the audit summary figure of about A$9.8 billion; the detailed audit table gives A$9.825 billion. Metro launch preparation and the new bus network share some work. Select an amount to open its source. [C-13, C-31]'
+      '跨河鐵路全案連同相關工程估計約 190.41 億，其中隧道與地下站的設計、興建與維護約 124 億；新列車計畫 95 億含興建與 20 年營運維護。表中兩案都用資本預算，跨河鐵路採審計摘要的約 98 億（細表 98.25 億）。Metro 開通準備與新版公車路網有共同項目。部分工程總額已含未來營運維護：審計署列出跨河鐵路 2024 年 12 月主體成本 106 億中，含 26 億未來營運與維護（未寫涵蓋幾年）；這些是併在工程總額裡的估計，不是逐年、逐線的營運費。點金額可開啟來源。〔C-13、C-31〕',
+      'Cross River Rail’s whole project, together with associated works, is estimated at about A$19.041 billion, of which about A$12.4 billion is for the design, construction and maintenance of the tunnels and underground stations; the Queensland Train Manufacturing Program’s A$9.5 billion includes construction and 20 years of operations and maintenance. The table uses capital budgets for both. For Cross River Rail it uses the audit summary figure of about A$9.8 billion; the detailed audit table gives A$9.825 billion. Metro launch preparation and the new bus network share some work. Some project totals already include future operations and maintenance: the Queensland Audit Office lists Cross River Rail’s core project cost in December 2024 as A$10.6 billion, including A$2.6 billion for future operations and maintenance (without stating how many years it covers); these are estimates folded into project totals, not year-by-year or line-by-line operating costs. Select an amount to open its source. [C-13, C-31]'
     ])));
     return figure;
   }
@@ -998,19 +1021,19 @@
             t(['2024 年商業個案的需求模型，模擬的是從 Beerwah 到 Maroochydore 的整條鐵路；現在的規劃改為鐵路到 Birtinya，再接往機場的 Metro 式服務，所以只能當參考。比例是陽光海岸產生的旅次中，私人車輛（開車或搭車）佔的比例。同一份商業個案說，大眾運輸分擔率只從 1.4% 升到 1.9%。〔C-23〕',
               'The demand model in the 2024 business case simulated a full railway from Beerwah to Maroochydore; the current plan has changed to rail to Birtinya followed by a Metro-style service to the airport, so these figures are for reference only. The share is private vehicles (as driver or passenger) among trips produced on the Sunshine Coast. The same business case says the public transport mode share rises only from 1.4% to 1.9%. [C-23]']))]
         },
-        4: { 3: () => [milestones(t)] },
+        // Chapter 5 (Q133 item 2): Games demand first, then the timeline against 2032.
+        4: { 0: () => [gamesDemandChart(charts, t)], 2: () => [milestones(t)] },
+        // Chapter 6 (Q133 item 2): funding table, then subsidy and fare revenue as separate units.
         5: {
           0: () => [finance(t, lang)],
-          1: () => [
-            moneyChart(charts, t, lang, ['昆士蘭交通部帳列票收（億澳幣）', 'TMR departmental fare revenue (A$ million)'],
-              [['2023–24', '0044'], ['2024–25', '0045'], ['2025–26', '0076']],
-              ['部門帳列票收，範圍與東南昆士蘭營運補助不同。期間 50 分票價先試辦再常態實施。〔C-11〕',
-                'Departmental fare revenue, with different coverage from the South East Queensland operating subsidy. 50-cent fares were first trialled and then made permanent during this period. [C-11]']),
-            moneyChart(charts, t, lang, ['東南昆士蘭一般公共交通補助（億澳幣）', 'General SEQ public transport subsidy (A$ million)'],
-              [[['2025–26 估計實支', '2025–26 estimated actual'], '0053'], [['2026–27 預算', '2026–27 budget'], '0054']],
-              ['州預算所列，涵蓋東南昆士蘭一般公共交通營運。〔C-11〕',
-                'State budget figures covering general public transport operations in South East Queensland. [C-11]'])
-          ]
+          1: () => [moneyChart(charts, t, lang, ['營運補助一年將近 30 億澳幣，還在增加（億澳幣）', 'The operating subsidy is close to A$3 billion a year and rising (A$ million)'],
+            [[['2025–26 估計實支', '2025–26 estimated actual'], '0053'], [['2026–27 預算', '2026–27 budget'], '0054']],
+            ['州預算所列，涵蓋東南昆士蘭一般公共交通營運：2025–26 年估計約 27.87 億，2026–27 年預算約 29.46 億。〔C-11〕',
+              'State budget figures covering general public transport operations in South East Queensland: about A$2.787 billion estimated for 2025–26 and about A$2.946 billion budgeted for 2026–27. [C-11]'])],
+          2: () => [moneyChart(charts, t, lang, ['50 分票價實施後，部門帳列票收少了約七成（億澳幣）', 'Since 50-cent fares, departmental fare revenue has fallen by about 70% (A$ million)'],
+            [['2023–24', '0044'], ['2024–25', '0045'], ['2025–26', '0076']],
+            ['部門帳列票收，範圍與東南昆士蘭營運補助不同。期間 50 分票價先試辦再常態實施；州預算另列常態 50 分票價五年合計 15.22 億。〔C-11〕',
+              'Departmental fare revenue, with different coverage from the South East Queensland operating subsidy. 50-cent fares were first trialled and then made permanent during this period; the state budget separately lists A$1.522 billion over five years for permanent 50-cent fares. [C-11]'])]
         },
         6: { 1: () => [pressureTable(t)] }
       }[i] || {};
