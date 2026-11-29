@@ -5,7 +5,7 @@
   const report = document.getElementById('report');
   const sections = ['today', 'foundations', 'reforms', 'projects', 'games', 'funding', 'conclusions'];
   // Paragraphs per chapter (blank-line separated) that the figure positions in render() assume (Q85).
-  const paragraphCounts = [4, 16, 13, 11, 5, 3, 3];
+  const paragraphCounts = [4, 12, 13, 11, 5, 3, 3];
   // Q132 5-1: bus 432 dropped; M1 (index 0) is in chapter 3, the three railways in chapter 4.
   // The third field is the pressure each line mainly answers (Q132 item 8).
   const routes = [
@@ -448,15 +448,58 @@
       display: row.pct.toFixed(1) + '% · +' + row.change.toLocaleString('en-US')
     }));
     const chart = charts.build({
-      title: t(['人口增幅與增加人數（2020→2025）', 'Population growth and people added, 2020→2025']),
+      title: t(['人口增幅最高的在外圍：Ipswich 和 Logan（2020→2025）', 'Population is growing fastest on the outskirts: Ipswich and Logan (2020→2025)']),
       type: 'bar', data: rows,
       labelsAboveWhenNarrow: true // Q91: on phones the long values left 10–28px bars
     });
     chart.append(inline(node('p', null, { class: 'figure-note' }), t([
-      '2020 年 6 月到 2025 年 6 月的估計常住人口。比例最高的在外圍，增加人數最多的是 Brisbane 市。2025 年為初步數字。〔C-01、C-27〕',
-      'Estimated resident population, June 2020 to June 2025. The highest growth rates are on the outskirts, and Brisbane City added the most people. 2025 figures are preliminary. [C-01, C-27]'
+      '2020 年 6 月到 2025 年 6 月的估計常住人口，11 個地方政府由約 360 萬增至 401 萬。比例最高的在外圍，增加人數最多的是 Brisbane 市。2025 年為初步數字。統計局列出 2024–25 年全州成長率最高的 Ripley、Morayfield、Greenbank–North Maclean，分別在 Ipswich、Moreton Bay 和 Logan 的外圍。昆士蘭政府統計處 2025 年版中推估，2031 年約 442 萬人（低、高推估 432 萬到 453 萬）；2021 到 2046 年 Ipswich 約從 23 萬增至 48 萬，Brisbane 市增約三分之一。〔C-01、C-16、C-27〕',
+      'Estimated resident population, June 2020 to June 2025; the 11 local government areas rose from about 3.60 million to 4.01 million. The highest growth rates are on the outskirts, and Brisbane City added the most people. 2025 figures are preliminary. The areas with the highest growth rate in the state in 2024–25 listed by the Australian Bureau of Statistics, Ripley, Morayfield and Greenbank–North Maclean, are on the outskirts of Ipswich, Moreton Bay and Logan. The Queensland Government Statistician’s Office 2025 edition projects about 4.42 million people by 2031 in the medium series (low and high series 4.32 to 4.53 million); from 2021 to 2046 Ipswich grows from about 230,000 to 480,000, and Brisbane City by about a third. [C-01, C-16, C-27]'
     ])));
     return chart;
+  }
+
+  // N12, chapter 2 (Q133): where people work, top five SA2s, 2021 Census (C-28).
+  function jobsChart(charts, t) {
+    const n12 = data.figures.n12;
+    const chart = charts.build({
+      title: t(['工作最集中在市中心：前五個地區有四個在市中心周邊（2021 年普查）', 'Jobs are most concentrated in the inner city: four of the top five areas surround it (2021 Census)']),
+      type: 'bar',
+      data: n12.areas.map((a) => ({
+        label: a.name.replace(' - ', '–'), value: a.pct,
+        display: a.pct.toFixed(1) + '% · ' + a.employed.toLocaleString('en-US')
+      })),
+      labelsAboveWhenNarrow: true
+    });
+    chart.append(inline(node('p', null, { class: 'figure-note' }), t([
+      '工作地點在大布里斯本的 ' + n12.total.toLocaleString('en-US') + ' 名就業者中，各地區（統計局 SA2）所佔比例與人數。除了 Rocklea–Acacia Ridge，其餘四區在市中心周邊，合計約 19.4%。只涵蓋大布里斯本統計區，不含黃金海岸，陽光海岸只含 Bribie Island 一小塊；普查日在疫情期間。〔C-28〕',
+      'Share and number of the ' + n12.total.toLocaleString('en-US') + ' people working in Greater Brisbane, by ABS SA2 area. Apart from Rocklea–Acacia Ridge, the four areas surround the inner city and together hold about 19.4%. Covers only the Greater Brisbane statistical area, which excludes the Gold Coast and includes only a small part of the Sunshine Coast on Bribie Island; Census day fell during the pandemic. [C-28]'
+    ])));
+    return chart;
+  }
+
+  // Chapter 2 (Q133): how today's network came about, as a short timeline (C-15).
+  function networkHistory(t) {
+    const events = [
+      ['1996', ['黃金海岸鐵路陸續開通', 'Gold Coast railway opens in stages'],
+        ['1998 年延伸到 Robina；時任總理 Keating 1992 年說黃金海岸到布里斯本一帶的發展缺少合適的大眾運輸。', 'Reached Robina in 1998; in 1992 then Prime Minister Keating said the Gold Coast–Brisbane region had developed without appropriate public transport.']],
+      ['2001-04', ['South East Busway 一般營運', 'South East Busway begins regular services'],
+        ['部長當時說，Eight Mile Plains 尖峰進城最長要一小時，走專用道約 18 分鐘。', 'The minister said a peak trip from Eight Mile Plains to the city could take up to an hour, against about 18 minutes on the busway.']],
+      ['2001-05', ['Airtrain 通車', 'Airtrain opens'], ['連接機場、市區與黃金海岸。', 'Linking the airport, the city and the Gold Coast.']],
+      ['2013', ['鐵路延伸到 Springfield', 'Rail reaches Springfield']],
+      ['2016', ['鐵路延伸到 Redcliffe 半島', 'Rail reaches the Redcliffe Peninsula']]
+    ];
+    const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const section = node('div');
+    section.append(node('h3', t(['現在的路網，是過去三十年一段段加上的', 'Today’s network was added piece by piece over thirty years'])),
+      ReportCore.renderTimeline(events.map(([date, title, body]) => ({
+        date, title: escape(t(title)), body: body ? escape(t(body)) : ''
+      })), (field) => field));
+    section.append(inline(node('p', null, { class: 'figure-note' }), t([
+      '開通日期多為部長聲明或營運商自述；Springfield 線查不到官方說明的建設目的。2001 年的 18 分鐘是部長說法，2026 年 M1 表定 22 分鐘是站到站時間，算法不同，不能拿來說變快或變慢。〔C-08、C-15〕',
+      'Opening dates are mostly from ministerial statements or operators’ own accounts; no official purpose was found for the Springfield line. The 18 minutes in 2001 is a minister’s statement, while the M1’s scheduled 22 minutes in 2026 is a stop-to-stop time; they are measured differently and cannot show whether the trip became faster or slower. [C-08, C-15]'
+    ])));
+    return section;
   }
 
   // N2, chapter 2 (Q64, Q88): shares of people who travelled to work, 2016 Census.
@@ -472,7 +515,7 @@
       segments: parts.map(([key, label, colorVar]) => ({ label: t(label), value: row[key], colorVar }))
     }));
     const chart = charts.build({
-      title: t(['2016 年普查：怎麼去上班', 'How people travelled to work, 2016 Census']),
+      title: t(['2016 年普查：約八成只開車或搭車去上班', '2016 Census: about eight in ten went to work by car only']),
       type: 'stacked',
       data: {
         percent: true, unit: t(['人', 'people']), groups,
@@ -480,8 +523,8 @@
       }
     });
     chart.append(inline(node('p', null, { class: 'figure-note' }), t([
-      '2016 年普查（疫情前），只計普查當天有出門上班的人，柱頂為人數。大眾運輸只計原表可辨識的組合，其餘未拆分的多種方式組合歸入其他。2021 年普查日在疫情期間，在家工作佔全部就業者的比例從 5% 升到 17%，所以只畫 2016 年。〔C-17〕',
-      '2016 Census (before the pandemic), counting only people who travelled to work on Census day; the number above each column is that count. Public transport counts only the combinations identifiable in the original table; other combinations of several modes that the table does not split are grouped as other. Census day in 2021 fell during the pandemic, and the share of all employed people working from home rose from 5% to 17%, so the chart shows 2016 only. [C-17]'
+      '2016 年普查（疫情前），只計普查當天有出門上班的人，柱頂為人數。大眾運輸只計原表可辨識的組合，其餘未拆分的多種方式組合歸入其他。2021 年普查日在疫情期間，在家工作佔全部就業者的比例從 5% 升到 17%，所以只畫 2016 年；2026 年普查的上班方式預計 2027 年 10 月發布。登記的乘用車每千人從 591 輛增至 607 輛（2020→2025），登記數不等於每天開車的人數。道路是背景，留到下一篇：TMR 績效簡報顯示 2022/23 州管道路抽樣路段每 10 公里早尖峰比前四年平均多 30 秒、晚尖峰多 39 秒（基準含疫情年份）；2022 年旅運調查的大眾運輸分擔率比 2017–2019 年低 1.9 個百分點，平均通勤時間卻短 9.8%；汽車會員組織 RACQ 的倡議文章說，2025 年尖峰七成以上主要路段比 2019 年慢。〔C-17、C-18、C-19、C-20、C-32〕',
+      '2016 Census (before the pandemic), counting only people who travelled to work on Census day; the number above each column is that count. Public transport counts only the combinations identifiable in the original table; other combinations of several modes that the table does not split are grouped as other. Census day in 2021 fell during the pandemic, and the share of all employed people working from home rose from 5% to 17%, so the chart shows 2016 only; travel to work from the 2026 Census is expected in October 2027. Registered passenger cars per 1,000 people rose from 591 to 607 (2020→2025); registrations are not the number of people driving each day. Roads are background, left to the next report: a TMR performance snapshot shows travel time per 10 km on sampled state-controlled roads in 2022/23 was 30 seconds longer in the morning peak and 39 seconds longer in the afternoon peak than the previous four-year average (a baseline that includes pandemic years); the 2022 travel survey found the public transport mode share 1.9 percentage points lower than in 2017–2019, while average commuting time was 9.8% shorter; an advocacy article by RACQ, a motoring member organisation, says more than 70% of key road sections were slower in the 2025 peak than in 2019. [C-17, C-18, C-19, C-20, C-32]'
     ])));
     return chart;
   }
@@ -587,13 +630,13 @@
       return [t([line + ' 線（' + row.station + '）', line + ' (' + row.station + ')']),
         cell(row.peak), cell(row.day), cell(row.evening), cell(row.saturday)];
     });
-    const figure = table(t(['往市區的火車，每小時幾班', 'Inbound trains per hour']),
+    const figure = table(t(['尖峰一過，多數火車線每小時只剩 2 班', 'After the peak, most train lines drop to 2 trains an hour']),
       [t(['火車線（量測站）', 'Line (measuring station)']), t(['平日 7–9 點', 'Weekdays 7–9 am']),
         t(['平日 10–15 點', 'Weekdays 10 am–3 pm']), t(['平日 19–22 點', 'Weekdays 7–10 pm']),
         t(['週六 10–15 點', 'Saturday 10 am–3 pm'])], rows);
     figure.append(inline(node('figcaption', null, { class: 'figure-note' }), t([
-      '數字越大班次越密；每小時 2 班約 30 分鐘一班，標底色加粗的是不到每小時 1 班。2026 年 10 月的表定時刻表，抽查 10 月 21 日（週三）與 24 日（週六），沒有週日；表定班次不等於實際開出。每條線只量一個站：從市區出發、只有這條線停的第一站，所以只算這條線自己的班次。依平日早上的班次由多到少排列。〔C-39〕',
-      'Higher numbers mean more frequent trains; 2 an hour is about one every 30 minutes, and cells in bold with a shaded background are below 1 an hour. October 2026 timetable, sampled on 21 October (Wednesday) and 24 October (Saturday); Sunday is not covered, and scheduled services are not the same as services actually run. Each line is measured at one station, the first one out from the city served only by that line, so only that line’s own trains are counted. Ordered by weekday morning frequency, highest first. [C-39]'
+      '數字越大班次越密；每小時 2 班約 30 分鐘一班，標底色加粗的是不到每小時 1 班。2026 年 10 月的表定時刻表，抽查 10 月 21 日（週三）與 24 日（週六），沒有週日；表定班次不等於實際開出。每條線只量一個站：從市區出發、只有這條線停的第一站，所以只算這條線自己的班次。依平日早上的班次由多到少排列。以 Doomben 線的 Clayfield 為例：抽查的週三與週六 10–15 點，往市區直達最長分別隔 30 和 60 分鐘，附近另有 300、322 公車；已查的鐵路工程沒有公布這一站的週末增班。準點率是全網數字：2026 年 6 月全天班次履行率 99.84%（依官方做法排除風災等無法控制的事件），不能代表個別車站的候車。〔C-02、C-12、C-14、C-39〕',
+      'Higher numbers mean more frequent trains; 2 an hour is about one every 30 minutes, and cells in bold with a shaded background are below 1 an hour. October 2026 timetable, sampled on 21 October (Wednesday) and 24 October (Saturday); Sunday is not covered, and scheduled services are not the same as services actually run. Each line is measured at one station, the first one out from the city served only by that line, so only that line’s own trains are counted. Ordered by weekday morning frequency, highest first. Take Clayfield on the Doomben line: on the sampled Wednesday and Saturday between 10 am and 3 pm, the longest gaps between direct inbound trains were 30 and 60 minutes, and buses 300 and 322 run nearby; the rail projects checked have announced no weekend service increase for this station. Punctuality is a network-wide figure: in June 2026, 99.84% of scheduled services were delivered across the day (adjusted, as the official method does, to exclude events such as storms that are beyond control), which does not represent waiting at individual stations. [C-02, C-12, C-14, C-39]'
     ])));
     return figure;
   }
@@ -605,7 +648,7 @@
     const n5 = data.figures.n5;
     const at = (year) => n5.years.indexOf(year);
     const chart = charts.build({
-      title: t(['每年大眾運輸搭乘次數（百萬人次）', 'Public transport trips a year (millions)']),
+      title: t(['每年搭乘次數：2024–25 年度才回到疫情前（百萬人次）', 'Trips a year only returned to pre-pandemic levels in 2024–25 (millions)']),
       type: 'line',
       data: {
         categories: n5.years,
@@ -628,7 +671,7 @@
     const n4 = data.figures.n4;
     const at = (year) => n4.years.indexOf(year);
     const chart = charts.build({
-      title: t(['每人每年搭乘大眾運輸次數', 'Public transport trips per person a year']),
+      title: t(['除以人口後，每人每年搭乘次數仍比疫情前少約一成', 'Per person, trips a year are still about one-tenth below pre-pandemic levels']),
       type: 'line',
       data: {
         categories: n4.years,
@@ -638,8 +681,8 @@
       }
     });
     chart.append(inline(node('p', null, { class: 'figure-note' }), t([
-      'Translink 東南昆士蘭全路網的年度搭乘次數（一人一次單向移動），除以 11 個地方政府的年中估計常住人口；兩者範圍接近但不相同。年度是 7 月到隔年 6 月，灰底是受疫情影響的年度。2025–26 年度的人口要到 2027 年才公布，所以這一年留空。搭乘次數增加不代表班次和座位夠用。〔C-33〕',
-      'Annual passenger trips on the whole Translink network in South East Queensland (one person making one one-way journey), divided by the mid-year estimated resident population of the 11 local government areas; the two areas are close but not identical. Years run from July to June, and the shaded years were affected by the pandemic. Population for 2025–26 will not be published until 2027, so that year is left blank. More trips do not mean that services and seats are sufficient. [C-33]'
+      'Translink 東南昆士蘭全路網的年度搭乘次數（一人一次單向移動），除以 11 個地方政府的年中估計常住人口；兩者範圍接近但不相同。年度是 7 月到隔年 6 月，灰底是受疫情影響的年度。2025–26 年度的人口要到 2027 年才公布，所以這一年留空。疫情前每人每年約 53 到 55 次，表示搭乘次數跟著人口增加；2021–22 年度最低 30.7 次；2024–25 年度有 50 分票價先試辦、再常態化。搭乘次數增加不代表班次和座位夠用。〔C-33〕',
+      'Annual passenger trips on the whole Translink network in South East Queensland (one person making one one-way journey), divided by the mid-year estimated resident population of the 11 local government areas; the two areas are close but not identical. Years run from July to June, and the shaded years were affected by the pandemic. Population for 2025–26 will not be published until 2027, so that year is left blank. Before the pandemic each person made about 53 to 55 trips a year, meaning trips grew in step with the population; the low was 30.7 in 2021–22; 50-cent fares were trialled and then made permanent during 2024–25. More trips do not mean that services and seats are sufficient. [C-33]'
     ])));
     return chart;
   }
@@ -688,14 +731,14 @@
     };
     const chart = charts.build({
       // Plain-language title with the data date (Q126): readers took 0% to mean no seats.
-      title: t(['平日早上 7–9 點進城，各火車線預測車上擁擠的比例（2025 年 6 月）', 'Weekdays 7–9 am inbound: share forecast as crowded, by train line (June 2025)']),
+      title: t(['平日早上進城，從外圍來的線最擠：各火車線 7–9 點預測擁擠的比例（2025 年 6 月）', 'Lines from the outskirts are the most crowded: share forecast as crowded, weekdays 7–9 am inbound (June 2025)']),
       type: 'bar',
       data: data.figures.n9.map((row) => ({ label: name(row.line), value: row.limited, display: row.limited.toFixed(1) + '%' })),
       labelsAboveWhenNarrow: true // on phones "Ipswich/Rosewood" was clipped at the left edge
     });
     chart.append(inline(node('p', null, { class: 'figure-note' }), t([
-      '比例越高越擠；0% 表示這段時間各站都預測有空位。Translink 服務空位預測（Service Capacity Tracker）把每條線、每一站、每 15 分鐘車上擠不擠分成三級：可能有空位、還有一些空位、空間有限（可能要站）；比例是週一到週五 7:00–8:45 各站各時段中，預測為「空間有限」的比例。開放資料 2025-06-06 更新，早於 Metro 上路；官方沒有公開預測根據哪段期間的搭乘資料，也沒有公開各級門檻。單位是「站 × 15 分鐘」，不是班次或人數；沒有班次的時段也算一格，比例可能偏低。〔C-37〕',
-      'The higher the share, the more crowded; 0% means every stop in this period is forecast to have space. Translink’s Service Capacity Tracker rates how crowded trains will be for every line, stop and 15-minute period in three levels: space available, some space available, and limited space (you may have to stand). The share is the proportion of stop-and-period cells from 7:00 to 8:45 on weekdays forecast as “limited space”. The open data were last updated on 6 June 2025, before Metro started; Translink does not publish the period of travel data behind the forecasts or the thresholds for each level. The unit is stop × 15 minutes, not services or passengers; periods without a service also count as a cell, so the shares may be understated. [C-37]'
+      '比例越高越擠；0% 表示這段時間各站都預測有空位。Translink 服務空位預測（Service Capacity Tracker）把每條線、每一站、每 15 分鐘車上擠不擠分成三級：可能有空位、還有一些空位、空間有限（可能要站）；比例是週一到週五 7:00–8:45 各站各時段中，預測為「空間有限」的比例。開放資料 2025-06-06 更新，早於 Metro 上路；官方沒有公開預測根據哪段期間的搭乘資料，也沒有公開各級門檻。單位是「站 × 15 分鐘」，不是班次或人數；沒有班次的時段也算一格，比例可能偏低。7:30 前後最擠，9 點以後沒有。只能看出哪裡擠，看不出比以前擠了多少。〔C-37〕',
+      'The higher the share, the more crowded; 0% means every stop in this period is forecast to have space. Translink’s Service Capacity Tracker rates how crowded trains will be for every line, stop and 15-minute period in three levels: space available, some space available, and limited space (you may have to stand). The share is the proportion of stop-and-period cells from 7:00 to 8:45 on weekdays forecast as “limited space”. The open data were last updated on 6 June 2025, before Metro started; Translink does not publish the period of travel data behind the forecasts or the thresholds for each level. The unit is stop × 15 minutes, not services or passengers; periods without a service also count as a cell, so the shares may be understated. It is busiest around 7:30 and there are none after 9 am. The data show where trains are crowded, not how much more crowded than before. [C-37]'
     ])));
     return chart;
   }
@@ -914,14 +957,16 @@
           1: () => [modeTripsChart(charts, t)],
           2: () => [busRoutesTable(t)]
         },
-        // Chapter 2 order (Q120): population and jobs, then the network, then peak pressure.
+        // Chapter 2 (Q133): observation units, figure first, then one or two sentences.
         1: {
-          1: () => [populationChart(charts, t)],
-          5: () => [networkOverview(t)],
-          7: () => [commuteChart(charts, t)],
-          8: () => [tripsChart(charts, t), ridershipChart(charts, t)],
-          9: () => [crowdingChart(charts, t)],
-          13: () => [trainFrequencyTable(t)] // 2.4, after the network-wide paragraph (Q127)
+          0: () => [populationChart(charts, t)],
+          1: () => [jobsChart(charts, t)],
+          3: () => [networkHistory(t)],
+          4: () => [networkOverview(t)],
+          5: () => [commuteChart(charts, t)],
+          6: () => [tripsChart(charts, t), ridershipChart(charts, t)],
+          7: () => [crowdingChart(charts, t)],
+          9: () => [trainFrequencyTable(t)]
         },
         // Chapter 3 (Q132 item 6): what changed and demand, then peak, off-peak, outskirts.
         // Each figure comes first and the paragraph after it says what it shows (item 2).

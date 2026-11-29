@@ -186,8 +186,18 @@ def figures(data_dir):
     expect('N11 sparse', [(r['line'], r['day'], r['saturday']) for r in n11 if r['line'] in ('Doomben', 'Sunshine Coast')],
            [('Doomben', 2.0, 1.0), ('Sunshine Coast', 0.6, 0.6)])
     expect('N11 two an hour', (sum(r['day'] == 2 for r in n11), sum(r['saturday'] == 2 for r in n11)), (9, 10))
+    # N12, chapter 2 (Q133): the five SA2s with the most people working there, 2021 Census,
+    # share of everyone working in Greater Brisbane (C-28).
+    rows = read_rows(f'{derived}/employment_workplace_sa2_2021.csv')
+    total = sum(int(r['employed_persons']) for r in rows)
+    rows.sort(key=lambda r: -int(r['employed_persons']))
+    n12 = {'total': total, 'areas': [{'name': r['sa2_name_2021'], 'employed': int(r['employed_persons']),
+                                      'pct': round(int(r['employed_persons']) / total * 100, 1)} for r in rows[:5]]}
+    expect('N12 total', total, 1194289)
+    expect('N12 first', (n12['areas'][0]['name'], n12['areas'][0]['pct']), ('Brisbane City', 12.3))
+    expect('N12 four inner-city areas', sum(a['employed'] for a in n12['areas'] if a['name'] != 'Rocklea - Acacia Ridge'), 231826)
     return {'n1': n1, 'n2': n2, 'n3': n3, 'n4': n4, 'n5': n5, 'n6': n6, 'n7': n7, 'n8': n8, 'n9': n9, 'n10': n10,
-            'n11': n11}
+            'n11': n11, 'n12': n12}
 
 
 def main():
