@@ -5,7 +5,7 @@
   const report = document.getElementById('report');
   const sections = ['today', 'foundations', 'reforms', 'projects', 'games', 'funding', 'conclusions'];
   // Paragraphs per chapter (blank-line separated) that the figure positions in render() assume (Q85).
-  const paragraphCounts = [4, 12, 13, 11, 5, 3, 3];
+  const paragraphCounts = [5, 12, 13, 11, 5, 3, 3];
   // Q132 5-1: bus 432 dropped; M1 (index 0) is in chapter 3, the three railways in chapter 4.
   // The third field is the pressure each line mainly answers (Q132 item 8).
   const routes = [
@@ -545,7 +545,7 @@
   function modeCards(t) {
     const n6 = data.figures.n6;
     const figure = node('figure', null, { class: 'mode-cards' });
-    figure.append(node('h3', t(['四種運具一覽（2025–26 年度）', 'The four modes at a glance, 2025–26'])));
+    figure.append(node('h3', t(['四種運具一年載 2.14 億人次，公車佔六成（2025–26 年度）', 'The four modes carry 214 million trips a year, six in ten by bus (2025–26)'])));
     const overview = node('p', null, { class: 'mode-overview' });
     overview.append(node('span', tripsLabel(t, n6.total, 0), { class: 'stat-value' }),
       node('span', t(['一年的搭乘次數，比疫情前（2018–19 年度）多 ' + n6.totalGrowth + '%',
@@ -571,8 +571,8 @@
     }
     figure.append(grid);
     figure.append(inline(node('p', null, { class: 'figure-note' }), t([
-      '搭乘次數是運輸部年報的東南昆士蘭政府簽約服務；公車含 Brisbane Metro。路線數是 2026 年 10 月 14 日（週三）表定有班次的路線；火車線數取 Translink 火車時刻表總表，車站數取運輸部 2024–25 年報。輕軌、渡輪的人數基數小，百分比看起來較大；2018–19 年度渡輪受 Queen’s Wharf 工程影響偏低。〔C-34、C-35〕',
-      'Trips are TMR annual report figures for government contracted services in South East Queensland; bus includes Brisbane Metro. Route counts are routes with scheduled services on Wednesday 14 October 2026; the rail line count is from Translink’s list of all train timetables, and the station count from the TMR 2024–25 annual report. Light rail and ferry start from small numbers, so their percentages look large; ferry trips in 2018–19 were held down by Queen’s Wharf works. [C-34, C-35]'
+      '搭乘次數是運輸部年報的東南昆士蘭政府簽約服務；公車含 Brisbane Metro。路線數是 2026 年 10 月 14 日（週三）表定有班次的路線；火車線數取 Translink 火車時刻表總表，車站數取運輸部 2024–25 年報。輕軌、渡輪的人數基數小，百分比看起來較大；2018–19 年度渡輪受 Queen’s Wharf 工程影響偏低。成長以疫情前的 2018–19 年度為基準；若從 2019–20 年度算起會多約四成，但那一年從 2020 年 3 月起受疫情影響。火車時刻表總表中途少列過一條、2026 年又改用 T1 到 T6 分組，線數的變動來自列法和改名。〔C-34、C-35〕',
+      'Trips are TMR annual report figures for government contracted services in South East Queensland; bus includes Brisbane Metro. Route counts are routes with scheduled services on Wednesday 14 October 2026; the rail line count is from Translink’s list of all train timetables, and the station count from the TMR 2024–25 annual report. Light rail and ferry start from small numbers, so their percentages look large; ferry trips in 2018–19 were held down by Queen’s Wharf works. Growth is measured against 2018–19, before the pandemic; counted from 2019–20 it would be about 40%, but that year was affected by the pandemic from March 2020. The timetable list dropped one line for a time and in 2026 switched to T1 to T6 groups, so changes in the line count come from how lines are listed and named. [C-34, C-35]'
     ])));
     return figure;
   }
@@ -587,7 +587,7 @@
       segments: keys.map((key) => ({ label: t(modes[key][1]), value: n7[key][i], colorVar: modes[key][0] }))
     }));
     const chart = charts.build({
-      title: t(['每年搭乘次數，依運具（百萬人次）', 'Trips a year by mode (millions)']),
+      title: t(['搭乘次數已超過疫情前，增加的主要是公車（百萬人次）', 'Trips are above pre-pandemic levels, mainly on buses (millions)']),
       type: 'stacked',
       data: {
         unit: t(['百萬', 'million']), groups,
@@ -610,12 +610,12 @@
       String(row.routes2020), String(row.routes2026), signed(row.routes2026 - row.routes2020),
       row.popPct.toFixed(1) + '%'
     ]);
-    const figure = table(t(['各地方政府的公車路線數', 'Bus routes by local government area']),
+    const figure = table(t(['公車路線數六年幾乎沒變，人口成長最快的地方也只多幾條', 'Bus routes barely changed in six years, even where population grew fastest']),
       [t(['地方政府', 'Local government area']), t(['2020 年 4 月', 'April 2020']), t(['2026 年 10 月', 'October 2026']),
         t(['增減', 'Change']), t(['人口增幅（2020→2025）', 'Population growth, 2020→2025'])], rows);
     figure.append(inline(node('figcaption', null, { class: 'figure-note' }), t([
-      '依人口由多到少排列。每條路線算在它多數站牌所在的地方政府，跨區路線只算一次；路線數不看長度和班次。各抽查一個週三（2020-04-01、2026-10-14）的表定班表，2020-04-01 在疫情封鎖期間。〔C-01、C-36〕',
-      'Ordered by population, largest first. Each route is counted in the local government area holding most of its stops, so a route crossing areas is counted once; the count ignores route length and frequency. Scheduled timetable for one sampled Wednesday each (1 April 2020, 14 October 2026); 1 April 2020 fell during the pandemic lockdown. [C-01, C-36]'
+      '依人口由多到少排列。每條路線算在它多數站牌所在的地方政府，跨區路線只算一次；路線數不看長度和班次。各抽查一個週三（2020-04-01、2026-10-14）的表定班表，2020-04-01 在疫情封鎖期間。期間最多是 2024 年 3 月的 446 條。布里斯本市減少的時間和 2025 年 Metro 與公車路網調整相近，但沒有逐條核對原因。Logan、Redland 約一半的路線跨區；Scenic Rim 沒有以它為主的路線。〔C-01、C-36〕',
+      'Ordered by population, largest first. Each route is counted in the local government area holding most of its stops, so a route crossing areas is counted once; the count ignores route length and frequency. Scheduled timetable for one sampled Wednesday each (1 April 2020, 14 October 2026); 1 April 2020 fell during the pandemic lockdown. The peak was 446 routes in March 2024. Brisbane City’s fall came around the time of the 2025 Metro and bus network changes, but the reason has not been checked route by route. About half of the routes in Logan and Redland cross areas; no route is based mainly in Scenic Rim. [C-01, C-36]'
     ])));
     return figure;
   }
