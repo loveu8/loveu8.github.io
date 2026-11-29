@@ -5,7 +5,7 @@
   const report = document.getElementById('report');
   const sections = ['today', 'foundations', 'reforms', 'projects', 'games', 'funding', 'conclusions'];
   // Paragraphs per chapter (blank-line separated) that the figure positions in render() assume (Q85).
-  const paragraphCounts = [5, 12, 13, 11, 6, 5, 3];
+  const paragraphCounts = [5, 13, 13, 11, 9, 5, 4];
   // Q132 5-1: bus 432 dropped; M1 (index 0) is in chapter 3, the three railways in chapter 4.
   // The third field is the pressure each line mainly answers (Q132 item 8).
   const routes = [
@@ -19,7 +19,7 @@
     [['南向鐵路', 'Southern rail corridor'], [
       ['Kuraby', 'upgrade'], ['Loganlea', 'upgrade'], ['Beenleigh', 'open'],
       ['Pimpama', 'open'], ['Hope Island', 'open'], ['Varsity Lakes']],
-      ['尖峰進城、外圍：快車和站站停分開跑，經過 Logan', 'Peak trips and the outskirts: express and all-stops trains run separately, through Logan']],
+      ['尖峰進城、外圍：只停大站和每站都停的車分開跑，經過 Logan', 'Peak trips and the outskirts: trains stopping only at major stations and all-stations trains run separately, through Logan']],
     [['陽光海岸 · The Wave', 'Sunshine Coast · The Wave'], [
       ['Beerwah', 'planned'], ['Caloundra', 'planned'], ['Birtinya', 'planned', ['轉乘類 Metro 公車', 'Transfer to Metro-style bus']],
       ['Sunshine Coast Airport']],
@@ -74,6 +74,85 @@
     return element;
   }
 
+  // Q134 / Q135 cards: one finding per card, in this order: conclusion title (h4), figure,
+  // the sentence or two that explain it, one reading caution, then "Sources and method"
+  // collapsed, ending with the card's claim IDs merged into one line.
+  const CLAIMS = /\s*(?:〔(C-[^〕]+)〕|\[(C-[^\]]+)\])/g;
+  function stripClaims(text) {
+    const ids = [];
+    const rest = text.replace(CLAIMS, (match, zh, en) => {
+      ids.push(...(zh || en).split(/、|,\s*/));
+      return '';
+    });
+    return { text: rest.trim(), ids };
+  }
+
+  function claimLinks(t, ids) {
+    const first = (id) => Number(id.match(/\d+/)[0]);
+    const unique = [...new Set(ids)].sort((a, b) => first(a) - first(b));
+    const out = document.createDocumentFragment();
+    unique.forEach((id, i) => {
+      if (i) out.append(t(['、', ', ']));
+      out.append(link(id, '#sources'));
+    });
+    return out;
+  }
+
+  // `visible` is the one caution left in view; `more` goes into the collapsed section.
+  function note(t, visible, more) {
+    const box = node('div', null, { class: 'card-note' });
+    box.claimIds = [];
+    const take = (text) => {
+      const parts = stripClaims(text);
+      box.claimIds.push(...parts.ids);
+      return parts.text;
+    };
+    if (visible) box.append(inline(node('p', null, { class: 'figure-note' }), take(t(visible))));
+    if (more) {
+      const details = node('details', null, { class: 'card-more' });
+      details.append(node('summary', t(['資料來源與計算方式', 'Sources and method'])),
+        inline(node('p', null, { class: 'figure-note' }), take(t(more))));
+      box.append(details);
+    }
+    return box;
+  }
+
+  // Turns a chart, table, timeline or map into a card and moves its explanation into it.
+  function card(t, element, texts = []) {
+    element.classList.add('chart-card', 'obs-card');
+    const oldTitle = element.querySelector(':scope > .chart-title, :scope > h3');
+    if (oldTitle) {
+      const title = node('h4', null, { class: 'card-title' });
+      title.innerHTML = oldTitle.innerHTML;
+      oldTitle.replaceWith(title);
+    }
+    const box = element.querySelector(':scope > .card-note');
+    const ids = [];
+    if (texts.length) {
+      const body = node('div', null, { class: 'card-text' });
+      for (const text of texts) {
+        const parts = stripClaims(text);
+        ids.push(...parts.ids);
+        prose(body, parts.text);
+      }
+      if (box) box.before(body);
+      else element.append(body);
+    }
+    if (box) ids.push(...box.claimIds);
+    if (ids.length) {
+      const details = box && box.querySelector('details');
+      if (details) {
+        const line = node('p', t(['對應主張：', 'Claims: ']), { class: 'figure-note card-claims' });
+        line.append(claimLinks(t, ids));
+        details.append(line);
+      } else {
+        const target = (box && box.querySelector('.figure-note')) || element.appendChild(node('p', null, { class: 'figure-note' }));
+        target.append(t([' 〔', ' [']), claimLinks(t, ids), t(['〕', ']']));
+      }
+    }
+    return element;
+  }
+
   // `number` (optional) returns the prefix for the next subheading, e.g. "2.1 " (Q121).
   function prose(parent, text, number) {
     let list = null;
@@ -114,27 +193,51 @@
     return overview;
   }
 
-  function corridorMap(t) {
+  // Chapter 5 venue map (Q139): SEQ venues on the QAO list, neighbouring venues merged into one
+  // numbered point; square = one of GIICA's three areas where demand exceeds capacity.
+  // Coordinates are approximate; transport is GIICA's wording per venue (S-148, C-44).
+  const venueSites = [
+    [['Victoria Park', 'Victoria Park'], 153.022, -27.455, false, ['主場館、國家水上中心（2031）', 'Main stadium, National Aquatic Centre (2031)'],
+      ['靠近跨河鐵路新 Exhibition 站，步行可到 Fortitude Valley、Roma Street 站', 'Close to the new Cross River Rail station at Exhibition; walking distance to Fortitude Valley and Roma Street stations']],
+    [['Chandler、Belmont', 'Chandler, Belmont'], 153.150, -27.508, true, ['Chandler 運動園區 5 處、射擊中心（2030）', 'Five Chandler Sports Precinct venues, shooting centre (2030)'],
+      ['Chandler 賽時靠大規模接駁公車；射擊中心沒有查到', 'Chandler relies on bus shuttles at scale; nothing found for the shooting centre']],
+    [['Birkdale', 'Birkdale'], 153.213, -27.497, true, ['Redland 激流中心（2030）', 'Redland Whitewater Centre (2030)'], ['沒有查到', 'Nothing found']],
+    [['Tennyson', 'Tennyson'], 153.004, -27.524, false, ['昆士蘭網球中心（2031）', 'Queensland Tennis Centre (2031)'], ['沒有查到', 'Nothing found']],
+    [['Logan Central', 'Logan Central'], 153.110, -27.640, false, ['Logan 室內運動中心（2030）', 'Logan Indoor Sports Centre (2030)'],
+      ['有鐵路和公車，Woodridge 站要升級', 'Rail and bus; Woodridge station to be upgraded']],
+    [['Petrie', 'Petrie'], 152.980, -27.268, false, ['Moreton Bay 室內運動中心（2030）', 'Moreton Bay Indoor Sports Centre (2030)'],
+      ['Petrie 站，另需接駁公車', 'Petrie station, plus event bus shuttles']],
+    [['Southport、Labrador', 'Southport, Labrador'], 153.405, -27.955, true, ['黃金海岸體育館（2030）、曲棍球中心（2031）', 'Gold Coast Arena (2030), hockey centre (2031)'],
+      ['體育館離輕軌站 500 公尺內；曲棍球中心離輕軌站約 2 公里；都要加接駁公車', 'Arena within 500 m of light rail; hockey centre about 2 km from light rail; both need bus shuttles']],
+    [['Kawana（Birtinya）', 'Kawana (Birtinya)'], 153.123, -26.738, true, ['陽光海岸體育場（2030）', 'Sunshine Coast Stadium (2030)'],
+      ['目前大眾運輸有限，靠直達鐵路加接駁公車', 'Limited public transport today; direct rail plus bus shuttles']],
+    [['Parklands', 'Parklands'], 152.948, -26.597, true, ['陽光海岸登山車中心（2029）', 'Sunshine Coast Mountain Bike Centre (2029)'],
+      ['只有私人車輛可到，靠 Nambour 接駁公車', 'Private vehicle only; bus shuttles from Nambour']]
+  ];
+
+  function corridorMap(t, venues) {
     // The data file still holds bus 432 as a fifth entry; it is no longer drawn (Q132 5-1).
     const corridors = window.BRISBANE_CORRIDORS.slice(0, routes.length);
     const boundaries = window.BRISBANE_LGA_BOUNDARIES;
     const localities = window.BRISBANE_ROUTE_LOCALITIES.slice(0, routes.length);
     const corridorIds = ["m1", "cross-river", "southern-rail", "the-wave"];
-    const figure = node('figure', null, { class: 'corridor-map', id: 'corridor-map' });
-    figure.append(node('h3', t(['三條鐵路在哪裡', 'Where the three railways run'])));
-    figure.append(node('p', t([
-      '跨河鐵路正在施工；南向鐵路有車可搭，部分路段同時在擴建；The Wave 仍在規劃。淡色線是第 3 章已上路的 M1。',
-      'Cross River Rail is under construction; southern rail services are running while part of the corridor is upgraded; The Wave is planned. The pale line is the M1 from Chapter 3, already running.'
-    ])));
+    const prefix = venues ? 'venue-map' : 'corridor-map';
+    const figure = node('figure', null, { class: 'corridor-map', id: prefix });
+    figure.append(node('h3', venues
+      ? t(['場館集中在 Victoria Park、東區、黃金海岸和陽光海岸，正是 GIICA 評估需求超過運能的地方', 'Venues cluster at Victoria Park, in the east, on the Gold Coast and on the Sunshine Coast, where GIICA finds demand exceeding capacity'])
+      : t(['三條鐵路在哪裡', 'Where the three railways run'])));
     const controls = node('div', null, { class: 'map-controls', role: 'group', 'aria-label': t(['選擇走廊', 'Select a corridor']) });
-    const canvas = node('canvas', null, { role: 'img', 'aria-describedby': 'corridor-map-summary' });
-    const summary = node('p', null, { class: 'map-summary', id: 'corridor-map-summary', 'aria-live': 'polite' });
-    const localitySummary = node("p", null, { class: "map-localities", id: "corridor-localities" });
-    canvas.setAttribute("aria-describedby", "corridor-map-summary corridor-localities");
-    const legend = node('figcaption', t(routeLegend) + ' ' + t([
-      '新線以概略節點連接。總覽顯示地方政府邊界，選線後顯示郊區邊界。沿河的淡色粗線借用 CityCat 航跡標示河流位置。',
-      'Future links are approximate. The overview shows council boundaries. Selecting a corridor adds suburb boundaries. The muted line along the river uses the CityCat path as a geographic reference.'
-    ]), { class: 'figure-note' });
+    const canvas = node('canvas', null, { role: 'img' });
+    const summary = node('p', null, { class: 'map-summary', id: prefix + '-summary', 'aria-live': 'polite' });
+    const localitySummary = node("p", null, { class: "map-localities", id: prefix + "-localities" });
+    canvas.setAttribute("aria-describedby", prefix + "-summary " + prefix + "-localities");
+    const legend = node('p', venues
+      ? t(['方形＝GIICA 評估需求超過運能的三處（東區、黃金海岸、陽光海岸）；圓形＝其他。號碼對應下方清單。線是第 4 章的三條鐵路與 M1。',
+        'Square = one of GIICA’s three areas where demand exceeds capacity (east, Gold Coast, Sunshine Coast); circle = elsewhere. Numbers match the list below. Lines are the three railways and the M1 from Chapter 4.'])
+      : t(routeLegend) + ' ' + t([
+        '新線以概略節點連接。總覽顯示地方政府邊界，選線後顯示郊區邊界。沿河的淡色粗線借用 CityCat 航跡標示河流位置。淡色線是第 3 章已上路的 M1。',
+        'Future links are approximate. The overview shows council boundaries. Selecting a corridor adds suburb boundaries. The muted line along the river uses the CityCat path as a geographic reference. The pale line is the M1 from Chapter 3, already running.'
+      ]), { class: 'figure-note' });
     const attribution = node('p', null, { class: 'figure-note' });
     attribution.append(
       link('Translink GTFS · CC BY 4.0', 'https://translink.com.au/about-translink/open-data'), ' · ',
@@ -176,7 +279,8 @@
       const color = (name) => css.getPropertyValue(name).trim();
       const visible = selected < 0 ? corridors : [corridors[selected]];
       const longitudeScale = Math.cos(27.4 * Math.PI / 180);
-      const points = visible.flatMap((route) => route.segments.flatMap(([, coords]) => coords));
+      const points = visible.flatMap((route) => route.segments.flatMap(([, coords]) => coords))
+        .concat(venues ? venueSites.map(([, lon, lat]) => [lon, lat]) : []);
       const xs = points.map(([lon]) => lon * longitudeScale);
       const ys = points.map(([, lat]) => lat);
       const xMin = Math.min(...xs), xMax = Math.max(...xs);
@@ -292,6 +396,28 @@
           } else mapLabel(label, x, y, true);
         }
       }
+      if (venues) {
+        // Numbered markers on top; the list under the map carries names, years and transport.
+        ctx.font = '700 ' + Math.round(fontSize * 0.86) + 'px ' + css.fontFamily;
+        ctx.textAlign = 'center';
+        venueSites.forEach(([, lon, lat, area], i) => {
+          const [x, y] = project(lon, lat);
+          const r = 10;
+          ctx.beginPath();
+          if (area) ctx.rect(x - r, y - r, r * 2, r * 2);
+          else ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fillStyle = color('--color-surface');
+          ctx.fill();
+          ctx.strokeStyle = color(area ? '--chart-3' : '--chart-2');
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.fillStyle = color('--color-text');
+          ctx.fillText(String(i + 1), x, y + 1);
+          usedLabels.push({ start: x - r, end: x + r, y });
+        });
+        ctx.textAlign = 'start';
+        ctx.font = '600 ' + fontSize + 'px ' + css.fontFamily;
+      }
       if (selected < 0) {
         for (const [label, lon, lat] of places) mapLabel(label, ...project(lon, lat), true);
       } else {
@@ -318,6 +444,19 @@
       ctx.fillStyle = color('--color-text-muted');
       ctx.fillText(scaleKm + ' km', 12, height - 31);
       ctx.fillText('N', width - 22, 20);
+    }
+
+    if (venues) {
+      canvas.setAttribute('aria-label', t(['東南昆士蘭奧運場館與鐵路地圖', 'Map of Games venues and railways in South East Queensland']));
+      summary.textContent = t(['從陽光海岸經布里斯本到黃金海岸，共 9 個地點。', 'From the Sunshine Coast via Brisbane to the Gold Coast, 9 locations.']);
+      const list = node('ol', null, { class: 'venue-list' });
+      for (const [name, , , area, what, transport] of venueSites) {
+        const item = node('li', null, { 'data-area': area ? 'demand' : 'other' });
+        item.append(node('strong', t(name)), ' ', t(what), node('span', t(['交通：', 'Transport: ']) + t(transport), { class: 'figure-note' }));
+        list.append(item);
+      }
+      figure.append(canvas, summary, legend, list, venues, attribution);
+      return { figure, draw };
     }
 
     function select(index) {
@@ -347,7 +486,10 @@
       controls.append(button);
       buttons.push(button);
     });
-    figure.append(controls, canvas, summary, localitySummary, legend, attribution);
+    const box = node('div', null, { class: 'card-note' });
+    box.claimIds = [];
+    box.append(legend, attribution);
+    figure.append(controls, canvas, summary, localitySummary, box);
     select(corridorIds.indexOf(new URLSearchParams(location.search).get("corridor")));
     return { figure, draw };
   }
@@ -357,7 +499,6 @@
   function schematic(t, which, title, withPressure) {
     const figure = node('figure');
     figure.append(node('h3', t(title)));
-    figure.append(node('figcaption', t(routeLegend) + ' ' + t(['只列主要節點，非等比例。', 'Selected stops, schematic only.']), { class: 'figure-note' }));
     const status = { open: ['已營運', 'Operating'], works: ['新線施工中', 'New line under construction'], upgrade: ['營運中，沿線有擴建', 'Operating with upgrade works'], planned: ['規劃中', 'Planned'] };
     for (const [name, stops, pressure] of which.map((i) => routes[i])) {
       const row = node('div', null, { class: 'route' });
@@ -376,13 +517,30 @@
       row.append(list);
       figure.append(row);
     }
+    const box = node('div', null, { class: 'card-note' });
+    box.claimIds = [];
+    box.append(node('p', t(routeLegend) + ' ' + t(['只列主要節點，非等比例。', 'Selected stops, schematic only.']), { class: 'figure-note' }));
+    figure.append(box);
     return figure;
   }
 
-  function table(title, labels, rows) {
+  // Chapter 4 (Q135 item 1): the map and the station diagram answer the same question, so they
+  // share one card; the diagram's title becomes a subheading and the line legend is not repeated.
+  function railwayCard(t, map) {
+    const diagram = schematic(t, railways,
+      ['三條鐵路的主要站點，與各自主要回應的壓力', 'Key stops on the three railways, and the pressure each mainly answers'], true);
+    const box = map.figure.querySelector(':scope > .card-note');
+    box.before(node('h5', diagram.querySelector('h3').textContent, { class: 'card-subtitle' }),
+      ...diagram.querySelectorAll(':scope > .route'));
+    box.append(node('p', t(['站點圖只列主要節點，非等比例。', 'The stop diagram shows selected stops only, not to scale.']), { class: 'figure-note' }));
+    return map.figure;
+  }
+
+  // `compact`: short numeric cells, shown as "label  value" on one line on phones (Q135 item 2).
+  function table(title, labels, rows, compact) {
     const figure = node('figure');
     figure.append(node('h3', title));
-    const grid = node('table', null, { class: 'report-table', role: 'table', 'aria-label': title });
+    const grid = node('table', null, { class: 'report-table' + (compact ? ' table-compact' : ''), role: 'table', 'aria-label': title });
     const head = node('thead', null, { role: 'rowgroup' });
     const headers = node('tr', null, { role: 'row' });
     for (const label of labels) headers.append(node('th', label, { scope: 'col', role: 'columnheader' }));
@@ -417,10 +575,14 @@
       ['2025-06', ['M1 與新版公車路網第二階段上路', 'M1 and stage 2 of the new bus network begin']],
       ['2029', ['跨河鐵路首批載客', 'Cross River Rail first passenger services'],
         ['估計交付年份；交付局說明為首批載客。', 'Estimated delivery year; the delivery authority states this is when first passenger services are expected.'], 'ok'],
+      // Q139: venue years (QAO, June 2025) sit between the rail projects.
+      ['2029', ['場館 2 處完成', '2 venues complete'], ['陽光海岸登山車中心、Cairns 的 Barlow Park。', 'Sunshine Coast Mountain Bike Centre and Barlow Park in Cairns.']],
+      ['2030', ['場館 12 處完成', '12 venues complete'], ['包括 Chandler 運動園區、陽光海岸體育場、Logan 和 Moreton Bay 室內運動中心。', 'Including the Chandler Sports Precinct, the Sunshine Coast Stadium and the Logan and Moreton Bay indoor sports centres.']],
       ['2031', ['Logan 至黃金海岸鐵路', 'Logan and Gold Coast Faster Rail'], estimate, 'tight'],
+      ['2031', ['場館 5 處完成', '5 venues complete'], ['包括 Victoria Park 的主場館和國家水上中心。', 'Including the main stadium and the National Aquatic Centre at Victoria Park.']],
       ['2032', ['The Wave 一期', 'The Wave Stage 1'],
-        ['估計交付年份；Infrastructure Australia 指出須在 2031 年實質完工才能在奧運營運。',
-          'Estimated delivery year; Infrastructure Australia notes it must reach practical completion by 2031 to operate for the Games.'], 'tight'],
+        ['估計交付年份；只到 Caloundra，陽光海岸體育場要靠二期，二期完工年份未定。Infrastructure Australia 指出一期須在 2031 年實質完工才能在奧運營運。',
+          'Estimated delivery year; it reaches only Caloundra, and the Sunshine Coast Stadium depends on Stage 2, which has no completion year. Infrastructure Australia notes Stage 1 must reach practical completion by 2031 to operate for the Games.'], 'tight'],
       ['2032', ['布里斯本奧運', 'Brisbane 2032 Games']]
     ];
     const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -431,12 +593,15 @@
       dim: date >= '2029'
     }));
     const section = node('div');
-    section.append(node('h3', t(['主要里程碑（2024–2032）', 'Key milestones, 2024–2032'])),
+    section.append(node('h3', t(['場館和鐵路都擠在 2029 到 2032 年完成', 'Venues and railways are all due between 2029 and 2032'])),
       ReportCore.renderTimeline(items, (field) => field));
-    section.append(inline(node('p', null, { class: 'figure-note' }), t([
-      '工程年份是審計署列出、由交付機構提供的估計，沒有區分完工或開始營運；跨河鐵路的首批載客另見交付局說法。G:link 二期的前例不畫進時間軸：它接上 Helensvale 火車站，啟用前公告預定 2017 年 12 月 18 日開始載客、比原定提前，運動會期間的州政府聲明也確認在 2018 年 4 月運動會前開始服務；總經費 4.2 億澳幣，規模遠小於這次的鐵路。〔C-03、C-04、C-06、C-07、C-25、C-26〕',
-      'Project years are estimated delivery years provided by the delivery agencies and listed by the Queensland Audit Office, without distinguishing completion from the start of operations; for Cross River Rail’s first passenger services, see the delivery authority’s statement. The G:link Stage 2 precedent is not on the timeline: it connects to Helensvale station; the pre-opening announcement scheduled passenger services from 18 December 2017, ahead of the original timeline, and a state statement during the Games confirmed service began before the April 2018 Games; it cost A$420 million in total, far smaller than the rail projects now. [C-03, C-04, C-06, C-07, C-25, C-26]'
-    ])));
+    section.append(note(t, [
+      '工程年份是交付機構提供的估計，沒有區分完工或開始營運；場館年份是 2025 年 6 月的估計，審計署 2026 年版沒有逐場館更新。',
+      'Project years are the delivery agencies’ estimates and do not distinguish completion from the start of operations; venue years are June 2025 estimates, not updated venue by venue in the audit office’s 2026 report.'
+    ], [
+      '工程與場館年份都是審計署列出、由交付機構提供的估計；跨河鐵路的首批載客另見交付局說法。場館 2031 年完成的 5 處是主場館、國家水上中心、昆士蘭網球中心、Rockhampton 划船場和黃金海岸曲棍球中心；2026 年 11 月州政府說主場館前期工程預定 2027 年年中完成，之後開始興建。審計署預計施工高峰在 2027 到 2031 年。G:link 二期的前例不畫進時間軸：它接上 Helensvale 火車站，啟用前公告預定 2017 年 12 月 18 日開始載客、比原定提前，運動會期間的州政府聲明也確認在 2018 年 4 月運動會前開始服務；總經費 4.2 億澳幣，規模遠小於這次的鐵路。〔C-03、C-04、C-06、C-07、C-25、C-26、C-43〕',
+      'Project and venue years are estimates provided by the delivery agencies and listed by the Queensland Audit Office; for Cross River Rail’s first passenger services, see the delivery authority’s statement. The five venues due in 2031 are the main stadium, the National Aquatic Centre, the Queensland Tennis Centre, the Rockhampton rowing facility and the Gold Coast Hockey Centre; in November 2026 the state government said early works for the main stadium are due by mid-2027, with construction to start soon after. The audit office expects peak construction between 2027 and 2031. The G:link Stage 2 precedent is not on the timeline: it connects to Helensvale station; the pre-opening announcement scheduled passenger services from 18 December 2017, ahead of the original timeline, and a state statement during the Games confirmed service began before the April 2018 Games; it cost A$420 million in total, far smaller than the rail projects now. [C-03, C-04, C-06, C-07, C-25, C-26, C-43]'
+    ]));
     return section;
   }
 
@@ -456,10 +621,13 @@
         display: t([wan.toFixed(1) + ' 萬', Math.round(wan * 10).toLocaleString('en-US') + ',000'])
       }))
     });
-    chart.append(inline(node('p', null, { class: 'figure-note' }), t([
-      'GIICA 100 天審查報告的預測，不是實測。三處比較的對象不同：東區和陽光海岸比的是現有公車運能，黃金海岸比的是現有鐵路容量；報告沒有同口徑的運能數字，所以只畫需求。申辦目標是前往場館的旅次九成以上靠大眾運輸、步行或自行車；平時布里斯本市區的全部旅次中，搭大眾運輸的約 8–10%。兩者範圍和方式都不同，不能直接比較，也推不出有多少平時開車的人需要改搭。〔C-24〕',
-      'Forecasts from GIICA’s 100-day review, not measurements. The comparisons differ: the eastern corridor and the Sunshine Coast are compared with current bus capacity, the Gold Coast with existing rail capacity; the report gives no capacity figures on the same basis, so only demand is drawn. The bid target is for at least 90% of trips to venues to be by public transport, walking or cycling; on a normal day about 8–10% of all trips in Brisbane’s urban area are by public transport. The two cover different trips and modes, cannot be compared directly, and do not show how many people who usually drive would need to switch. [C-24]'
-    ])));
+    chart.append(note(t, [
+      'GIICA 的預測，不是實測；三處比較的運能對象不同，所以只畫需求。',
+      'GIICA’s forecasts, not measurements; the three areas are compared with different kinds of capacity, so only demand is drawn.'
+    ], [
+      'GIICA 100 天審查報告的預測。東區和陽光海岸比的是現有公車運能，黃金海岸比的是現有鐵路容量；報告沒有同口徑的運能數字。申辦目標是前往場館的旅次九成以上靠大眾運輸、步行或自行車；平時布里斯本市區的全部旅次中，搭大眾運輸的約 8–10%。兩者範圍和方式都不同，不能直接比較，也推不出有多少平時開車的人需要改搭。〔C-24〕',
+      'Forecasts from GIICA’s 100-day review. The eastern corridor and the Sunshine Coast are compared with current bus capacity, the Gold Coast with existing rail capacity; the report gives no capacity figures on the same basis. The bid target is for at least 90% of trips to venues to be by public transport, walking or cycling; on a normal day about 8–10% of all trips in Brisbane’s urban area are by public transport. The two cover different trips and modes, cannot be compared directly, and do not show how many people who usually drive would need to switch. [C-24]'
+    ]));
     return chart;
   }
 
@@ -475,10 +643,13 @@
       type: 'bar', data: rows,
       labelsAboveWhenNarrow: true // Q91: on phones the long values left 10–28px bars
     });
-    chart.append(inline(node('p', null, { class: 'figure-note' }), t([
-      '2020 年 6 月到 2025 年 6 月的估計常住人口，11 個地方政府由約 360 萬增至 401 萬。比例最高的在外圍，增加人數最多的是 Brisbane 市。2025 年為初步數字。統計局列出 2024–25 年全州成長率最高的 Ripley、Morayfield、Greenbank–North Maclean，分別在 Ipswich、Moreton Bay 和 Logan 的外圍。昆士蘭政府統計處 2025 年版中推估，2031 年約 442 萬人（低、高推估 432 萬到 453 萬）；2021 到 2046 年 Ipswich 約從 23 萬增至 48 萬，Brisbane 市增約三分之一。〔C-01、C-16、C-27〕',
-      'Estimated resident population, June 2020 to June 2025; the 11 local government areas rose from about 3.60 million to 4.01 million. The highest growth rates are on the outskirts, and Brisbane City added the most people. 2025 figures are preliminary. The areas with the highest growth rate in the state in 2024–25 listed by the Australian Bureau of Statistics, Ripley, Morayfield and Greenbank–North Maclean, are on the outskirts of Ipswich, Moreton Bay and Logan. The Queensland Government Statistician’s Office 2025 edition projects about 4.42 million people by 2031 in the medium series (low and high series 4.32 to 4.53 million); from 2021 to 2046 Ipswich grows from about 230,000 to 480,000, and Brisbane City by about a third. [C-01, C-16, C-27]'
-    ])));
+    chart.append(note(t, [
+      '比例最高的在外圍，增加人數最多的是 Brisbane 市；2025 年為初步數字。',
+      'The highest growth rates are on the outskirts, and Brisbane City added the most people; 2025 figures are preliminary.'
+    ], [
+      '2020 年 6 月到 2025 年 6 月的估計常住人口，11 個地方政府由約 360 萬增至 401 萬。統計局列出 2024–25 年全州成長率最高的 Ripley、Morayfield、Greenbank–North Maclean，分別在 Ipswich、Moreton Bay 和 Logan 的外圍。昆士蘭政府統計處 2025 年版中推估，2031 年約 442 萬人（低、高推估 432 萬到 453 萬）；2021 到 2046 年 Ipswich 約從 23 萬增至 48 萬，Brisbane 市增約三分之一。〔C-01、C-16、C-27〕',
+      'Estimated resident population, June 2020 to June 2025; the 11 local government areas rose from about 3.60 million to 4.01 million. The areas with the highest growth rate in the state in 2024–25 listed by the Australian Bureau of Statistics, Ripley, Morayfield and Greenbank–North Maclean, are on the outskirts of Ipswich, Moreton Bay and Logan. The Queensland Government Statistician’s Office 2025 edition projects about 4.42 million people by 2031 in the medium series (low and high series 4.32 to 4.53 million); from 2021 to 2046 Ipswich grows from about 230,000 to 480,000, and Brisbane City by about a third. [C-01, C-16, C-27]'
+    ]));
     return chart;
   }
 
@@ -494,10 +665,13 @@
       })),
       labelsAboveWhenNarrow: true
     });
-    chart.append(inline(node('p', null, { class: 'figure-note' }), t([
-      '工作地點在大布里斯本的 ' + n12.total.toLocaleString('en-US') + ' 名就業者中，各地區（統計局 SA2）所佔比例與人數。除了 Rocklea–Acacia Ridge，其餘四區在市中心周邊，合計約 19.4%。只涵蓋大布里斯本統計區，不含黃金海岸，陽光海岸只含 Bribie Island 一小塊；普查日在疫情期間。〔C-28〕',
-      'Share and number of the ' + n12.total.toLocaleString('en-US') + ' people working in Greater Brisbane, by ABS SA2 area. Apart from Rocklea–Acacia Ridge, the four areas surround the inner city and together hold about 19.4%. Covers only the Greater Brisbane statistical area, which excludes the Gold Coast and includes only a small part of the Sunshine Coast on Bribie Island; Census day fell during the pandemic. [C-28]'
-    ])));
+    chart.append(note(t, [
+      '只涵蓋大布里斯本統計區，不含黃金海岸；普查日在疫情期間。',
+      'Covers only the Greater Brisbane statistical area, which excludes the Gold Coast; Census day fell during the pandemic.'
+    ], [
+      '工作地點在大布里斯本的 ' + n12.total.toLocaleString('en-US') + ' 名就業者中，各地區（統計局 SA2）所佔比例與人數。除了 Rocklea–Acacia Ridge，其餘四區在市中心周邊，合計約 19.4%。陽光海岸只含 Bribie Island 一小塊。〔C-28〕',
+      'Share and number of the ' + n12.total.toLocaleString('en-US') + ' people working in Greater Brisbane, by ABS SA2 area. Apart from Rocklea–Acacia Ridge, the four areas surround the inner city and together hold about 19.4%. Only a small part of the Sunshine Coast, on Bribie Island, is included. [C-28]'
+    ]));
     return chart;
   }
 
@@ -518,10 +692,13 @@
       ReportCore.renderTimeline(events.map(([date, title, body]) => ({
         date, title: escape(t(title)), body: body ? escape(t(body)) : ''
       })), (field) => field));
-    section.append(inline(node('p', null, { class: 'figure-note' }), t([
-      '開通日期多為部長聲明或營運商自述；Springfield 線查不到官方說明的建設目的。2001 年的 18 分鐘是部長說法，2026 年 M1 表定 22 分鐘是站到站時間，算法不同，不能拿來說變快或變慢。〔C-08、C-15〕',
-      'Opening dates are mostly from ministerial statements or operators’ own accounts; no official purpose was found for the Springfield line. The 18 minutes in 2001 is a minister’s statement, while the M1’s scheduled 22 minutes in 2026 is a stop-to-stop time; they are measured differently and cannot show whether the trip became faster or slower. [C-08, C-15]'
-    ])));
+    section.append(note(t, [
+      '2001 年的 18 分鐘和 2026 年 M1 的 22 分鐘算法不同，不能拿來說變快或變慢。',
+      'The 18 minutes in 2001 and the M1’s 22 minutes in 2026 are measured differently, so they cannot show whether the trip became faster or slower.'
+    ], [
+      '開通日期多為部長聲明或營運商自述；Springfield 線查不到官方說明的建設目的。2001 年的 18 分鐘是部長說法，2026 年 M1 表定 22 分鐘是站到站時間。〔C-08、C-15〕',
+      'Opening dates are mostly from ministerial statements or operators’ own accounts; no official purpose was found for the Springfield line. The 18 minutes in 2001 is a minister’s statement, while the M1’s scheduled 22 minutes in 2026 is a stop-to-stop time. [C-08, C-15]'
+    ]));
     return section;
   }
 
@@ -545,10 +722,13 @@
         legend: parts.map(([, label, colorVar]) => ({ label: t(label), colorVar }))
       }
     });
-    chart.append(inline(node('p', null, { class: 'figure-note' }), t([
-      '2016 年普查（疫情前），只計普查當天有出門上班的人，柱頂為人數。大眾運輸只計原表可辨識的組合，其餘未拆分的多種方式組合歸入其他。2021 年普查日在疫情期間，在家工作佔全部就業者的比例從 5% 升到 17%，所以只畫 2016 年；2026 年普查的上班方式預計 2027 年 10 月發布。登記的乘用車每千人從 591 輛增至 607 輛（2020→2025），登記數不等於每天開車的人數。道路是背景，留到下一篇：TMR 績效簡報顯示 2022/23 州管道路抽樣路段每 10 公里早尖峰比前四年平均多 30 秒、晚尖峰多 39 秒（基準含疫情年份）；2022 年旅運調查的大眾運輸分擔率比 2017–2019 年低 1.9 個百分點，平均通勤時間卻短 9.8%；汽車會員組織 RACQ 的倡議文章說，2025 年尖峰七成以上主要路段比 2019 年慢。〔C-17、C-18、C-19、C-20、C-32〕',
-      '2016 Census (before the pandemic), counting only people who travelled to work on Census day; the number above each column is that count. Public transport counts only the combinations identifiable in the original table; other combinations of several modes that the table does not split are grouped as other. Census day in 2021 fell during the pandemic, and the share of all employed people working from home rose from 5% to 17%, so the chart shows 2016 only; travel to work from the 2026 Census is expected in October 2027. Registered passenger cars per 1,000 people rose from 591 to 607 (2020→2025); registrations are not the number of people driving each day. Roads are background, left to the next report: a TMR performance snapshot shows travel time per 10 km on sampled state-controlled roads in 2022/23 was 30 seconds longer in the morning peak and 39 seconds longer in the afternoon peak than the previous four-year average (a baseline that includes pandemic years); the 2022 travel survey found the public transport mode share 1.9 percentage points lower than in 2017–2019, while average commuting time was 9.8% shorter; an advocacy article by RACQ, a motoring member organisation, says more than 70% of key road sections were slower in the 2025 peak than in 2019. [C-17, C-18, C-19, C-20, C-32]'
-    ])));
+    chart.append(note(t, [
+      '2016 年普查（疫情前），只計普查當天有出門上班的人。',
+      '2016 Census (before the pandemic), counting only people who travelled to work on Census day.'
+    ], [
+      '柱頂為人數。大眾運輸只計原表可辨識的組合，其餘未拆分的多種方式組合歸入其他。2021 年普查日在疫情期間，在家工作佔全部就業者的比例從 5% 升到 17%，所以只畫 2016 年；2026 年普查的上班方式預計 2027 年 10 月發布。登記的乘用車每千人從 591 輛增至 607 輛（2020→2025），登記數不等於每天開車的人數。道路是背景，留到下一篇：TMR 績效簡報顯示 2022/23 州管道路抽樣路段每 10 公里早尖峰比前四年平均多 30 秒、晚尖峰多 39 秒（基準含疫情年份）；2022 年旅運調查的大眾運輸分擔率比 2017–2019 年低 1.9 個百分點，平均通勤時間卻短 9.8%；汽車會員組織 RACQ 的倡議文章說，2025 年尖峰七成以上主要路段比 2019 年慢。〔C-17、C-18、C-19、C-20、C-32〕',
+      'The number above each column is the count of people who travelled to work. Public transport counts only the combinations identifiable in the original table; other combinations of several modes that the table does not split are grouped as other. Census day in 2021 fell during the pandemic, and the share of all employed people working from home rose from 5% to 17%, so the chart shows 2016 only; travel to work from the 2026 Census is expected in October 2027. Registered passenger cars per 1,000 people rose from 591 to 607 (2020→2025); registrations are not the number of people driving each day. Roads are background, left to the next report: a TMR performance snapshot shows travel time per 10 km on sampled state-controlled roads in 2022/23 was 30 seconds longer in the morning peak and 39 seconds longer in the afternoon peak than the previous four-year average (a baseline that includes pandemic years); the 2022 travel survey found the public transport mode share 1.9 percentage points lower than in 2017–2019, while average commuting time was 9.8% shorter; an advocacy article by RACQ, a motoring member organisation, says more than 70% of key road sections were slower in the 2025 peak than in 2019. [C-17, C-18, C-19, C-20, C-32]'
+    ]));
     return chart;
   }
 
@@ -593,10 +773,13 @@
       grid.append(cell);
     }
     figure.append(grid);
-    figure.append(inline(node('p', null, { class: 'figure-note' }), t([
-      '搭乘次數是運輸部年報的東南昆士蘭政府簽約服務；公車含 Brisbane Metro。路線數是 2026 年 10 月 14 日（週三）表定有班次的路線；火車線數取 Translink 火車時刻表總表，車站數取運輸部 2024–25 年報。輕軌、渡輪的人數基數小，百分比看起來較大；2018–19 年度渡輪受 Queen’s Wharf 工程影響偏低。成長以疫情前的 2018–19 年度為基準；若從 2019–20 年度算起會多約四成，但那一年從 2020 年 3 月起受疫情影響。火車時刻表總表中途少列過一條、2026 年又改用 T1 到 T6 分組，線數的變動來自列法和改名。〔C-34、C-35〕',
-      'Trips are TMR annual report figures for government contracted services in South East Queensland; bus includes Brisbane Metro. Route counts are routes with scheduled services on Wednesday 14 October 2026; the rail line count is from Translink’s list of all train timetables, and the station count from the TMR 2024–25 annual report. Light rail and ferry start from small numbers, so their percentages look large; ferry trips in 2018–19 were held down by Queen’s Wharf works. Growth is measured against 2018–19, before the pandemic; counted from 2019–20 it would be about 40%, but that year was affected by the pandemic from March 2020. The timetable list dropped one line for a time and in 2026 switched to T1 to T6 groups, so changes in the line count come from how lines are listed and named. [C-34, C-35]'
-    ])));
+    figure.append(note(t, [
+      '輕軌、渡輪的人數基數小，百分比看起來較大；成長以疫情前的 2018–19 年度為基準。',
+      'Light rail and ferry start from small numbers, so their percentages look large; growth is measured against 2018–19, before the pandemic.'
+    ], [
+      '搭乘次數是運輸部年報的東南昆士蘭政府簽約服務；公車含 Brisbane Metro。路線數是 2026 年 10 月 14 日（週三）表定有班次的路線；火車線數取 Translink 火車時刻表總表，車站數取運輸部 2024–25 年報。2018–19 年度渡輪受 Queen’s Wharf 工程影響偏低。若從 2019–20 年度算起會多約四成，但那一年從 2020 年 3 月起受疫情影響。火車時刻表總表中途少列過一條、2026 年又改用 T1 到 T6 分組，線數的變動來自列法和改名。〔C-34、C-35〕',
+      'Trips are TMR annual report figures for government contracted services in South East Queensland; bus includes Brisbane Metro. Route counts are routes with scheduled services on Wednesday 14 October 2026; the rail line count is from Translink’s list of all train timetables, and the station count from the TMR 2024–25 annual report. Ferry trips in 2018–19 were held down by Queen’s Wharf works. Counted from 2019–20 it would be about 40%, but that year was affected by the pandemic from March 2020. The timetable list dropped one line for a time and in 2026 switched to T1 to T6 groups, so changes in the line count come from how lines are listed and named. [C-34, C-35]'
+    ]));
     return figure;
   }
 
@@ -617,10 +800,13 @@
         legend: keys.map((key) => ({ label: t(modes[key][1]), colorVar: modes[key][0] }))
       }
     });
-    chart.append(inline(node('p', null, { class: 'figure-note' }), t([
-      '運輸部年報的東南昆士蘭政府簽約服務搭乘次數，柱頂是合計（四捨五入到百萬）。年度是 7 月到隔年 6 月，窄螢幕上以結束年份標示（’19 是 2018–19 年度）；2019–20 年度從 2020 年 3 月起受疫情影響，2020–21、2021–22 年度最低。2024–25 年度起有 50 分票價。〔C-34〕',
-      'TMR annual report trips on government contracted services in South East Queensland; the number above each column is the total, rounded to the nearest million. Years run from July to June; on narrow screens each is labelled by its end year (’19 is 2018–19); 2019–20 was affected by the pandemic from March 2020, and 2020–21 and 2021–22 were the lowest. 50-cent fares apply from 2024–25. [C-34]'
-    ])));
+    chart.append(note(t, [
+      '2019–20 到 2021–22 年度受疫情影響；窄螢幕上 ’19 指 2018–19 年度。',
+      'The years 2019–20 to 2021–22 were affected by the pandemic; on narrow screens ’19 means 2018–19.'
+    ], [
+      '運輸部年報的東南昆士蘭政府簽約服務搭乘次數，柱頂是合計（四捨五入到百萬）。年度是 7 月到隔年 6 月；2019–20 年度從 2020 年 3 月起受疫情影響，2020–21、2021–22 年度最低。2024–25 年度起有 50 分票價。〔C-34〕',
+      'TMR annual report trips on government contracted services in South East Queensland; the number above each column is the total, rounded to the nearest million. Years run from July to June; 2019–20 was affected by the pandemic from March 2020, and 2020–21 and 2021–22 were the lowest. 50-cent fares apply from 2024–25. [C-34]'
+    ]));
     return chart;
   }
 
@@ -635,11 +821,14 @@
     ]);
     const figure = table(t(['公車路線數六年幾乎沒變，人口成長最快的地方也只多幾條', 'Bus routes barely changed in six years, even where population grew fastest']),
       [t(['地方政府', 'Local government area']), t(['2020 年 4 月', 'April 2020']), t(['2026 年 10 月', 'October 2026']),
-        t(['增減', 'Change']), t(['人口增幅（2020→2025）', 'Population growth, 2020→2025'])], rows);
-    figure.append(inline(node('figcaption', null, { class: 'figure-note' }), t([
-      '依人口由多到少排列。每條路線算在它多數站牌所在的地方政府，跨區路線只算一次；路線數不看長度和班次。各抽查一個週三（2020-04-01、2026-10-14）的表定班表，2020-04-01 在疫情封鎖期間。期間最多是 2024 年 3 月的 446 條。布里斯本市減少的時間和 2025 年 Metro 與公車路網調整相近，但沒有逐條核對原因。Logan、Redland 約一半的路線跨區；Scenic Rim 沒有以它為主的路線。〔C-01、C-36〕',
-      'Ordered by population, largest first. Each route is counted in the local government area holding most of its stops, so a route crossing areas is counted once; the count ignores route length and frequency. Scheduled timetable for one sampled Wednesday each (1 April 2020, 14 October 2026); 1 April 2020 fell during the pandemic lockdown. The peak was 446 routes in March 2024. Brisbane City’s fall came around the time of the 2025 Metro and bus network changes, but the reason has not been checked route by route. About half of the routes in Logan and Redland cross areas; no route is based mainly in Scenic Rim. [C-01, C-36]'
-    ])));
+        t(['增減', 'Change']), t(['人口增幅（2020→2025）', 'Population growth, 2020→2025'])], rows, true);
+    figure.append(note(t, [
+      '路線數不看長度和班次；2020-04-01 在疫情封鎖期間。',
+      'The count ignores route length and frequency; 1 April 2020 fell during the pandemic lockdown.'
+    ], [
+      '依人口由多到少排列。每條路線算在它多數站牌所在的地方政府，跨區路線只算一次。各抽查一個週三（2020-04-01、2026-10-14）的表定班表。期間最多是 2024 年 3 月的 446 條。布里斯本市減少的時間和 2025 年 Metro 與公車路網調整相近，但沒有逐條核對原因。Logan、Redland 約一半的路線跨區；Scenic Rim 沒有以它為主的路線。〔C-01、C-36〕',
+      'Ordered by population, largest first. Each route is counted in the local government area holding most of its stops, so a route crossing areas is counted once. Scheduled timetable for one sampled Wednesday each (1 April 2020, 14 October 2026). The peak was 446 routes in March 2024. Brisbane City’s fall came around the time of the 2025 Metro and bus network changes, but the reason has not been checked route by route. About half of the routes in Logan and Redland cross areas; no route is based mainly in Scenic Rim. [C-01, C-36]'
+    ]));
     return figure;
   }
 
@@ -656,11 +845,14 @@
     const figure = table(t(['尖峰一過，多數火車線每小時只剩 2 班', 'After the peak, most train lines drop to 2 trains an hour']),
       [t(['火車線（量測站）', 'Line (measuring station)']), t(['平日 7–9 點', 'Weekdays 7–9 am']),
         t(['平日 10–15 點', 'Weekdays 10 am–3 pm']), t(['平日 19–22 點', 'Weekdays 7–10 pm']),
-        t(['週六 10–15 點', 'Saturday 10 am–3 pm'])], rows);
-    figure.append(inline(node('figcaption', null, { class: 'figure-note' }), t([
-      '數字越大班次越密；每小時 2 班約 30 分鐘一班，標底色加粗的是不到每小時 1 班。2026 年 10 月的表定時刻表，抽查 10 月 21 日（週三）與 24 日（週六），沒有週日；表定班次不等於實際開出。每條線只量一個站：從市區出發、只有這條線停的第一站，所以只算這條線自己的班次。依平日早上的班次由多到少排列。以 Doomben 線的 Clayfield 為例：抽查的週三與週六 10–15 點，往市區直達最長分別隔 30 和 60 分鐘，附近另有 300、322 公車；已查的鐵路工程沒有公布這一站的週末增班。準點率是全網數字：2026 年 6 月全天班次履行率 99.84%（依官方做法排除風災等無法控制的事件），不能代表個別車站的候車。〔C-02、C-12、C-14、C-39〕',
-      'Higher numbers mean more frequent trains; 2 an hour is about one every 30 minutes, and cells in bold with a shaded background are below 1 an hour. October 2026 timetable, sampled on 21 October (Wednesday) and 24 October (Saturday); Sunday is not covered, and scheduled services are not the same as services actually run. Each line is measured at one station, the first one out from the city served only by that line, so only that line’s own trains are counted. Ordered by weekday morning frequency, highest first. Take Clayfield on the Doomben line: on the sampled Wednesday and Saturday between 10 am and 3 pm, the longest gaps between direct inbound trains were 30 and 60 minutes, and buses 300 and 322 run nearby; the rail projects checked have announced no weekend service increase for this station. Punctuality is a network-wide figure: in June 2026, 99.84% of scheduled services were delivered across the day (adjusted, as the official method does, to exclude events such as storms that are beyond control), which does not represent waiting at individual stations. [C-02, C-12, C-14, C-39]'
-    ])));
+        t(['週六 10–15 點', 'Saturday 10 am–3 pm'])], rows, true);
+    figure.append(note(t, [
+      '數字越大班次越密；每小時 2 班約 30 分鐘一班，標底色加粗的是不到每小時 1 班。',
+      'Higher numbers mean more frequent trains; 2 an hour is about one every 30 minutes, and cells in bold with a shaded background are below 1 an hour.'
+    ], [
+      '2026 年 10 月的表定時刻表，抽查 10 月 21 日（週三）與 24 日（週六），沒有週日；表定班次不等於實際開出。每條線只量一個站：從市區出發、只有這條線停的第一站，所以只算這條線自己的班次。依平日早上的班次由多到少排列。以 Doomben 線的 Clayfield 為例：抽查的週三與週六 10–15 點，往市區直達最長分別隔 30 和 60 分鐘，附近另有 300、322 公車；已查的鐵路工程沒有公布這一站的週末增班。準點率是全網數字：2026 年 6 月全天班次履行率 99.84%（依官方做法排除風災等無法控制的事件），不能代表個別車站的候車。〔C-02、C-12、C-14、C-39〕',
+      'October 2026 timetable, sampled on 21 October (Wednesday) and 24 October (Saturday); Sunday is not covered, and scheduled services are not the same as services actually run. Each line is measured at one station, the first one out from the city served only by that line, so only that line’s own trains are counted. Ordered by weekday morning frequency, highest first. Take Clayfield on the Doomben line: on the sampled Wednesday and Saturday between 10 am and 3 pm, the longest gaps between direct inbound trains were 30 and 60 minutes, and buses 300 and 322 run nearby; the rail projects checked have announced no weekend service increase for this station. Punctuality is a network-wide figure: in June 2026, 99.84% of scheduled services were delivered across the day (adjusted, as the official method does, to exclude events such as storms that are beyond control), which does not represent waiting at individual stations. [C-02, C-12, C-14, C-39]'
+    ]));
     return figure;
   }
 
@@ -680,10 +872,13 @@
         labelAt: [at('2018–19'), at('2024–25')] // the years the text compares
       }
     });
-    chart.append(inline(node('p', null, { class: 'figure-note' }), t([
-      'Translink 東南昆士蘭全路網一年的搭乘次數（一人一次單向移動），四捨五入到百萬。年度是 7 月到隔年 6 月，灰底是受疫情影響的年度。總數沒有考慮人口增加，除以人口的結果見下一張圖。〔C-33〕',
-      'A year’s passenger trips on the whole Translink network in South East Queensland (one person making one one-way journey), rounded to the nearest million. Years run from July to June, and the shaded years were affected by the pandemic. The totals do not allow for population growth; the next chart divides them by population. [C-33]'
-    ])));
+    chart.append(note(t, [
+      '總數沒有考慮人口增加，除以人口的結果見下一張卡。',
+      'The totals do not allow for population growth; the next card divides them by population.'
+    ], [
+      'Translink 東南昆士蘭全路網一年的搭乘次數（一人一次單向移動），四捨五入到百萬。年度是 7 月到隔年 6 月，灰底是受疫情影響的年度。〔C-33〕',
+      'A year’s passenger trips on the whole Translink network in South East Queensland (one person making one one-way journey), rounded to the nearest million. Years run from July to June, and the shaded years were affected by the pandemic. [C-33]'
+    ]));
     return chart;
   }
 
@@ -703,10 +898,13 @@
         labelAt: [at('2018–19')] // the pre-pandemic year the text compares with
       }
     });
-    chart.append(inline(node('p', null, { class: 'figure-note' }), t([
-      'Translink 東南昆士蘭全路網的年度搭乘次數（一人一次單向移動），除以 11 個地方政府的年中估計常住人口；兩者範圍接近但不相同。年度是 7 月到隔年 6 月，灰底是受疫情影響的年度。2025–26 年度的人口要到 2027 年才公布，所以這一年留空。疫情前每人每年約 53 到 55 次，表示搭乘次數跟著人口增加；2021–22 年度最低 30.7 次；2024–25 年度有 50 分票價先試辦、再常態化。搭乘次數增加不代表班次和座位夠用。〔C-33〕',
-      'Annual passenger trips on the whole Translink network in South East Queensland (one person making one one-way journey), divided by the mid-year estimated resident population of the 11 local government areas; the two areas are close but not identical. Years run from July to June, and the shaded years were affected by the pandemic. Population for 2025–26 will not be published until 2027, so that year is left blank. Before the pandemic each person made about 53 to 55 trips a year, meaning trips grew in step with the population; the low was 30.7 in 2021–22; 50-cent fares were trialled and then made permanent during 2024–25. More trips do not mean that services and seats are sufficient. [C-33]'
-    ])));
+    chart.append(note(t, [
+      '2025–26 年度的人口要到 2027 年才公布，所以這一年留空；搭乘次數增加不代表班次和座位夠用。',
+      'Population for 2025–26 will not be published until 2027, so that year is left blank; more trips do not mean that services and seats are sufficient.'
+    ], [
+      'Translink 東南昆士蘭全路網的年度搭乘次數（一人一次單向移動），除以 11 個地方政府的年中估計常住人口；兩者範圍接近但不相同。年度是 7 月到隔年 6 月，灰底是受疫情影響的年度。疫情前每人每年約 53 到 55 次，表示搭乘次數跟著人口增加；2021–22 年度最低 30.7 次；2024–25 年度有 50 分票價先試辦、再常態化。〔C-33〕',
+      'Annual passenger trips on the whole Translink network in South East Queensland (one person making one one-way journey), divided by the mid-year estimated resident population of the 11 local government areas; the two areas are close but not identical. Years run from July to June, and the shaded years were affected by the pandemic. Before the pandemic each person made about 53 to 55 trips a year, meaning trips grew in step with the population; the low was 30.7 in 2021–22; 50-cent fares were trialled and then made permanent during 2024–25. [C-33]'
+    ]));
     return chart;
   }
 
@@ -737,10 +935,13 @@
         labelAt: [at('2019H2'), at('2024H1')] // the half years the text compares with
       }
     });
-    chart.append(inline(node('p', null, { class: 'figure-note' }), t([
-      'Translink 每週公布的東南昆士蘭全路網搭乘次數（一人一次單向移動），依週結束日歸到上半年（1–6 月）或下半年（7–12 月）後取平均。50 分票價 2024 年 8 月 5 日起試辦、2025 年 2 月 10 日常態化；M1 於 2025 年 6 月上路。平日和週末合計，無法分開。2026 年 1 月底到 4 月初缺資料，所以 2026 年不畫。〔C-38〕',
-      'Weekly passenger trips on the whole Translink network in South East Queensland (one person making one one-way journey), averaged by the half year (January–June or July–December) of each week’s end date. 50-cent fares began as a trial on 5 August 2024 and became permanent on 10 February 2025; the M1 began in June 2025. Weekdays and weekends are combined and cannot be separated. Data are missing from late January to early April 2026, so 2026 is not shown. [C-38]'
-    ])));
+    chart.append(note(t, [
+      '2026 年 1 月底到 4 月初缺資料，所以 2026 年不畫。',
+      'Data are missing from late January to early April 2026, so 2026 is not shown.'
+    ], [
+      'Translink 每週公布的東南昆士蘭全路網搭乘次數（一人一次單向移動），依週結束日歸到上半年（1–6 月）或下半年（7–12 月）後取平均。50 分票價 2024 年 8 月 5 日起試辦、2025 年 2 月 10 日常態化；M1 於 2025 年 6 月上路。平日和週末合計，無法分開。〔C-38〕',
+      'Weekly passenger trips on the whole Translink network in South East Queensland (one person making one one-way journey), averaged by the half year (January–June or July–December) of each week’s end date. 50-cent fares began as a trial on 5 August 2024 and became permanent on 10 February 2025; the M1 began in June 2025. Weekdays and weekends are combined and cannot be separated. [C-38]'
+    ]));
     return chart;
   }
 
@@ -759,10 +960,13 @@
       data: data.figures.n9.map((row) => ({ label: name(row.line), value: row.limited, display: row.limited.toFixed(1) + '%' })),
       labelsAboveWhenNarrow: true // on phones "Ipswich/Rosewood" was clipped at the left edge
     });
-    chart.append(inline(node('p', null, { class: 'figure-note' }), t([
-      '比例越高越擠；0% 表示這段時間各站都預測有空位。Translink 服務空位預測（Service Capacity Tracker）把每條線、每一站、每 15 分鐘車上擠不擠分成三級：可能有空位、還有一些空位、空間有限（可能要站）；比例是週一到週五 7:00–8:45 各站各時段中，預測為「空間有限」的比例。開放資料 2025-06-06 更新，早於 Metro 上路；官方沒有公開預測根據哪段期間的搭乘資料，也沒有公開各級門檻。單位是「站 × 15 分鐘」，不是班次或人數；沒有班次的時段也算一格，比例可能偏低。7:30 前後最擠，9 點以後沒有。只能看出哪裡擠，看不出比以前擠了多少。〔C-37〕',
-      'The higher the share, the more crowded; 0% means every stop in this period is forecast to have space. Translink’s Service Capacity Tracker rates how crowded trains will be for every line, stop and 15-minute period in three levels: space available, some space available, and limited space (you may have to stand). The share is the proportion of stop-and-period cells from 7:00 to 8:45 on weekdays forecast as “limited space”. The open data were last updated on 6 June 2025, before Metro started; Translink does not publish the period of travel data behind the forecasts or the thresholds for each level. The unit is stop × 15 minutes, not services or passengers; periods without a service also count as a cell, so the shares may be understated. It is busiest around 7:30 and there are none after 9 am. The data show where trains are crowded, not how much more crowded than before. [C-37]'
-    ])));
+    chart.append(note(t, [
+      '比例越高越擠；單位是「站 × 15 分鐘」，不是班次或人數，看不出比以前擠了多少。',
+      'The higher the share, the more crowded; the unit is stop × 15 minutes, not services or passengers, and the data cannot show how much more crowded than before.'
+    ], [
+      '0% 表示這段時間各站都預測有空位。Translink 服務空位預測（Service Capacity Tracker）把每條線、每一站、每 15 分鐘車上擠不擠分成三級：可能有空位、還有一些空位、空間有限（可能要站）；比例是週一到週五 7:00–8:45 各站各時段中，預測為「空間有限」的比例。開放資料 2025-06-06 更新，早於 Metro 上路；官方沒有公開預測根據哪段期間的搭乘資料，也沒有公開各級門檻。沒有班次的時段也算一格，比例可能偏低。7:30 前後最擠，9 點以後沒有。〔C-37〕',
+      '0% means every stop in this period is forecast to have space. Translink’s Service Capacity Tracker rates how crowded trains will be for every line, stop and 15-minute period in three levels: space available, some space available, and limited space (you may have to stand). The share is the proportion of stop-and-period cells from 7:00 to 8:45 on weekdays forecast as “limited space”. The open data were last updated on 6 June 2025, before Metro started; Translink does not publish the period of travel data behind the forecasts or the thresholds for each level. Periods without a service also count as a cell, so the shares may be understated. It is busiest around 7:30 and there are none after 9 am. [C-37]'
+    ]));
     return chart;
   }
 
@@ -781,10 +985,13 @@
         labelAt: [n3.hours.indexOf(9)] // Q92: the off-peak gap the text describes, 12 vs 4
       }
     });
-    chart.append(inline(node('p', null, { class: 'figure-note' }), t([
-      '往市區方向的主線（舊 111／M1）。07–08 時是早尖峰，兩年都是每小時 12 班；增加的主要在其他時段。同站另有 555，未畫入（07 時 5→4 班、08 時 4→4 班）。表定班次，各抽查一個週三，不是實際行車紀錄。〔C-21〕',
-      'Inbound trunk services (old 111 / M1). In the morning peak, both years have 12 services in the hour starting at 7 am and 12 in the hour starting at 8 am; the increase is mainly at other times. Route 555 also serves the stop and is not shown (7 am: 5 to 4 services; 8 am: 4 to 4). Scheduled timetable for one sampled Wednesday in each year, not operating records. [C-21]'
-    ])));
+    chart.append(note(t, [
+      '07–08 時是早尖峰，兩年都是每小時 12 班；增加的主要在其他時段。',
+      'In the morning peak, both years have 12 services in the hour starting at 7 am and 12 in the hour starting at 8 am; the increase is mainly at other times.'
+    ], [
+      '往市區方向的主線（舊 111／M1）。同站另有 555，未畫入（07 時 5→4 班、08 時 4→4 班）。表定班次，各抽查一個週三，不是實際行車紀錄。〔C-21〕',
+      'Inbound trunk services (old 111 / M1). Route 555 also serves the stop and is not shown (7 am: 5 to 4 services; 8 am: 4 to 4). Scheduled timetable for one sampled Wednesday in each year, not operating records. [C-21]'
+    ]));
     return chart;
   }
 
@@ -796,10 +1003,10 @@
         t(['每輛舒適載客', 'Comfortable capacity per vehicle']), t(['每小時名額', 'Places an hour'])],
       [[t(['舊 111（2025-05-14 週三）', 'Old 111 (Wed 14 May 2025)']), '12', t(['沒有公開資料', 'Not published']), t(['算不出', 'Cannot be calculated'])],
         [t(['M1（2026-10-21 週三）', 'M1 (Wed 21 Oct 2026)']), '12', t(['150 人', '150']), t(['約 1,800', 'About 1,800'])]]);
-    figure.append(inline(node('figcaption', null, { class: 'figure-note' }), t([
-      'Eight Mile Plains 往市區的主線，表定班次，各抽查一個週三。M1 每輛 150 人是官方的舒適載客，車長 24.4 公尺，市府說約是一般公車的兩倍長。同站另有 555，未計入（07 時 5 班變 4 班）。〔C-21〕',
-      'Inbound trunk services at Eight Mile Plains, scheduled timetable, one sampled Wednesday each. The M1’s 150 per vehicle is the official comfortable capacity; vehicles are 24.4 metres long, which the council says is about twice a standard bus. Route 555 also serves the stop and is not counted (7 am: 5 services to 4). [C-21]'
-    ])));
+    figure.append(note(t, ['表定班次，各抽查一個週三。', 'Scheduled timetable, one sampled Wednesday each.'], [
+      'Eight Mile Plains 往市區的主線。M1 每輛 150 人是官方的舒適載客，車長 24.4 公尺，市府說約是一般公車的兩倍長。同站另有 555，未計入（07 時 5 班變 4 班）。〔C-21〕',
+      'Inbound trunk services at Eight Mile Plains. The M1’s 150 per vehicle is the official comfortable capacity; vehicles are 24.4 metres long, which the council says is about twice a standard bus. Route 555 also serves the stop and is not counted (7 am: 5 services to 4). [C-21]'
+    ]));
     return figure;
   }
 
@@ -814,48 +1021,65 @@
         [t(['上限（每方向）', 'Limit (each direction)']), t(['Merivale Bridge 路段尖峰每小時 24 列', '24 trains an hour in the peak through the Merivale Bridge section']),
           t(['新路段多達 24 列（未說明時段）', 'Up to 24 trains on the new line (no time period stated)'])],
         [t(['開始載客', 'First passengers']), '—', t(['2029 年（估計）', '2029 (estimate)'])]]);
-    figure.append(inline(node('figcaption', null, { class: 'figure-note' }), t([
-      '「現在」出自州政府 2017 年的跨河鐵路商業個案第 3 章。同一份商業個案的需求預測，Infrastructure Australia 2017 年評為偏高（乘客成長比過去十年實際快 7 倍），所以這裡不用預測。完工後的 24 列出自交付局網站，沒有說明是每小時或尖峰，不能和 Merivale Bridge 的每小時 24 列相加。〔C-06、C-23、C-41〕',
-      '“Now” is from Chapter 3 of the state government’s 2017 Cross River Rail business case. Infrastructure Australia judged that business case’s demand forecasts too high in 2017 (patronage growing 7 times faster than in the previous decade), so no forecasts are used here. The 24 trains for the new line are from the delivery authority’s website, which does not say whether this is per hour or in the peak, so it cannot be added to Merivale Bridge’s 24 an hour. [C-06, C-23, C-41]'
-    ])));
+    figure.append(note(t, [
+      '完工後的 24 列沒有說明是每小時或尖峰，不能和 Merivale Bridge 的每小時 24 列相加。',
+      'The 24 trains for the new line are not stated as per hour or in the peak, so they cannot be added to Merivale Bridge’s 24 an hour.'
+    ], [
+      '「現在」出自州政府 2017 年的跨河鐵路商業個案第 3 章。同一份商業個案的需求預測，Infrastructure Australia 2017 年評為偏高（乘客成長比過去十年實際快 7 倍），所以這裡不用預測。完工後的 24 列出自交付局網站。〔C-06、C-23、C-41〕',
+      '“Now” is from Chapter 3 of the state government’s 2017 Cross River Rail business case. Infrastructure Australia judged that business case’s demand forecasts too high in 2017 (patronage growing 7 times faster than in the previous decade), so no forecasts are used here. The 24 trains for the new line are from the delivery authority’s website. [C-06, C-23, C-41]'
+    ]));
     return figure;
   }
 
   // Chapter 4, peak and outskirts: Logan and Gold Coast Faster Rail before and after (C-23).
   function loganTable(t) {
-    const figure = table(t(['Logan 線：快車和站站停共用兩條軌道，四線化後分開跑', 'Logan line: express and all-stops trains share two tracks; with four tracks they run separately']),
+    // Q136: "express" in plain words: Gold Coast trains that stop only at major stations.
+    const figure = table(t(['Logan 線：只停大站和每站都停的車擠在同樣兩條軌道上，四線化後分開跑', 'Logan line: trains stopping only at major stations and all-stations trains squeeze onto the same two tracks; with four tracks they run separately']),
       [t(['項目', 'Item']), t(['改建前', 'Before']), t(['四線化後（官方預期）', 'After quadruplication (official expectation)'])],
-      [[t(['Kuraby 至 Beenleigh 的軌道', 'Tracks, Kuraby to Beenleigh']), t(['2 條，快車和站站停共用', 'Two, shared by express and all-stops trains']), t(['4 條，兩種車分開跑', 'Four, with the two kinds of service separated'])],
+      [[t(['Kuraby 至 Beenleigh 的軌道', 'Tracks, Kuraby to Beenleigh']), t(['2 條，只停大站和每站都停的車共用', 'Two, shared by trains stopping only at major stations and all-stations trains']), t(['4 條，兩種車分開跑', 'Four, with the two kinds of service separated'])],
         [t(['每小時上限', 'Limit an hour']), t(['最多 12 列', 'Up to 12 trains']), t(['未公布', 'Not published'])],
-        [t(['尖峰', 'Peak']), t(['疫情前快車到 Altandi 已只剩站位', 'Before the pandemic, express trains were standing room only by Altandi']),
+        [t(['尖峰', 'Peak']), t(['疫情前只停大站的車到 Altandi 已只剩站位', 'Before the pandemic, trains stopping only at major stations were standing room only by Altandi']),
           t(['預期每 5 分鐘一班、隨到隨搭（未指明車站）', 'Turn-up-and-go every 5 minutes expected (stations not specified)'])],
         [t(['估計交付', 'Estimated delivery']), '—', t(['2031 年', '2031'])]]);
-    figure.append(inline(node('figcaption', null, { class: 'figure-note' }), t([
-      'Infrastructure Australia 2022 年評估的商業個案；每 5 分鐘一班是營運模擬的乘客候車體驗，沒有改建後的軌道上限，所以運能增加多少算不出。交付年份取審計署列出的 2031 年。現在早上八點到 Loganlea，等 4 分鐘搭 08:04 的車，08:44 到 Central（抽查日表定）；完工後停站與班表仍要重新核對。〔C-09、C-23〕',
-      'Business case evaluated by Infrastructure Australia in 2022; every 5 minutes is the passenger waiting experience from operational modelling, and no post-upgrade track limit is given, so the added capacity cannot be calculated. The delivery year is the 2031 listed by the Queensland Audit Office. Today, arriving at Loganlea at 8 am means a 4-minute wait for the 08:04, reaching Central at 08:44 (sampled timetable); stopping patterns and timetables will need checking again after completion. [C-09, C-23]'
-    ])));
+    figure.append(note(t, [
+      '沒有改建後的軌道上限，所以運能增加多少算不出。',
+      'No post-upgrade track limit is given, so the added capacity cannot be calculated.'
+    ], [
+      'Infrastructure Australia 2022 年評估的商業個案；只停大站的車是往返黃金海岸的列車，尖峰每小時有兩班每站都停的車要在 Bethania 等 4 到 6 分鐘讓它通過。每 5 分鐘一班是營運模擬的乘客候車體驗。交付年份取審計署列出的 2031 年。現在早上八點到 Loganlea，等 4 分鐘搭 08:04 的車，08:44 到 Central（抽查日表定）；完工後停站與班表仍要重新核對。〔C-09、C-23、C-46〕',
+      'Business case evaluated by Infrastructure Australia in 2022; the trains stopping only at major stations are Gold Coast services, and in each peak hour two all-stations trains wait 4 to 6 minutes at Bethania to let them pass. Every 5 minutes is the passenger waiting experience from operational modelling. The delivery year is the 2031 listed by the Queensland Audit Office. Today, arriving at Loganlea at 8 am means a 4-minute wait for the 08:04, reaching Central at 08:44 (sampled timetable); stopping patterns and timetables will need checking again after completion. [C-09, C-23, C-46]'
+    ]));
     return figure;
   }
 
-  // Chapter 7 (Q132 item 3): the three pressures, now and once the projects are finished.
-  function pressureTable(t) {
-    const figure = table(t(['三項壓力：現在與完工後', 'The three pressures: now and once the projects are finished']),
-      [t(['壓力', 'Pressure']), t(['現在（第 3 章）', 'Now (Chapter 3)']), t(['完工後（第 4 章，官方預期）', 'Once finished (Chapter 4, official expectations)'])],
-      [[t(['尖峰進城擠', 'Crowded peak trips into the city']), t(['M1 班距沒變，多載多少算不出；Garden City 直達變少', 'M1 frequency unchanged, added capacity unknown; fewer direct services from Garden City']),
-        t(['跨河鐵路（2029）、Logan 線四線化（2031）增加鐵路容量；能多載多少算不出', 'Cross River Rail (2029) and four tracks on the Logan line (2031) add rail capacity; how much more they carry cannot be calculated'])],
-        [t(['離峰班次少', 'Sparse off-peak services']), t(['M1 走廊每小時 4 班變 12 班，只限這條走廊', 'M1 corridor went from 4 services an hour to 12, on this corridor only']),
-          t(['沒有查到離峰班次規劃', 'No off-peak service plans found'])],
-        [t(['人口往外圍長', 'Population growing on the outskirts']), t(['兩項改革都沒有專門處理', 'Neither reform is aimed at the outskirts']),
-          t(['Logan 線擴建、Caloundra 接上鐵路；Ipswich 在查核範圍內沒有鐵路擴建', 'Logan line expanded and Caloundra joins the rail network; no rail extension for Ipswich within the scope checked'])]]);
-    figure.append(inline(node('figcaption', null, { class: 'figure-note' }), t([
-      '年份是審計署列出、由交付機構提供的估計。工程清單依挑選規則選出，「沒有」只代表查核範圍內沒有。〔C-21、C-22、C-23、C-30、C-42〕',
-      'Years are estimated delivery years provided by the delivery agencies and listed by the Queensland Audit Office. The project list follows the selection rules, so “none” means none within the scope checked. [C-21, C-22, C-23, C-30, C-42]'
-    ])));
+  // Chapter 7 (Q138): each project against the two layers, Games timing and post-Games fit with
+  // population growth. Replaces the three-pressures table (author decision, 2026-11-29).
+  function projectTable(t) {
+    const figure = table(t(['兩項工程兩層都對得上；The Wave 主要幫到跨區旅行；Ipswich 人口在長，卻沒有工程', 'Two projects fit both layers; The Wave mainly helps travel between regions; Ipswich is growing with no project']),
+      [t(['工程', 'Project']), t(['奧運：賽前蓋得完嗎', 'Games: finished in time?']), t(['賽後：走在人口成長的地方嗎', 'After the Games: where the population is growing?']), t(['判斷', 'Judgement'])],
+      [[t(['跨河鐵路', 'Cross River Rail']), t(['2029 年載客，依估計趕得上；主場館靠它的新 Exhibition 站', 'Passenger services in 2029, on track by current estimates; the main stadium relies on its new Exhibition station']),
+        t(['解決市中心過河的瓶頸；工作最集中在市中心，官方說它讓其他鐵路的改善更可行', 'Relieves the city-centre river crossing; jobs are most concentrated in the inner city, and officially it makes other rail improvements more feasible']),
+        t(['兩層都對得上', 'Fits both layers'])],
+        [t(['Logan 至黃金海岸鐵路', 'Logan and Gold Coast Faster Rail']), t(['2031 年，時程緊', '2031, tight']),
+          t(['經過五年人口增幅第二的 Logan（17.4%），通往黃金海岸', 'Runs through Logan, with the second-fastest five-year growth (17.4%), to the Gold Coast']),
+          t(['兩層都對得上，但時程緊', 'Fits both layers, but tight'])],
+        [t(['The Wave 一期', 'The Wave Stage 1']), t(['2032 年只到 Caloundra；陽光海岸體育場要靠二期，二期完工年份未定', '2032, reaching only Caloundra; the Sunshine Coast Stadium depends on Stage 2, which has no completion year']),
+          t(['陽光海岸五年增 12.9%；IA 指出主要服務跨區旅行，當地移動近九成靠汽車', 'The Sunshine Coast grew 12.9% in five years; IA finds it mainly serves travel between regions, with nearly nine in ten local trips by car']),
+          t(['主要幫到跨區旅行；賽時到場館要靠二期', 'Mainly helps travel between regions; reaching the venue depends on Stage 2'])],
+        [t(['Ipswich（缺口）', 'Ipswich (gap)']), t(['查核範圍內沒有鐵路擴建；GIICA 九大計畫也沒有', 'No rail extension within the scope checked, and none in GIICA’s nine programs']),
+          t(['推估成長最快，2021 到 2046 年約翻倍', 'Projected to grow fastest, roughly doubling from 2021 to 2046']),
+          t(['人口在長，卻沒有工程', 'Population growing, but no project'])]]);
+    figure.append(note(t, [
+      '判斷只看路線和人口成長區重不重疊，算不出省下或多花的錢。',
+      'The judgement only shows whether routes overlap the growth areas; it cannot show money saved or spent twice.'
+    ], [
+      '年份是審計署列出、由交付機構提供的估計。工程清單依挑選規則選出，「沒有」只代表查核範圍內沒有。GIICA 的人口推估是昆士蘭政府統計處 2023 年版，和第 2 章的版次不同，所以表中人口用第 2 章的數字。跨河鐵路「讓其他鐵路的改善更可行」是官方說法，和「工作最集中在市中心」合起來看是本篇的推論。〔C-01、C-06、C-07、C-23、C-27、C-30、C-44、C-45、C-46〕',
+      'Years are estimated delivery years provided by the delivery agencies and listed by the Queensland Audit Office. The project list follows the selection rules, so “none” means none within the scope checked. GIICA’s population projections are from the Queensland Government Statistician’s Office 2023 edition, a different edition from Chapter 2, so the table uses Chapter 2’s figures. That Cross River Rail makes other rail improvements more feasible is the official description; reading it together with jobs being concentrated in the inner city is this report’s inference. [C-01, C-06, C-07, C-23, C-27, C-30, C-44, C-45, C-46]'
+    ]));
     return figure;
   }
 
   // F8 and F9, chapter 6 (Q59): 億澳幣 in Chinese, A$ million in English, at the source's precision.
-  function moneyChart(charts, t, lang, title, rows, note) {
+  function moneyChart(charts, t, lang, title, rows, noteText) {
     const zh = lang !== 'en';
     const values = rows.map(([label, id]) => {
       const amount = Number(data.funding[id].amount);
@@ -865,16 +1089,17 @@
       return { label: Array.isArray(label) ? t(label) : label, value, display };
     });
     const chart = charts.build({ title: t(title), type: 'bar', data: values });
-    chart.append(inline(node('p', null, { class: 'figure-note' }), t(note)));
+    chart.append(note(t, noteText, null)); // short, so shown in full (Q134 item 1)
     return chart;
   }
 
-  function comparisonChart(charts, title, suffix, values, note) {
+  // `noteBox` comes from note().
+  function comparisonChart(charts, title, suffix, values, noteBox) {
     const chart = charts.build({
       title, suffix, type: 'bar',
       data: values.map(([label, value]) => ({ label, value }))
     });
-    chart.append(inline(node('p', null, { class: 'figure-note' }), note));
+    chart.append(noteBox);
     return chart;
   }
 
@@ -910,10 +1135,13 @@
     ]);
     const figure = table(t(['八項工程與政策的財源', 'Funding for eight projects and policies']),
       [t(['項目', 'Item']), t(['出資者', 'Funders']), t(['金額與用途', 'Amount and scope']), t(['支出或付款（截至日）', 'Expenditure or payments (as at the date shown)'])], rows);
-    figure.append(inline(node('figcaption', null, { class: 'figure-note' }), t([
-      '跨河鐵路全案連同相關工程估計約 190.41 億，其中隧道與地下站的設計、興建與維護約 124 億；新列車計畫 95 億含興建與 20 年營運維護。表中兩案都用資本預算，跨河鐵路採審計摘要的約 98 億（細表 98.25 億）。Metro 開通準備與新版公車路網有共同項目。部分工程總額已含未來營運維護：審計署列出跨河鐵路 2024 年 12 月主體成本 106 億中，含 26 億未來營運與維護（未寫涵蓋幾年）；這些是併在工程總額裡的估計，不是逐年、逐線的營運費。點金額可開啟來源。〔C-13、C-31〕',
-      'Cross River Rail’s whole project, together with associated works, is estimated at about A$19.041 billion, of which about A$12.4 billion is for the design, construction and maintenance of the tunnels and underground stations; the Queensland Train Manufacturing Program’s A$9.5 billion includes construction and 20 years of operations and maintenance. The table uses capital budgets for both. For Cross River Rail it uses the audit summary figure of about A$9.8 billion; the detailed audit table gives A$9.825 billion. Metro launch preparation and the new bus network share some work. Some project totals already include future operations and maintenance: the Queensland Audit Office lists Cross River Rail’s core project cost in December 2024 as A$10.6 billion, including A$2.6 billion for future operations and maintenance (without stating how many years it covers); these are estimates folded into project totals, not year-by-year or line-by-line operating costs. Select an amount to open its source. [C-13, C-31]'
-    ])));
+    figure.append(note(t, [
+      '部分工程總額已含未來營運維護，不是逐年、逐線的營運費；點金額可開啟來源。',
+      'Some project totals already include future operations and maintenance, not year-by-year or line-by-line operating costs; select an amount to open its source.'
+    ], [
+      '跨河鐵路全案連同相關工程估計約 190.41 億，其中隧道與地下站的設計、興建與維護約 124 億；新列車計畫 95 億含興建與 20 年營運維護。表中兩案都用資本預算，跨河鐵路採審計摘要的約 98 億（細表 98.25 億）。Metro 開通準備與新版公車路網有共同項目。審計署列出跨河鐵路 2024 年 12 月主體成本 106 億中，含 26 億未來營運與維護（未寫涵蓋幾年）；這些是併在工程總額裡的估計。〔C-13、C-31〕',
+      'Cross River Rail’s whole project, together with associated works, is estimated at about A$19.041 billion, of which about A$12.4 billion is for the design, construction and maintenance of the tunnels and underground stations; the Queensland Train Manufacturing Program’s A$9.5 billion includes construction and 20 years of operations and maintenance. The table uses capital budgets for both. For Cross River Rail it uses the audit summary figure of about A$9.8 billion; the detailed audit table gives A$9.825 billion. Metro launch preparation and the new bus network share some work. The Queensland Audit Office lists Cross River Rail’s core project cost in December 2024 as A$10.6 billion, including A$2.6 billion for future operations and maintenance (without stating how many years it covers); these are estimates folded into project totals. [C-13, C-31]'
+    ]));
     return figure;
   }
 
@@ -953,9 +1181,16 @@
     document.title = content.title;
     if (mapObserver) mapObserver.disconnect();
     const map = corridorMap(t);
+    const venueMap = corridorMap(t, note(t, [
+      '場館位置是 2025 年 3 月的州政府方案，之後仍可能調整。',
+      'Venue locations are the state government’s March 2025 plan and may still change.'
+    ], [
+      '只畫審計署列出、在東南昆士蘭的新建與升級場館（16 處），相鄰的 Chandler 與 Belmont、Southport 與 Labrador 各合為一點，位置為概略；沿用的既有場館，例如在 Gabba 打的板球，不在這份清單上。審計署共列 19 處，GIICA 網站列 17 處，差的是黃金海岸市政府出資交付的 2 處。東南昆士蘭以外的 Toowoomba（馬術）、Rockhampton（划船）、Cairns（Barlow Park）不畫。交通是 GIICA 100 天審查各場館段落的寫法；射擊、網球、激流中心沒有查到。年份是審計署 2025 年 6 月列出的估計。〔C-43、C-44〕',
+      'Shows only the new and upgraded venues in South East Queensland on the audit office’s list (16 venues), with neighbouring Chandler and Belmont, and Southport and Labrador, each merged into one point; locations are approximate. Existing venues used as they are, such as the Gabba for cricket, are not on this list. The audit office lists 19 venues and GIICA’s website 17; the difference is the 2 delivered and funded by the City of Gold Coast. Toowoomba (equestrian), Rockhampton (rowing) and Cairns (Barlow Park), outside South East Queensland, are not drawn. Transport follows the wording of each venue section in GIICA’s 100-day review; nothing was found for the shooting, tennis and whitewater venues. Years are the audit office’s June 2025 estimates. [C-43, C-44]'
+    ]));
     charts.clear();
     const cover = node('header', null, { class: 'report-panel' });
-    cover.append(node('h1', content.title), node('p', t(['資料查核至 2026-11-27', 'Research checked to 27 November 2026']), { class: 'report-meta' }));
+    cover.append(node('h1', content.title), node('p', t(['資料查核至 2026-11-29', 'Research checked to 29 November 2026']), { class: 'report-meta' }));
     // No opening text under the title (Q118): the numbered chapter list is the table of contents.
     const nav = node('nav', null, { class: 'report-nav', 'aria-label': t(['章節導覽', 'Chapters']) });
     const chapters = node('ol');
@@ -973,70 +1208,77 @@
       share.className = 'chapter-link';
       heading.append(node('h2', (i + 1) + '. ' + chapter.title), share);
       section.append(heading);
-      // Figures sit right after the paragraph they support (Q85): chapter -> paragraph number -> figures.
-      const figuresAfter = {
+      // Q135 cards: chapter -> paragraph number -> () => [first, ...rest]. `first` becomes a card
+      // holding that paragraph as its explanation (figure, then the sentences); each of `rest`
+      // becomes a card of its own right after it. One finding per card (item 1).
+      const cards = {
         0: {
-          0: () => [modeCards(t)],
-          1: () => [modeTripsChart(charts, t)],
-          2: () => [busRoutesTable(t)]
+          1: () => [modeCards(t)],
+          2: () => [modeTripsChart(charts, t)],
+          3: () => [busRoutesTable(t)]
         },
-        // Chapter 2 (Q133): observation units, figure first, then one or two sentences.
         1: {
-          0: () => [populationChart(charts, t)],
-          1: () => [jobsChart(charts, t)],
-          3: () => [networkHistory(t)],
-          4: () => [networkOverview(t)],
-          5: () => [commuteChart(charts, t)],
-          6: () => [tripsChart(charts, t), ridershipChart(charts, t)],
-          7: () => [crowdingChart(charts, t)],
-          9: () => [trainFrequencyTable(t)]
+          1: () => [populationChart(charts, t)],
+          2: () => [jobsChart(charts, t)],
+          4: () => [networkHistory(t), networkOverview(t)],
+          6: () => [commuteChart(charts, t)],
+          7: () => [tripsChart(charts, t)],
+          8: () => [ridershipChart(charts, t)],
+          9: () => [crowdingChart(charts, t)],
+          11: () => [trainFrequencyTable(t)]
         },
-        // Chapter 3 (Q132 item 6): what changed and demand, then peak, off-peak, outskirts.
-        // Each figure comes first and the paragraph after it says what it shows (item 2).
+        // Chapter 3: the M1 diagram goes with "what changed", N10 with the weekly trips (item 1).
         2: {
-          2: () => [schematic(t, [0], ['M1：從 Eight Mile Plains 沿公車專用道進市中心', 'M1: from Eight Mile Plains along the busway into the city centre']),
-            weeklyTripsChart(charts, t)],
-          3: () => [comparisonChart(charts,
+          2: () => [schematic(t, [0], ['M1：從 Eight Mile Plains 沿公車專用道進市中心', 'M1: from Eight Mile Plains along the busway into the city centre'])],
+          3: () => [weeklyTripsChart(charts, t)],
+          4: () => [comparisonChart(charts,
             t(['兩個五月，M1 走廊上車刷卡紀錄從 19.4 萬增至 38.3 萬筆', 'Card taps at boarding on the M1 corridor, two Mays: 194,000 to 383,000']), '',
             [['111 + 160 · 2025-05', 193986], ['M1 · 2026-05', 382655]],
-            t(['只計 go card 和感應銀行卡。轉乘一次就多一筆紀錄，同期路網也有調整。這不代表搭車的人加倍，也無法區分新乘客和原本乘客搭得更多。兩個月份都在 50 分票價常態化之後；上車紀錄也無法看出有多少人從開車改搭。〔C-04〕',
-              'Go card and contactless bank cards only. Each transfer adds another record, and the network changed at the same time. This does not mean the number of people travelling doubled, and the data cannot separate new passengers from existing passengers travelling more. Both months fall after 50-cent fares became permanent; boarding records also cannot show how many people switched from driving. [C-04]']))],
-          5: () => [peakTable(t)],
-          6: () => [comparisonChart(charts,
+            note(t, ['轉乘一次就多一筆紀錄，這不代表搭車的人加倍。', 'Each transfer adds another record, so this does not mean the number of people travelling doubled.'],
+              ['只計 go card 和感應銀行卡。同期路網也有調整，也無法區分新乘客和原本乘客搭得更多。兩個月份都在 50 分票價常態化之後；上車紀錄也無法看出有多少人從開車改搭。〔C-04〕',
+                'Go card and contactless bank cards only. The network changed at the same time, and the data cannot separate new passengers from existing passengers travelling more. Both months fall after 50-cent fares became permanent; boarding records also cannot show how many people switched from driving. [C-04]']))],
+          6: () => [peakTable(t)],
+          7: () => [comparisonChart(charts,
             t(['Garden City 直達市區的班次，從 149 班減為 93 班', 'Direct services from Garden City to the city fell from 149 to 93']), '',
             [[t(['2025-05-14 週三', 'Wed 14 May 2025']), 149], [t(['2026-10-21 週三', 'Wed 21 Oct 2026']), 93]],
-            t(['從 Garden City 車廠站牌（MacGregor St，兩個站牌）直達 Cultural Centre 的全天表定班次，2026 年只剩 150 路。原本搭 160 的人，有些可能要到 Upper Mt Gravatt 轉搭 M1；沒有轉乘紀錄可以確認。〔C-22〕',
-              'All-day scheduled direct services from the Garden City depot stops (MacGregor St, two stops) to Cultural Centre; in 2026 only route 150 remains. Some former 160 passengers may need to transfer to the M1 at Upper Mt Gravatt; there are no transfer records to confirm this. [C-22]']))],
-          8: () => [hourlyChart(charts, t)]
+            note(t, ['原本搭 160 的人，有些可能要到 Upper Mt Gravatt 轉搭 M1；沒有轉乘紀錄可以確認。', 'Some former 160 passengers may need to transfer to the M1 at Upper Mt Gravatt; there are no transfer records to confirm this.'],
+              ['從 Garden City 車廠站牌（MacGregor St，兩個站牌）直達 Cultural Centre 的全天表定班次，2026 年只剩 150 路。〔C-22〕',
+                'All-day scheduled direct services from the Garden City depot stops (MacGregor St, two stops) to Cultural Centre; in 2026 only route 150 remains. [C-22]']))],
+          9: () => [hourlyChart(charts, t)]
         },
-        // Chapter 4 opens with the map of its three railways, the M1 drawn pale (Q132 5-2).
+        // Chapter 4 opens with the map of its three railways, the M1 drawn pale (Q132 5-2);
+        // map and stop diagram share one card (Q135 item 1).
         3: {
-          1: () => [map.figure, schematic(t, railways,
-            ['三條鐵路的主要站點，與各自主要回應的壓力', 'Key stops on the three railways, and the pressure each mainly answers'], true)],
-          2: () => [crossRiverTable(t)],
-          3: () => [loganTable(t)],
-          7: () => [comparisonChart(charts,
-            t(['The Wave：2046 年陽光海岸的旅次中，私人車輛的比例有沒有鐵路幾乎一樣', 'The Wave: in 2046 the private vehicle share of Sunshine Coast trips is almost the same with or without the railway']), '%',
+          1: () => [railwayCard(t, map)],
+          3: () => [crossRiverTable(t)],
+          4: () => [loganTable(t)],
+          8: () => [comparisonChart(charts,
+            // Q137: the source sentence gives no year, so the title carries none.
+            t(['The Wave 主要服務往返布里斯本的人：陽光海岸當地的移動，有沒有鐵路都近九成靠汽車', 'The Wave mainly serves people travelling to and from Brisbane: with or without the railway, nearly nine in ten local Sunshine Coast trips are by car']), '%',
             [[t(['沒有這條鐵路', 'Without the railway']), 87.7], [t(['有到 Maroochydore 的整條鐵路', 'With the full railway to Maroochydore']), 87.3]],
-            t(['2024 年商業個案的需求模型，模擬的是從 Beerwah 到 Maroochydore 的整條鐵路；現在的規劃改為鐵路到 Birtinya，再接往機場的 Metro 式服務，所以只能當參考。比例是陽光海岸產生的旅次中，私人車輛（開車或搭車）佔的比例。同一份商業個案說，大眾運輸分擔率只從 1.4% 升到 1.9%。〔C-23〕',
-              'The demand model in the 2024 business case simulated a full railway from Beerwah to Maroochydore; the current plan has changed to rail to Birtinya followed by a Metro-style service to the airport, so these figures are for reference only. The share is private vehicles (as driver or passenger) among trips produced on the Sunshine Coast. The same business case says the public transport mode share rises only from 1.4% to 1.9%. [C-23]']))]
+            note(t, ['模型模擬的是到 Maroochydore 的整條鐵路，現在的規劃已改，只能當參考。', 'The model simulated a full railway to Maroochydore; the plan has since changed, so these figures are for reference only.'],
+              ['2024 年商業個案的需求模型；現在的規劃改為鐵路到 Birtinya，再接往機場的 Metro 式服務。比例是陽光海岸產生的旅次中，私人車輛（開車或搭車）佔的比例；原文這句沒寫年份，同段談的是 2046 年的整條鐵路。同一份商業個案說，大眾運輸分擔率只從 1.4% 升到 1.9%；推估到 2046 年，陽光海岸約 93% 的就業者在當地工作。〔C-23〕',
+                'The demand model in the 2024 business case; the current plan has changed to rail to Birtinya followed by a Metro-style service to the airport. The share is private vehicles (as driver or passenger) among trips produced on the Sunshine Coast; the source sentence gives no year, and the same paragraph discusses the full railway in 2046. The same business case says the public transport mode share rises only from 1.4% to 1.9%, and that by 2046 about 93% of Sunshine Coast workers are projected to work locally. [C-23]']))]
         },
-        // Chapter 5 (Q133 item 2): Games demand first, then the timeline against 2032.
-        4: { 0: () => [gamesDemandChart(charts, t)], 2: () => [milestones(t)] },
+        // Chapter 5 (Q139): venues, Games demand, then the timeline with the bullets as its explanation.
+        4: { 2: () => [venueMap.figure], 3: () => [gamesDemandChart(charts, t)], 6: () => [milestones(t)] },
         // Chapter 6 (Q133 item 2): funding table, then subsidy and fare revenue as separate units.
         5: {
-          0: () => [finance(t, lang)],
-          1: () => [moneyChart(charts, t, lang, ['營運補助一年將近 30 億澳幣，還在增加（億澳幣）', 'The operating subsidy is close to A$3 billion a year and rising (A$ million)'],
+          1: () => [finance(t, lang)],
+          2: () => [moneyChart(charts, t, lang, ['營運補助一年將近 30 億澳幣，還在增加（億澳幣）', 'The operating subsidy is close to A$3 billion a year and rising (A$ million)'],
             [[['2025–26 估計實支', '2025–26 estimated actual'], '0053'], [['2026–27 預算', '2026–27 budget'], '0054']],
             ['州預算所列，涵蓋東南昆士蘭一般公共交通營運：2025–26 年估計約 27.87 億，2026–27 年預算約 29.46 億。〔C-11〕',
               'State budget figures covering general public transport operations in South East Queensland: about A$2.787 billion estimated for 2025–26 and about A$2.946 billion budgeted for 2026–27. [C-11]'])],
-          2: () => [moneyChart(charts, t, lang, ['50 分票價實施後，部門帳列票收少了約七成（億澳幣）', 'Since 50-cent fares, departmental fare revenue has fallen by about 70% (A$ million)'],
+          3: () => [moneyChart(charts, t, lang, ['50 分票價實施後，部門帳列票收少了約七成（億澳幣）', 'Since 50-cent fares, departmental fare revenue has fallen by about 70% (A$ million)'],
             [['2023–24', '0044'], ['2024–25', '0045'], ['2025–26', '0076']],
             ['部門帳列票收，範圍與東南昆士蘭營運補助不同。期間 50 分票價先試辦再常態實施；州預算另列常態 50 分票價五年合計 15.22 億。〔C-11〕',
               'Departmental fare revenue, with different coverage from the South East Queensland operating subsidy. 50-cent fares were first trialled and then made permanent during this period; the state budget separately lists A$1.522 billion over five years for permanent 50-cent fares. [C-11]'])]
         },
-        6: { 1: () => [pressureTable(t)] }
+        6: {}
       }[i] || {};
+      // Cards without an explanation paragraph, placed after paragraph p (chapter 7's table
+      // follows its lead-in, Q138).
+      const after = { 6: { 2: () => [projectTable(t)] } }[i] || {};
       const paragraphs = chapter.body.split('\n\n');
       if (paragraphs.length !== paragraphCounts[i]) {
         console.error('Chapter ' + (i + 1) + ' has ' + paragraphs.length + ' paragraphs; figure positions assume ' + paragraphCounts[i] + '.');
@@ -1044,19 +1286,36 @@
       let subheadings = 0;
       const number = () => (i + 1) + '.' + (++subheadings) + ' ';
       paragraphs.forEach((paragraph, p) => {
-        prose(section, paragraph, number);
-        if (figuresAfter[p]) section.append(...figuresAfter[p]());
+        if (cards[p]) {
+          const [first, ...rest] = cards[p]();
+          section.append(card(t, first, [paragraph]), ...rest.map((element) => card(t, element)));
+        } else prose(section, paragraph, number);
+        if (after[p]) section.append(...after[p]().map((element) => card(t, element)));
       });
       return section;
     });
     report.replaceChildren(cover, ...panels, sources(t));
     charts.draw(true);
-    redrawMap = map.draw;
+    redrawMap = () => { map.draw(); venueMap.draw(); };
     redrawMap();
-    mapObserver = new ResizeObserver(map.draw);
-    mapObserver.observe(map.figure);
-    mapObserver.observe(map.figure.querySelector("canvas"));
+    mapObserver = new ResizeObserver(redrawMap);
+    for (const m of [map, venueMap]) {
+      mapObserver.observe(m.figure);
+      mapObserver.observe(m.figure.querySelector("canvas"));
+    }
   }
+
+  // Q134 item 3: paper cannot be clicked, so printing opens every collapsed note and
+  // restores the reader's own open/closed state afterwards.
+  let printOpened = [];
+  window.addEventListener('beforeprint', () => {
+    printOpened = [...document.querySelectorAll('details.card-more:not([open])')];
+    printOpened.forEach((details) => { details.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    printOpened.forEach((details) => { details.open = false; });
+    printOpened = [];
+  });
 
   render(Site.getLang());
   Site.onLangChange(render);

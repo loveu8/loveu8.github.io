@@ -56,9 +56,13 @@ figure { margin: var(--space-lg) 0; }
   .route li::after { transform: translateX(-40%); }
   .report-table, .report-table tbody, .report-table tr, .report-table th, .report-table td { display: block; }
   .report-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .report-table tbody tr { border: 1px solid var(--color-border); border-radius: var(--radius-lg); margin-bottom: var(--space-sm); padding: var(--space-sm); }
-  .report-table tbody th, .report-table td { border: 0; padding: var(--space-xs) var(--space-sm); }
+  /* Q135 item 2: inside a card each row is separated by a divider, not boxed (no nested cards). */
+  .report-table tbody tr { border-bottom: 1px solid var(--color-border); padding: var(--space-sm) 0; }
+  .report-table tbody tr:last-child { border-bottom: 0; }
+  .report-table tbody th, .report-table td { border: 0; padding: var(--space-xs) 0; }
   .cell-label { display: block; color: var(--color-text-muted); font-weight: 600; }
+  .table-compact td { display: flex; justify-content: space-between; gap: var(--space-md); }
+  .table-compact .cell-label { display: inline; font-weight: 400; }
 }
 @media print {
   .site-header, .chapter-link { display: none; }
@@ -102,7 +106,11 @@ figure { margin: var(--space-lg) 0; }
   font-weight: 700;
 }
 .map-summary { font-size: var(--fs-sm); }
-@media print { .corridor-map { display: none; } }
+/* The map itself cannot be read on paper; the card's text, stop diagram and venue list still print. */
+@media print { .corridor-map canvas, .map-controls, .map-summary, .map-localities { display: none; } }
+.venue-list { margin: var(--space-md) 0; padding-left: var(--space-lg); }
+.venue-list li { margin-bottom: var(--space-sm); }
+.venue-list .figure-note { display: block; }
 
 .chart-card svg { display: block; max-width: 100%; height: auto; }
 
@@ -122,7 +130,8 @@ figure { margin: var(--space-lg) 0; }
 
 /* Funding table: a reporting date never splits at its hyphens (Q93). */
 .fund-date { white-space: nowrap; }
-@media print { .chart-card, .tl-item { break-inside: avoid; } }
+/* Every finding is a card now, some long (tables, timelines), so only their parts avoid page breaks. */
+@media print { .chart-plot, .stat-grid, .tl-item { break-inside: avoid; } .card-title { break-after: avoid; } }
 
 /* N6 mode cards (Q112–Q114): same pattern as the STARLUX stat and stat-grid, on the type
    scale (no viewport-scaled number). Four across on wide screens, two by two on phones.
@@ -133,10 +142,6 @@ figure { margin: var(--space-lg) 0; }
   align-items: baseline;
   gap: var(--space-xs) var(--space-sm);
   margin: var(--space-sm) 0 var(--space-md);
-  padding: var(--space-md);
-  background: var(--color-primary-soft);
-  border: 1px solid var(--color-primary-border);
-  border-radius: var(--radius-md);
 }
 .mode-overview .stat-value { font-size: var(--fs-xl); font-weight: 800; color: var(--color-primary-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mode-overview .stat-label { font-size: var(--fs-sm); color: var(--color-text-muted); }
@@ -147,10 +152,7 @@ figure { margin: var(--space-lg) 0; }
   margin: 0 0 var(--space-sm);
   padding: 0;
   list-style: none;
-  background: var(--color-border-soft);
-  border: 1px solid var(--color-border-soft);
-  border-radius: var(--radius-md);
-  overflow: hidden;
+  background: var(--color-border-soft); /* the 1px gaps draw the dividers; no outer frame inside the card (Q135 item 2) */
 }
 .stat-cell {
   display: flex;
@@ -174,13 +176,31 @@ figure { margin: var(--space-lg) 0; }
 }
 @media print { .mode-cards { break-inside: avoid; } }
 
-.network-overview {
-  background: var(--color-surface-soft);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-md);
+/* Q134 / Q135 cards: one finding per card. The card frame is .chart-card from report.css. */
+.obs-card { margin: var(--space-lg) 0; }
+.obs-card > .card-title { margin: 0 0 var(--space-sm); font-size: var(--fs-base); font-weight: 700; line-height: 1.5; color: var(--color-text); }
+.obs-card .card-subtitle { margin: var(--space-lg) 0 0; font-size: var(--fs-sm); color: var(--color-text); }
+.card-text { margin-top: var(--space-md); }
+.card-text > p, .card-text > ul { margin: 0 0 var(--space-sm); }
+.card-note { margin-top: var(--space-sm); }
+.card-note > .figure-note { margin: 0 0 var(--space-xs); }
+.card-more summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-primary-strong);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
 }
-.network-overview h3 { margin: 0; }
+.card-more summary::-webkit-details-marker { display: none; }
+/* inline-flex drops the browser's marker, so the arrow is drawn here (Q134: "▸ Sources and method"). */
+.card-more summary::before { content: "▸"; margin-right: var(--space-xs); }
+.card-more[open] > summary::before { content: "▾"; }
+.card-more > .figure-note { margin: 0 0 var(--space-sm); }
+.card-claims a { white-space: nowrap; }
+@media print { .card-more summary { display: none; } }
 .network-overview p { margin-block: var(--space-xs); }
 .network-links {
   display: flex;
