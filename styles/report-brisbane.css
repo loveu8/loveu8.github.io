@@ -81,6 +81,19 @@ figure { margin: var(--space-lg) 0; }
   border-radius: var(--radius-lg);
   background: var(--color-surface-soft);
 }
+.route[data-project="3"] li[data-state="planned"]::before { border-color: var(--chart-2); }
+.route[data-project="1"] li[data-state="works"]::before { border-color: var(--chart-1); }
+.route[data-project] li[data-state="open"]::before { border-color: var(--color-text-muted); }
+.route li[data-state="metro"]::before {
+  border-color: var(--color-text-muted);
+  border-top-style: dotted;
+  border-left-style: dotted;
+  border-left-width: 0;
+}
+@media (max-width: 680px) {
+  .route li[data-state="metro"]::before { border-left-width: 2px; }
+}
+
 .map-controls {
   display: flex;
   flex-wrap: wrap;

@@ -8,9 +8,8 @@ sources and journeys are kept as they are. Mapping:
     "# title"            -> title
     "## N title"         -> chapters[N-1] (number dropped; the page adds it)
     "## 附錄" / Appendix  -> not copied (the page has its own sources section)
-The line between the H1 and the first "##" is the draft's own note and is skipped.
-There is no opening section any more (Q118): the page shows the title and the
-chapter list only, so a "## 開場" / "## Opening" heading stops the script.
+The first paragraph after the H1 is the draft's own note and is skipped.
+Any remaining paragraphs before the first chapter become the cover lead.
 """
 import json
 import re
@@ -25,6 +24,7 @@ def parse(path):
     with open(path, encoding='utf-8') as f:
         lines = f.read().splitlines()
     title = None
+    front_matter = []
     blocks = []  # [heading, lines]
     for line in lines:
         if line.startswith('# '):
@@ -33,6 +33,8 @@ def parse(path):
             blocks.append([line[3:].strip(), []])
         elif blocks:
             blocks[-1][1].append(line)
+        elif title is not None:
+            front_matter.append(line)
     if not title:
         sys.exit(f'{path}: no "# " title')
 
@@ -54,7 +56,8 @@ def parse(path):
     for ch in chapters[:-1]:  # the last chapter is itself the conclusion
         if not re.search(r'\n\*\*(本章結論。|Takeaway\.)\*\*', ch['body']):
             sys.exit(f'{path}: chapter "{ch["title"]}" has no takeaway marker')
-    return {'title': title, 'chapters': chapters}
+    _, _, lead = text(front_matter).partition('\n\n')
+    return {'title': title, 'lead': lead, 'chapters': chapters}
 
 
 def main():
