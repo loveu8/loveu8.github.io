@@ -377,9 +377,10 @@ NABC 官方結果只寫店名，所以多一步「這家是不是得獎的那家
 | Six of One Coffee Roasters | Espresso（Las Flores Java） | QLD | Roastery Door（烘焙廠兼咖啡吧） | The Mills Precinct, 1A/279 Ruthven St, Toowoomba City QLD 4350 | -27.555154,151.9541469 | 營業 | 官網 Contact：週一至五 6:30–13:00、週六 7:00–12:00，只收現場客；Roastery 頁寫店內烘豆、有 25 種咖啡和 coffee flight。Google Maps 分類「Coffee roastery」★ 4.8。老闆 Jason & Lucy。The Baker's Duck（Toowoomba 麵包店）只是用他們的豆子，不是自家店 |
 | **Auro Speciality Coffee** | Alternative Milk（Peach Cobbler） | SA | 沒有咖啡店 | — | — | — | 官網自稱 Adelaide 的家庭微型烘豆廠，主打網購（含寄新加坡、紐西蘭）；Contact 只寫 email 和「Adelaide, South Australia」，沒有地址和營業時間；Google Maps 搜不到 → **REJECTED**（之後 Instagram 若出現門市可再查） |
 | **Yahava KoffeeWorks** | Decaf（Rainfall） | WA | 只有加盟店 | — | — | — | 官網加盟頁：「Each KoffeeWorks, Kwik Koffee Drive Thru, and Kiosk is owned and operated by a franchise partner.」WA 有 2 間 KoffeeWorks、13 間 Kwik Koffee，另有 Sidekick by Yahava（Margaret River，Google Maps 分類 Cafe，官網列在 Kwik 底下）→ 依 D2 加盟店不收，**REJECTED** |
-| Omina Coffee | Large Chain Milk | QLD？ | 找不到 | — | — | **PARTIAL** | BeanScene 搜尋摘要寫 Brisbane、Large Franchise Milk；官網、Google Maps 都找不到。屬大型連鎖組，可能是連鎖或代工品牌，要等 BeanScene 原文 |
+| **Omina Coffee** | Large Franchise Milk | QLD | 找不到 | — | — | — | BeanScene 原文：「Large Franchise Milk – Omina Coffee (Brisbane)」；Large Chain 組限 20 家店以上的企業。官網、Google Maps 都找不到這個名字的店 → 連鎖組的獎沒有指定門市（D2），也查不到門市，**REJECTED** |
+| **Nomad Coffee Group** | Large Franchise Espresso | VIC | 沒有自己名字的咖啡店 | — | — | — | BeanScene 原文：「Large Franchise Espresso – Nomad Coffee Group (Melbourne)」，彙整頁表格漏了這面。Nomad 是 Black Bag 的母公司，替 The Coffee Club、ALDI、San Churro 代烘（上面 Black Bag 已 REJECTED）→ **REJECTED** |
 
-**小結**：VERIFIED 增加 1 家 1 間（Six of One）；REJECTED 2 家（Auro 沒有門市、Yahava 加盟）；PARTIAL 1 家（Omina）。
+**小結**：VERIFIED 增加 1 家 1 間（Six of One，BeanScene 確認是 Espresso 金牌）；REJECTED 4 家（Auro 沒有門市、Yahava 加盟、Omina 連鎖組且查不到門市、Nomad 代工）。
 
 **2026 又拿金牌的 PARTIAL 店：重查（2026-12-02）**
 

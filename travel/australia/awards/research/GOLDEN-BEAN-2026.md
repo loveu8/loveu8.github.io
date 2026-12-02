@@ -33,7 +33,30 @@
 - 來源：https://ogabee.com.au/pages/our-awards
 - 2026 只寫總數，沒有咖啡名和類別：「Overall Champion Runner Up」；Gold 1、Silver 6、Bronze 15（合計 22，和彙整頁內文的「(22)」一致）。
 - 彙整頁表格只有 9 面金牌、內文說官方 10 面，缺的那面很可能是 O'GaBee 的金牌，但類別未知。
-- BeanScene 賽後報導（彙整頁多筆的來源）自動讀取回 403，還沒讀到原文。
+- BeanScene 賽後報導已讀（見下一節）：O'GaBee 的金牌不在報導列的 10 面裡。
+
+## BeanScene 賽後報導（2026-12-02 用使用者的 Chrome 讀取）
+
+- 來源：https://www.beanscenemag.com.au/golden-bean-australasia-wraps-up-2026-competition/ （Meg Kennedy，2026-06-23；自動讀取回 403，改用 Claude in Chrome）
+- 總冠軍：Sam Shi，Espresso Club（Brisbane）；文中說他是替澳洲小品牌代烘的 contract roaster。官網首頁拼 Sam Shih（衝突 C5 不變，人名不上網站）
+- 總亞軍：Michael Yeh，O'Gabee Coffee（Brisbane）
+- Small Chain 總冠軍：Espresso Club；Large Chain 總冠軍：Grinders Coffee（Large Chain 組限 20 家店以上的企業）
+- 報導寫 12 個類別，但只列 10 面分類金牌：
+
+| 類別 | 金牌（照報導原文） | 和彙整頁比 |
+|---|---|---|
+| Espresso | One of Six Coffee Roasters (Toowoomba) | 同 Six of One（報導把名字寫反） |
+| Milk-Based Coffee | Espresso Club (Brisbane) | 同 |
+| Pour-Over Filter | Latitude Coffee (Brisbane) | 同 |
+| Alternative Milk | Auro Specialty Coffee (Adelaide) | 同 |
+| Decaf | Yahava KoffeeWorks (Western Australia) | 同 |
+| Elite | White Horse Coffee (Sydney) | 同 |
+| Large Franchise Espresso | Nomad Coffee Group (Melbourne) | **彙整頁表格沒有，這是缺的第 10 面** |
+| Large Franchise Milk | Omina Coffee (Brisbane) | 同 |
+| Small Chain Espresso | Espresso Club | 同 |
+| Small Chain Milk | Espresso Club | 同 |
+
+- 沒列金牌的類別：Super Automatic，另有一個類別報導沒提名稱。O'GaBee 自稱的那 1 面金牌不在這 10 面裡，應該是在這兩個類別之一，或是沒列出的組別；類別仍未知。
 
 ## 和現有資料比對（2026-12-02）
 
