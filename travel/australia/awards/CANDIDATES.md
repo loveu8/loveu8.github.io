@@ -368,6 +368,19 @@ NABC 官方結果只寫店名，所以多一步「這家是不是得獎的那家
 
 **小結**：咖啡 VERIFIED 增加 4 家（Coffee Mentality、O'GaBee、Coffee Presto、Peak Coffee），加上 Glee 共 5 家、12 間咖啡店（2026-10-28 初稿誤寫 13 間，已更正）。PARTIAL 增加 2 家（Latitude、The Purple Haze）。
 
+### Golden Bean 2026 金牌：新候選查證（2026-12-02）
+
+來源：`research/golden_bean_2026_bestbeandeals.csv`（第三方彙整，官方結果還沒公布；見 `research/GOLDEN-BEAN-2026.md`）。門檻照 D1（使用者 2026-12-02 決定維持）。處理原則同上一節：烘豆商自己經營的店才收，加盟店不收。Google Maps 用無頭 Chrome 查（limited view，沒有評論數）。
+
+| 烘豆商 | Golden Bean 2026 金牌 | 州 | 咖啡店 | Google Maps 地址 | 座標 | 狀態 | 備註 |
+|---|---|---|---|---|---|---|---|
+| Six of One Coffee Roasters | Espresso（Las Flores Java） | QLD | Roastery Door（烘焙廠兼咖啡吧） | The Mills Precinct, 1A/279 Ruthven St, Toowoomba City QLD 4350 | -27.555154,151.9541469 | 營業 | 官網 Contact：週一至五 6:30–13:00、週六 7:00–12:00，只收現場客；Roastery 頁寫店內烘豆、有 25 種咖啡和 coffee flight。Google Maps 分類「Coffee roastery」★ 4.8。老闆 Jason & Lucy。The Baker's Duck（Toowoomba 麵包店）只是用他們的豆子，不是自家店 |
+| **Auro Speciality Coffee** | Alternative Milk（Peach Cobbler） | SA | 沒有咖啡店 | — | — | — | 官網自稱 Adelaide 的家庭微型烘豆廠，主打網購（含寄新加坡、紐西蘭）；Contact 只寫 email 和「Adelaide, South Australia」，沒有地址和營業時間；Google Maps 搜不到 → **REJECTED**（之後 Instagram 若出現門市可再查） |
+| **Yahava KoffeeWorks** | Decaf（Rainfall） | WA | 只有加盟店 | — | — | — | 官網加盟頁：「Each KoffeeWorks, Kwik Koffee Drive Thru, and Kiosk is owned and operated by a franchise partner.」WA 有 2 間 KoffeeWorks、13 間 Kwik Koffee，另有 Sidekick by Yahava（Margaret River，Google Maps 分類 Cafe，官網列在 Kwik 底下）→ 依 D2 加盟店不收，**REJECTED** |
+| Omina Coffee | Large Chain Milk | QLD？ | 找不到 | — | — | **PARTIAL** | BeanScene 搜尋摘要寫 Brisbane、Large Franchise Milk；官網、Google Maps 都找不到。屬大型連鎖組，可能是連鎖或代工品牌，要等 BeanScene 原文 |
+
+**小結**：VERIFIED 增加 1 家 1 間（Six of One）；REJECTED 2 家（Auro 沒有門市、Yahava 加盟）；PARTIAL 1 家（Omina）。
+
 ## 2.6 Step 1b 最終名單（2026-10-28）
 
 上網站的條件（`DATA-SCHEMA.md` 第 5 節）：獎項 VERIFIED＋門市 VERIFIED。下表只算這兩項都過的。
