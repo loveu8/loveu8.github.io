@@ -1,5 +1,6 @@
 .gstack/
-.claude/
+.claude/*
+!.claude/skills/
 ai_report/2026/reference/data/*.xlsx
 ai_report/2026/reference/data/brisbane-transport/raw/pages/
 ai_report/2026/reference/data/brisbane-transport/raw/od/
