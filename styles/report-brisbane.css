@@ -1,0 +1,229 @@
+body { line-height: 1.7; }
+.site-header { border-bottom: 1px solid var(--color-border); }
+.bar, .page { max-width: 960px; margin-inline: auto; padding: var(--space-md); }
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: max(var(--space-md), env(safe-area-inset-top));
+}
+.brand-link { color: var(--color-text); font-weight: 800; display: inline-flex; align-items: center; min-height: 44px; }
+.controls { display: flex; gap: var(--space-sm); }
+.page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+.report-panel { background: var(--color-surface); border: 1px solid var(--color-border-soft); border-radius: var(--radius-lg); padding: var(--space-lg); }
+h1, h2, h3 { line-height: 1.35; }
+h1 { font-size: var(--fs-xl); }
+h2 { font-size: var(--fs-lg); }
+h3 { font-size: var(--fs-md); }
+a { color: var(--color-primary-strong); }
+.report-meta, .figure-note { color: var(--color-text-muted); font-size: var(--fs-sm); }
+.button-row { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-md); padding: 0; list-style: none; }
+/* Table of contents under the title (Q118): one numbered chapter per line, no opening text. */
+.report-nav ol { margin: var(--space-md) 0 0; padding-left: var(--space-lg); }
+.report-nav li::marker { color: var(--color-text-muted); }
+.report-nav a { padding-block: var(--space-xs); }
+.report-nav a, .chapter-link { display: inline-flex; align-items: center; min-height: 44px; }
+.chapter-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+.chapter-link { font-size: var(--fs-sm); }
+.report-panel { scroll-margin-top: var(--space-lg); }
+figure { margin: var(--space-lg) 0; }
+.route { margin-block: var(--space-md); }
+.route ol { display: flex; padding: 0; list-style: none; margin: var(--space-sm) 0; }
+.route li { flex: 1; min-width: 0; position: relative; padding: var(--space-sm) var(--space-xs) 0 0; font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.route li::before { content: ""; display: block; width: 100%; position: absolute; inset: 0 auto auto 0; border-top: 2px solid var(--color-primary); }
+.route li:last-child::before { width: 0; }
+.route li::after { content: ""; position: absolute; inset: 0 auto auto 0; width: 8px; height: 8px; transform: translateY(-40%); border-radius: var(--radius-pill); background: var(--color-primary); }
+.route li[data-state="works"]::before { border-top-style: dashed; }
+.route li[data-state="upgrade"]::before { border-top: 4px dashed var(--chart-3); }
+.route li[data-state="planned"]::before { border-top-style: dotted; }
+.route strong { display: block; }
+.route > .figure-note { margin: var(--space-xs) 0 0; }
+.report-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.report-table th, .report-table td { text-align: start; vertical-align: top; border-bottom: 1px solid var(--color-border); padding: var(--space-sm); }
+.report-table thead { background: var(--color-surface-soft); }
+.cell-label { display: none; }
+/* N11 (Q127): fewer than one train an hour. Bold as well as colour, same pair as the "tight" milestone tag. */
+.cell-sparse { font-weight: 700; color: var(--color-warning-text); background: var(--color-warm-soft); padding: 0 var(--space-xs); border-radius: var(--radius-sm); }
+.source-list { overflow-wrap: anywhere; }
+@media screen and (max-width: 680px) {
+  .route ol { display: block; }
+  .route li { padding: 0 0 var(--space-sm) var(--space-md); }
+  .route li::before { width: 0; height: 100%; border-top: 0; border-left: 2px solid var(--color-primary); }
+  .route li[data-state="works"]::before { border-left-style: dashed; }
+  .route li[data-state="upgrade"]::before { border-top: 0; border-left: 4px dashed var(--chart-3); }
+  .route li[data-state="planned"]::before { border-left-style: dotted; }
+  .route li:last-child::before { height: 0; }
+  .route li::after { transform: translateX(-40%); }
+  .report-table, .report-table tbody, .report-table tr, .report-table th, .report-table td { display: block; }
+  .report-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* Q135 item 2: inside a card each row is separated by a divider, not boxed (no nested cards). */
+  .report-table tbody tr { border-bottom: 1px solid var(--color-border); padding: var(--space-sm) 0; }
+  .report-table tbody tr:last-child { border-bottom: 0; }
+  .report-table tbody th, .report-table td { border: 0; padding: var(--space-xs) 0; }
+  .cell-label { display: block; color: var(--color-text-muted); font-weight: 600; }
+  .table-compact td { display: flex; justify-content: space-between; gap: var(--space-md); }
+  .table-compact .cell-label { display: inline; font-weight: 400; }
+}
+@media print {
+  .site-header, .chapter-link { display: none; }
+  .report-nav a { min-height: 0; color: inherit; text-decoration: none; }
+  .page { display: block; padding: 0; }
+  .report-panel { margin-block: var(--space-md); padding: 0; border: 0; }
+  .route, .report-table tr { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
+
+.corridor-map canvas {
+  display: block;
+  width: 100%;
+  height: clamp(390px, 63vh, 620px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-soft);
+}
+.route[data-project="3"] li[data-state="planned"]::before { border-color: var(--chart-2); }
+.route[data-project="1"] li[data-state="works"]::before { border-color: var(--chart-1); }
+.route[data-project] li[data-state="open"]::before { border-color: var(--color-text-muted); }
+.route li[data-state="metro"]::before {
+  border-color: var(--color-text-muted);
+  border-top-style: dotted;
+  border-left-style: dotted;
+  border-left-width: 0;
+}
+@media (max-width: 680px) {
+  .route li[data-state="metro"]::before { border-left-width: 2px; }
+}
+
+.map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-block: var(--space-md);
+}
+.map-controls button {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+.map-controls button:hover { background-image: var(--state-layer-hover); }
+.map-controls button[aria-pressed="true"] {
+  color: var(--color-primary-strong);
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary-border);
+  font-weight: 700;
+}
+.map-summary { font-size: var(--fs-sm); }
+/* The map itself cannot be read on paper; the card's text, stop diagram and venue list still print. */
+@media print { .corridor-map canvas, .map-controls, .map-summary, .map-localities { display: none; } }
+.venue-list { margin: var(--space-md) 0; padding-left: var(--space-lg); }
+.venue-list li { margin-bottom: var(--space-sm); }
+.venue-list .figure-note { display: block; }
+
+.chart-card svg { display: block; max-width: 100%; height: auto; }
+
+/* F5 timeline categories (Q66, Q82): the tag text carries the meaning, colour only supports it. */
+.tl-tag {
+  display: inline-block;
+  margin-left: var(--space-xs);
+  padding: 0 var(--space-sm);
+  border: 1px solid;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  vertical-align: 1px;
+}
+.tl-tag-ok { background: var(--color-secondary-soft); color: var(--color-secondary-strong); border-color: var(--color-secondary-border); }
+.tl-tag-tight { background: var(--color-warm-soft); color: var(--color-warning-text); border-color: var(--color-warm-border); }
+
+/* Funding table: a reporting date never splits at its hyphens (Q93). */
+.fund-date { white-space: nowrap; }
+/* Every finding is a card now, some long (tables, timelines), so only their parts avoid page breaks. */
+@media print { .chart-plot, .stat-grid, .tl-item { break-inside: avoid; } .card-title { break-after: avoid; } }
+
+/* N6 mode cards (Q112–Q114): same pattern as the STARLUX stat and stat-grid, on the type
+   scale (no viewport-scaled number). Four across on wide screens, two by two on phones.
+   The mode colour is only a top rule matching the N7 legend; the name carries the meaning. */
+.mode-overview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs) var(--space-sm);
+  margin: var(--space-sm) 0 var(--space-md);
+}
+.mode-overview .stat-value { font-size: var(--fs-xl); font-weight: 800; color: var(--color-primary-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mode-overview .stat-label { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0 0 var(--space-sm);
+  padding: 0;
+  list-style: none;
+  background: var(--color-border-soft); /* the 1px gaps draw the dividers; no outer frame inside the card (Q135 item 2) */
+}
+.stat-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-md);
+  background: var(--color-surface-soft);
+  border-top: 3px solid var(--color-border);
+}
+.stat-cell[data-mode="bus"] { border-top-color: var(--chart-1); }
+.stat-cell[data-mode="rail"] { border-top-color: var(--chart-2); }
+.stat-cell[data-mode="tram"] { border-top-color: var(--chart-3); }
+.stat-cell[data-mode="ferry"] { border-top-color: var(--chart-4); }
+.stat-cell .mode-name { font-size: var(--fs-sm); color: var(--color-text); }
+.stat-cell .n { font-size: var(--fs-lg); font-weight: 800; color: var(--color-text); font-variant-numeric: tabular-nums; }
+.stat-cell .l { font-size: var(--fs-xs); color: var(--color-text-muted); line-height: 1.5; }
+@media screen and (max-width: 680px) {
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-cell { padding: var(--space-sm); }
+  .stat-cell .n { font-size: var(--fs-md); white-space: nowrap; }
+}
+@media print { .mode-cards { break-inside: avoid; } }
+
+/* Q134 / Q135 cards: one finding per card. The card frame is .chart-card from report.css. */
+.obs-card { margin: var(--space-lg) 0; }
+.obs-card > .card-title { margin: 0 0 var(--space-sm); font-size: var(--fs-base); font-weight: 700; line-height: 1.5; color: var(--color-text); }
+.obs-card .card-subtitle { margin: var(--space-lg) 0 0; font-size: var(--fs-sm); color: var(--color-text); }
+.card-text { margin-top: var(--space-md); }
+.card-text > p, .card-text > ul { margin: 0 0 var(--space-sm); }
+.card-note { margin-top: var(--space-sm); }
+.card-note > .figure-note { margin: 0 0 var(--space-xs); }
+.card-more summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-primary-strong);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.card-more summary::-webkit-details-marker { display: none; }
+/* inline-flex drops the browser's marker, so the arrow is drawn here (Q134: "▸ Sources and method"). */
+.card-more summary::before { content: "▸"; margin-right: var(--space-xs); }
+.card-more[open] > summary::before { content: "▾"; }
+.card-more > .figure-note { margin: 0 0 var(--space-sm); }
+.card-claims a { white-space: nowrap; }
+@media print { .card-more summary { display: none; } }
+.network-overview p { margin-block: var(--space-xs); }
+.network-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.network-links a { display: inline-flex; align-items: center; min-height: 44px; }
+@media screen and (max-width: 680px) {
+  .network-link-extra { display: none; }
+}
