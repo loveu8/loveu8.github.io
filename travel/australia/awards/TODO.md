@@ -239,7 +239,7 @@ Step 1b 還沒打勾的兩項（PARTIAL 再查、使用者送 Wayback）留到 S
     - 各州皇家農展會的烘焙組（例如 Royal Adelaide Show，Adelaide's Finest 有報導在那裡得很多獎）；還沒研究，不確定每州都有、官方結果查不查得到
 - [ ] 8 家 PARTIAL 重查（見 Step 1b：ISEO、Cacao、The Beekeeper's Bakery、White Horse、The Bean Cartel、Latitude、The Purple Haze、Riviera）；查完只會增加店家，加店要重新匯入 My Maps
   - 2026-11-03 查完，**等使用者決定（先擱置）**，還沒改 CSV：
-    - 建議收：**Cacao**（Google 評論：工廠兼辦公室，可直接過去、網購後到店自取，有人現場買馬卡龍 → 比照 Brazen Brownies 工廠門市）；**Latitude**（官網 Our Story 寫 BaseCamp 是「our flagship cafe」；BaseCamp, Shop 10/4 Cook Ct, North Lakes QLD 4509, -27.2143797,152.9978981，Google 252 則評論、網站連 latitudecoffee.com.au；店名不同要決定怎麼顯示）
+    - 建議收：**Cacao**（Google 評論：工廠兼辦公室，可直接過去、網購後到店自取，有人現場買馬卡龍 → 比照 Brazen Brownies 工廠門市）；**Latitude**（官網 Our Story 寫 BaseCamp 是「our flagship cafe」；BaseCamp, Shop 10/4 Cook Ct, North Lakes QLD 4509, -27.2143797,152.9978981，Google 252 則評論、網站連 latitudecoffee.com.au；店名不同要決定怎麼顯示）→ ✅ 2026-12-02 使用者決定收：標題「Latitude Coffee」、門市按鈕「📍 BaseCamp（North Lakes）」（見 `CANDIDATES.md` Golden Bean 2026 一節；隨 Golden Bean 2026 一起寫進 CSV）
     - 不收：**ISEO**（Instagram @iseo_patisserie「Pop-up & pre-order only」，D2）；**White Horse**（Sutherland Flora St 原址現在是 Dose Sutherland；官網 Family Cafés 指批發客戶；Sister Fox／Brother Fox 沒證據還是自營）
     - 仍 PARTIAL：**Riviera**（官網零售點沒列自己；Adelaide Farmers Market 攤位電話是自家號碼；Google 寫內用外帶 08:30 開，但評論多在超市買）；**The Bean Cartel**（Google 有門市服務、外帶，有人在烘豆廠買豆，但沒證據能現場喝）；**Beekeeper's**、**Purple Haze**（仍找不到）
     - 第一題（擱置中）：Cacao 要不要照工廠門市收
@@ -249,6 +249,13 @@ Step 1b 還沒打勾的兩項（PARTIAL 再查、使用者送 Wayback）留到 S
   - **每年 10 月**：雪梨皇家烘焙賽（9 月公布）
   - 每次：轉錄官方結果 → 查新店門市 → 寫 CSV → 重新產生 `data.js` → 頁尾資料整理日期 → 重新匯入 My Maps（使用者刪舊圖層）
 - [ ] 2027-08 第一次更新（第一項：Golden Bean 2026 結果，2026-10-28 還沒公布）
+  - Golden Bean 2026 提前做（分支 `golden-bean-2026-import`，2026-11-23 在 Codex 開頭、2026-12-02 接手）：官方 2026-12-02 仍未公布，使用者決定先用 Best Bean Deals 彙整（`research/GOLDEN-BEAN-2026.md`）
+    - [x] 名單轉錄 80 筆（2026-12-02）
+    - [x] 👤 門檻維持 D1（2026-12-02）
+    - [x] 新金牌候選查門市：Six of One VERIFIED、Auro／Yahava REJECTED、Omina PARTIAL（2026-12-02）
+    - [x] Latitude、White Horse 重查；👤 Latitude 收 BaseCamp（2026-12-02）
+    - [ ] 讀 BeanScene 賽後報導（自動讀取 403；要使用者接上 Chrome 擴充功能或貼內文）：第 10 面金牌、O'GaBee 金牌類別、Omina 是誰、Six of One 是不是金牌
+    - [ ] 寫 CSV（Six of One、Latitude BaseCamp、O'GaBee 2026、Latitude／White Horse 2026 獎項）→ 重新產生 `data.js` → 頁尾日期 → 檢查 → 重新匯入 My Maps
 - [ ] ~~咖啡廳、烘焙頁~~（2026-11-04 已修，`map-list.js` `renderFilters()`、左右鍵，見 `travel/australia/brisbane/CARD-PLAN.md`）和 Noosa 頁（`scripts/noosa.js`）也有「選篩選後焦點掉回頁首」的問題；咖啡廳、烘焙頁的類型篩選也還不能用左右鍵（同樣是 `innerHTML = ''` 重畫）；修法照 `awards.js` `renderFilters()`，改之前先拍 DOM 雜湊基準（2026-11-02 使用者選先只修得獎頁）
 - [ ] 之後的擴充候選：RAS Champion Coffee、BAA 其他賽事（Pie、Donut、各州 Baking Show）、和布里斯本咖啡廳頁互相標註（Espresso Club、Bellissimo）
 

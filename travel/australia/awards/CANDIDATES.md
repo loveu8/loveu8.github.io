@@ -385,7 +385,7 @@ NABC 官方結果只寫店名，所以多一步「這家是不是得獎的那家
 
 | 烘豆商 | 2026 金牌 | 重查結果 | 建議 |
 |---|---|---|---|
-| Latitude Coffee | Pour Over/Filter | 和 2026-11-03 相同：BaseCamp（Shop 10/4 Cook Ct, North Lakes QLD 4509，-27.2143797,152.9978981）仍營業，Google Maps 分類 Cafe ★ 4.4、網站連 latitudecoffee.com.au，官網 Our Story 稱它「our flagship cafe」。烘焙廠（Unit 2/28 Flinders Parade）Google Maps 分類 Coffee roastery ★ 4.7 | 收 BaseCamp（`TODO.md` 2026-11-03 建議）；店名不同，待使用者決定怎麼顯示 |
+| Latitude Coffee | Pour Over/Filter | 和 2026-11-03 相同：BaseCamp（Shop 10/4 Cook Ct, North Lakes QLD 4509，-27.2143797,152.9978981）仍營業，Google Maps 分類 Cafe ★ 4.4、網站連 latitudecoffee.com.au，官網 Our Story 稱它「our flagship cafe」。烘焙廠（Unit 2/28 Flinders Parade）Google Maps 分類 Coffee roastery ★ 4.7 | **收 BaseCamp**（使用者 2026-12-02 決定）：卡片標題寫品牌「Latitude Coffee」，門市按鈕寫「📍 BaseCamp（North Lakes）」。理由：獎頒給品牌，標題對得上獎項；和其他店「一個品牌、底下列門市」的寫法一致 |
 | White Horse Coffee | Elite（Colombia Jhoan Vergara，官網 2026-08-07 文章） | Codex 引用的 Visit Sutherland Shire 頁說「their own Sutherland cafe」，但沒地址、沒日期。官網 About：起家於「a single espresso bar in Sutherland's Flora Street」；Google Maps 上 Shop 2/137 Flora St 的「Flora Street Espresso」標永久歇業，同址現在是 Dose Sutherland。官網門市查詢（Stockist 外掛）列的是用他們豆子的咖啡店。烘焙廠（Unit 10/44-46 Flora St）Google Maps 分類 Coffee roastery ★ 4.7 | 維持不收（和 2026-11-03 相同）；旅遊網站寫的是已歇業的起家店 |
 
 ## 2.6 Step 1b 最終名單（2026-10-28）
