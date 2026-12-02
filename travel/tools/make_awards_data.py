@@ -61,7 +61,9 @@ ENUMS = {
     ("award_attributions", "attribution_status"): STATUSES,
     ("sources", "source_type"): ["official_results", "official_pdf", "official_page", "media", "business_site",
                                  "map"],
-    ("sources", "is_official"): ["yes", "no"],
+    # interim: a trade report quoting the organiser, accepted until the official results are out
+    # (Golden Bean 2026: BeanScene; user chose A, 2026-12-02). Shown on the card as a media report.
+    ("sources", "is_official"): ["yes", "no", "interim"],
     ("award_sources", "stance"): ["supports", "conflicts"],
 }
 LIST_COLUMNS = {("businesses", "business_type"), ("businesses", "related_refs")}
@@ -300,13 +302,21 @@ def check_ids(tables, errors):
                 errors.append("%s.csv:%d %s %s not in %s.csv" % (name, line(i), column, v, target))
 
 
-def check_awards(tables, errors):
+def interim_only(a):
+    # An interim source may back champions, golds and placings only, never a silver (user chose A,
+    # 2026-12-02: only the champions, runners-up and category golds the trade report names).
+    return val(a, "award_level") != "medal" or val(a, "medal_type") == "gold"
+
+
+def check_awards(tables, errors, warnings):
     sources = {val(s, "source_id"): s for s in tables["sources"]}
-    stances = {}
+    stances, interim = {}, set()
     for s in tables["award_sources"]:
-        official = val(sources.get(val(s, "source_id"), {}), "is_official") == "yes"
-        if official:
+        kind = val(sources.get(val(s, "source_id"), {}), "is_official")
+        if kind == "yes":
             stances.setdefault(val(s, "award_id"), set()).add(val(s, "stance"))
+        elif kind == "interim" and val(s, "stance") == "supports":
+            interim.add(val(s, "award_id"))
     seen = {}
     for i, a in enumerate(tables["awards"]):
         where = "awards.csv:%d" % line(i)
@@ -336,7 +346,15 @@ def check_awards(tables, errors):
             errors.append("%s award_id %s must start with %s-%d-" % (where, award_id, comp, year))
         if status and status != "VERIFIED" and not val(a, "verification_note"):
             errors.append("%s verification_note is empty (needed when status is %s)" % (where, status))
-        if status == "VERIFIED" and "supports" not in stances.get(award_id, ()):
+        official_support = "supports" in stances.get(award_id, ())
+        if status == "VERIFIED" and not official_support and award_id in interim:
+            if interim_only(a):
+                warnings.append("%s %s rests on an interim source only; replace it once the official results "
+                                "are published" % (where, award_id))
+            else:
+                errors.append("%s %s is a %s medal; an interim source backs only champions, golds and placings"
+                              % (where, award_id, medal))
+        elif status == "VERIFIED" and not official_support:
             errors.append("%s %s is VERIFIED but has no official supports source" % (where, award_id))
         if status == "VERIFIED" and "conflicts" in stances.get(award_id, ()):
             errors.append("%s %s is VERIFIED but an official source conflicts (make it DISPUTED)"
@@ -353,8 +371,18 @@ def check_awards(tables, errors):
 def expected_group(a):
     # GB classes are numbered (Cat 1 ...); champions go by their product ("Champion Biscuit"),
     # or overall when the title names none ("Champion Product of Show").
+    if val(a, "competition_id") == "GBA" and val(a, "class_code") == "CHAMPION":
+        return "overall"  # overall champion and runner-up
     if val(a, "competition_id") == "GBA" and val(a, "award_level") != "champion":
-        return GBA_GROUPS.get(re.sub(r"\D", "", val(a, "class_code")))
+        number = re.sub(r"\D", "", val(a, "class_code"))
+        if number:
+            return GBA_GROUPS.get(number)
+        # 2026: the trade report names the categories without numbers (12 categories, not 11)
+        name = val(a, "category").lower()
+        for word, group in (("espresso", "coffee_espresso"), ("milk", "coffee_milk"), ("filter", "coffee_filter")):
+            if word in name and not (word == "milk" and "alternative" in name):
+                return group
+        return "coffee_other"
     if val(a, "award_level") == "ranking":
         return "overall"  # a shop ranking names no item
     head = re.split(r"[(,]| [-–] ", val(a, "category"))[0].lower()  # RAS 2025 writes "Creative – Three"
@@ -453,7 +481,7 @@ def check(tables, today):
     errors, warnings = [], []
     check_cells(tables, errors)
     check_ids(tables, errors)
-    check_awards(tables, errors)
+    check_awards(tables, errors, warnings)
     check_attributions(tables, errors)
     check_locations(tables, today, errors, warnings)
     check_names(tables, warnings)
@@ -560,8 +588,11 @@ def award_entry(a, at, shown_ids, sources_for):
         # A retail award whose location has closed is kept at brand level.
         "locationId": val(at, "location_id") if val(at, "location_id") in shown_ids else None,
         "relation": val(at, "relationship_type"),
-        "sources": [{"title": val(s, "source_title"), "url": val(s, "source_url"),
-                     "archive": val(s, "archive_url"), "ref": val(s, "source_reference")} for s in sources],
+        "sources": [dict({"title": val(s, "source_title"), "url": val(s, "source_url"),
+                          "archive": val(s, "archive_url"), "ref": val(s, "source_reference")},
+                         # shown as a media report, official results not yet published
+                         **({"interim": True} if val(s, "is_official") == "interim" else {}))
+                    for s in sources],
         "verifiedAt": max(val(s, "verified_at") for s in sources),
     }
     if entry["relation"] == "staff_entry":
@@ -599,7 +630,8 @@ def build(tables):
         if val(s, "stance") == "supports":
             source = sources[val(s, "source_id")]
             sources_for.setdefault(val(s, "award_id"), []).append(source)
-            if val(source, "is_official") == "yes":
+            # check_awards already stopped an interim source from backing a silver.
+            if val(source, "is_official") in ("yes", "interim"):
                 official_supports.add(val(s, "award_id"))
 
     links, skipped = {}, []

@@ -1,6 +1,6 @@
 // 由 make_awards_data.py 產生，請勿手改；csv 更新後重新產生。
 var PAGE_DATA = {
-  "dataAsOf": "2026-11",
+  "dataAsOf": "2026-12",
   "myMapsEmbedUrl": "https://www.google.com/maps/d/embed?mid=1dNSM5BwCtwvCcUahY4jQAP_PADdrWBA&ehbc=2E312F&noprof=1&ll=-25.5,142&z=4",
   "competitions": [
     {
@@ -10115,6 +10115,531 @@ var PAGE_DATA = {
       }
     },
     {
+      "id": "B-ogabee",
+      "name": "O'GaBee & Co Coffee Roastery",
+      "types": [
+        "roaster",
+        "cafe"
+      ],
+      "scope": "retail",
+      "descZh": "店名來自創辦人養的邊境牧羊犬「GaBee」；2022 年從市中心擴展到北區的 Chermside。",
+      "descEn": "Named after the founder's border collie, GaBee; it expanded from the city to Chermside in the north in 2022.",
+      "website": "",
+      "instagram": "",
+      "related": [],
+      "locations": [
+        {
+          "id": "L-ogabee-brisbane-quarter",
+          "name": "Brisbane Quarter",
+          "address": "Shop 8/300 George St, Brisbane City QLD 4000",
+          "suburb": "Brisbane City",
+          "city": "Brisbane",
+          "state": "QLD",
+          "lat": -27.4699177,
+          "lng": 153.0221707,
+          "type": "standalone",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=O%27GaBee%20%26%20Co%20Coffee%20Roastery%20Shop%208/300%20George%20St%2C%20Brisbane%20City%20QLD%204000",
+          "google": {
+            "rating": 4.5,
+            "reviews": 100,
+            "checkedAt": "2026-11-04"
+          }
+        },
+        {
+          "id": "L-ogabee-queen-street",
+          "name": "Queen Street",
+          "address": "G11A/141 Queen St, Brisbane City QLD 4000",
+          "suburb": "Brisbane City",
+          "city": "Brisbane",
+          "state": "QLD",
+          "lat": -27.4696418,
+          "lng": 153.0258888,
+          "type": "standalone",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=O%27GaBee%20%26%20Co%20Coffee%20Roastery%20G11A/141%20Queen%20St%2C%20Brisbane%20City%20QLD%204000",
+          "google": {
+            "rating": 4.6,
+            "reviews": 81,
+            "checkedAt": "2026-11-04"
+          }
+        },
+        {
+          "id": "L-ogabee-chermside",
+          "name": "Westfield Chermside",
+          "address": "Shop 397, Westfield Chermside, Chermside QLD 4032",
+          "suburb": "Chermside",
+          "city": "Brisbane",
+          "state": "QLD",
+          "lat": -27.3814598,
+          "lng": 153.0331798,
+          "type": "standalone",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=O%27GaBee%20%26%20Co%20Coffee%20Roastery%20Shop%20397%2C%20Westfield%20Chermside%2C%20Chermside%20QLD%204032",
+          "google": {
+            "rating": 4.1,
+            "reviews": 106,
+            "checkedAt": "2026-11-04"
+          }
+        },
+        {
+          "id": "L-ogabee-birkdale",
+          "name": "Birkdale Fair",
+          "address": "Shop 14/2 Mary Pleasant Dr, Birkdale QLD 4159",
+          "suburb": "Birkdale",
+          "city": "Brisbane",
+          "state": "QLD",
+          "lat": -27.4912095,
+          "lng": 153.2184918,
+          "type": "standalone",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=O%27GaBee%20%26%20Co%20Coffee%20Roastery%20Shop%2014/2%20Mary%20Pleasant%20Dr%2C%20Birkdale%20QLD%204159",
+          "google": {
+            "rating": 4.0,
+            "reviews": 106,
+            "checkedAt": "2026-11-04"
+          }
+        }
+      ],
+      "awards": [
+        {
+          "id": "GBA-2026-CHAMP-OVERALL-P2",
+          "comp": "GBA",
+          "year": 2026,
+          "level": "placing",
+          "medal": null,
+          "rank": 2,
+          "tier": "also",
+          "score": null,
+          "title": "Overall Champion Runner Up",
+          "category": "Overall Champion",
+          "group": "overall",
+          "product": "",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean Australasia wraps up 2026 competition",
+              "url": "https://www.beanscenemag.com.au/golden-bean-australasia-wraps-up-2026-competition/",
+              "archive": "",
+              "ref": "Category Gold Medal winners; overall results",
+              "interim": true
+            }
+          ],
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "GBA-2025-CAT4-G-ogabee-o-gabee-blend-ii-gabee-1228",
+          "comp": "GBA",
+          "year": 2025,
+          "level": "medal",
+          "medal": "gold",
+          "rank": null,
+          "tier": "top",
+          "score": null,
+          "title": "Gold Medal",
+          "category": "Alternative Milk",
+          "group": "coffee_other",
+          "product": "O'GaBee Blend II (GABEE 1228)",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean 2025 Category 4 medallists",
+              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/Cat_4_Medalists.pdf",
+              "archive": "",
+              "ref": "投影片圖片，人工讀取"
+            }
+          ],
+          "verifiedAt": "2026-10-28"
+        },
+        {
+          "id": "GBA-2025-CAT10-S-ogabee-o-gabee-blend-v-ft-taiwan-alishan",
+          "comp": "GBA",
+          "year": 2025,
+          "level": "medal",
+          "medal": "silver",
+          "rank": null,
+          "tier": "also",
+          "score": null,
+          "title": "Silver Medal",
+          "category": "Small Chain/Retail/Franchise Espresso",
+          "group": "coffee_espresso",
+          "product": "O'GaBee Blend V (Ft. Taiwan Alishan)",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean 2025 Category 10 medallists",
+              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/Cat_10_Medalists.pdf",
+              "archive": "",
+              "ref": "投影片圖片，人工讀取"
+            }
+          ],
+          "verifiedAt": "2026-10-28"
+        },
+        {
+          "id": "GBA-2025-CAT11-S-ogabee-o-gabee-blend-v-ft-taiwan-alishan",
+          "comp": "GBA",
+          "year": 2025,
+          "level": "medal",
+          "medal": "silver",
+          "rank": null,
+          "tier": "also",
+          "score": null,
+          "title": "Silver Medal",
+          "category": "Small Chain/Retail/Franchise Milk",
+          "group": "coffee_milk",
+          "product": "O'GaBee Blend V (Ft. Taiwan Alishan)",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean 2025 Category 11 medallists",
+              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/Cat_11_Medalists.pdf",
+              "archive": "",
+              "ref": "投影片圖片，人工讀取"
+            }
+          ],
+          "verifiedAt": "2026-10-28"
+        },
+        {
+          "id": "GBA-2025-CAT2-S-ogabee-o-gabee-blend-ii-gabee-1228",
+          "comp": "GBA",
+          "year": 2025,
+          "level": "medal",
+          "medal": "silver",
+          "rank": null,
+          "tier": "also",
+          "score": null,
+          "title": "Silver Medal",
+          "category": "Milk-Based",
+          "group": "coffee_milk",
+          "product": "O'GaBee Blend II (GABEE 1228)",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean 2025 Category 2 medallists",
+              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/Cat_2_Medalists.pdf",
+              "archive": "",
+              "ref": "投影片圖片，人工讀取"
+            }
+          ],
+          "verifiedAt": "2026-10-28"
+        },
+        {
+          "id": "GBA-2025-CAT4-S-ogabee-o-gabee-festival-blend-l-and-e",
+          "comp": "GBA",
+          "year": 2025,
+          "level": "medal",
+          "medal": "silver",
+          "rank": null,
+          "tier": "also",
+          "score": null,
+          "title": "Silver Medal",
+          "category": "Alternative Milk",
+          "group": "coffee_other",
+          "product": "O'GaBee Festival Blend (L & E)",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean 2025 Category 4 medallists",
+              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/Cat_4_Medalists.pdf",
+              "archive": "",
+              "ref": "投影片圖片，人工讀取"
+            }
+          ],
+          "verifiedAt": "2026-10-28"
+        },
+        {
+          "id": "GBA-2024-CAT10-G-ogabee-ogabee-birkdale-w-and-l",
+          "comp": "GBA",
+          "year": 2024,
+          "level": "medal",
+          "medal": "gold",
+          "rank": null,
+          "tier": "top",
+          "score": null,
+          "title": "Gold Medal",
+          "category": "SML Chain/Store/Retail Espresso",
+          "group": "coffee_espresso",
+          "product": "OGABEE @ BIRKDALE (W & L)",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean 2024 Category 10 medallists",
+              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_10-results.pdf",
+              "archive": "",
+              "ref": "投影片圖片，人工讀取"
+            }
+          ],
+          "verifiedAt": "2026-10-28"
+        },
+        {
+          "id": "GBA-2024-CAT4-G-ogabee-l-and-e-xmas",
+          "comp": "GBA",
+          "year": 2024,
+          "level": "medal",
+          "medal": "gold",
+          "rank": null,
+          "tier": "top",
+          "score": null,
+          "title": "Gold Medal",
+          "category": "Alternative Milk",
+          "group": "coffee_other",
+          "product": "L & E (XMAS)",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean 2024 Category 4 medallists",
+              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_4-results.pdf",
+              "archive": "",
+              "ref": "投影片圖片，人工讀取"
+            }
+          ],
+          "verifiedAt": "2026-10-28"
+        },
+        {
+          "id": "GBA-2024-CAT1-S-ogabee-blend-v-gabee-419",
+          "comp": "GBA",
+          "year": 2024,
+          "level": "medal",
+          "medal": "silver",
+          "rank": null,
+          "tier": "also",
+          "score": null,
+          "title": "Silver Medal",
+          "category": "Espresso",
+          "group": "coffee_espresso",
+          "product": "BLEND V (GABEE 419)",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean 2024 Category 1 medallists",
+              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_1-results-website_a943b9a9-830b-4d84-8d0b-6dd819969715.pdf",
+              "archive": "",
+              "ref": "投影片圖片，人工讀取"
+            }
+          ],
+          "verifiedAt": "2026-10-28"
+        },
+        {
+          "id": "GBA-2024-CAT1-S-ogabee-l-and-e-xmas",
+          "comp": "GBA",
+          "year": 2024,
+          "level": "medal",
+          "medal": "silver",
+          "rank": null,
+          "tier": "also",
+          "score": null,
+          "title": "Silver Medal",
+          "category": "Espresso",
+          "group": "coffee_espresso",
+          "product": "L & E (XMAS)",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean 2024 Category 1 medallists",
+              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_1-results-website_a943b9a9-830b-4d84-8d0b-6dd819969715.pdf",
+              "archive": "",
+              "ref": "投影片圖片，人工讀取"
+            }
+          ],
+          "verifiedAt": "2026-10-28"
+        },
+        {
+          "id": "GBA-2024-CAT11-S-ogabee-l-and-e-xmas",
+          "comp": "GBA",
+          "year": 2024,
+          "level": "medal",
+          "medal": "silver",
+          "rank": null,
+          "tier": "also",
+          "score": null,
+          "title": "Silver Medal",
+          "category": "SML Chain/Store/Retail Milk-Based",
+          "group": "coffee_milk",
+          "product": "L & E (XMAS)",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean 2024 Category 11 medallists",
+              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_11-results.pdf",
+              "archive": "",
+              "ref": "投影片圖片，人工讀取"
+            }
+          ],
+          "verifiedAt": "2026-10-28"
+        },
+        {
+          "id": "GBA-2024-CAT2-S-ogabee-l-and-e-xmas",
+          "comp": "GBA",
+          "year": 2024,
+          "level": "medal",
+          "medal": "silver",
+          "rank": null,
+          "tier": "also",
+          "score": null,
+          "title": "Silver Medal",
+          "category": "Milk Based",
+          "group": "coffee_milk",
+          "product": "L & E (XMAS)",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean 2024 Category 2 medallists",
+              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_2-results_6f9dc1c1-c537-42cf-9c5c-adba7046b0e2.pdf",
+              "archive": "",
+              "ref": "投影片圖片，人工讀取"
+            }
+          ],
+          "verifiedAt": "2026-10-28"
+        },
+        {
+          "id": "GBA-2024-CAT3-S-ogabee-colombia-caturra-nitro",
+          "comp": "GBA",
+          "year": 2024,
+          "level": "medal",
+          "medal": "silver",
+          "rank": null,
+          "tier": "also",
+          "score": null,
+          "title": "Silver Medal",
+          "category": "Filter",
+          "group": "coffee_filter",
+          "product": "COLOMBIA CATURRA NITRO",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean 2024 Category 3 medallists",
+              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_3-results_91f3121d-73f7-4da5-938f-e72fde96c527.pdf",
+              "archive": "",
+              "ref": "投影片圖片，人工讀取"
+            }
+          ],
+          "verifiedAt": "2026-10-28"
+        },
+        {
+          "id": "GBA-2024-CAT3-S-ogabee-colombia-double-cm",
+          "comp": "GBA",
+          "year": 2024,
+          "level": "medal",
+          "medal": "silver",
+          "rank": null,
+          "tier": "also",
+          "score": null,
+          "title": "Silver Medal",
+          "category": "Filter",
+          "group": "coffee_filter",
+          "product": "COLOMBIA DOUBLE CM",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean 2024 Category 3 medallists",
+              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_3-results_91f3121d-73f7-4da5-938f-e72fde96c527.pdf",
+              "archive": "",
+              "ref": "投影片圖片，人工讀取"
+            }
+          ],
+          "verifiedAt": "2026-10-28"
+        },
+        {
+          "id": "GBA-2024-CAT3-S-ogabee-colombia-maypop",
+          "comp": "GBA",
+          "year": 2024,
+          "level": "medal",
+          "medal": "silver",
+          "rank": null,
+          "tier": "also",
+          "score": null,
+          "title": "Silver Medal",
+          "category": "Filter",
+          "group": "coffee_filter",
+          "product": "COLOMBIA MAYPOP",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean 2024 Category 3 medallists",
+              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_3-results_91f3121d-73f7-4da5-938f-e72fde96c527.pdf",
+              "archive": "",
+              "ref": "投影片圖片，人工讀取"
+            }
+          ],
+          "verifiedAt": "2026-10-28"
+        },
+        {
+          "id": "GBA-2024-CAT6-S-ogabee-colombia-bourbon",
+          "comp": "GBA",
+          "year": 2024,
+          "level": "medal",
+          "medal": "silver",
+          "rank": null,
+          "tier": "also",
+          "score": null,
+          "title": "Silver Medal",
+          "category": "Elite",
+          "group": "coffee_other",
+          "product": "COLOMBIA BOURBON",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean 2024 Category 6 medallists",
+              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_6-results.pdf",
+              "archive": "",
+              "ref": "投影片圖片，人工讀取"
+            }
+          ],
+          "verifiedAt": "2026-10-28"
+        },
+        {
+          "id": "GBA-2024-CAT7-S-ogabee-l-and-e-xmas",
+          "comp": "GBA",
+          "year": 2024,
+          "level": "medal",
+          "medal": "silver",
+          "rank": null,
+          "tier": "also",
+          "score": null,
+          "title": "Silver Medal",
+          "category": "Super Automatic",
+          "group": "coffee_other",
+          "product": "L & E (XMAS)",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean 2024 Category 7 medallists",
+              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_7-results.pdf",
+              "archive": "",
+              "ref": "投影片圖片，人工讀取"
+            }
+          ],
+          "verifiedAt": "2026-10-28"
+        }
+      ],
+      "summary": {
+        "champion": 0,
+        "top100": 0,
+        "best100": null,
+        "gold": 3,
+        "first": 0,
+        "also": 14,
+        "years": [
+          2024,
+          2025,
+          2026
+        ]
+      }
+    },
+    {
       "id": "B-bakealicious",
       "name": "Bakealicious by Gabriela",
       "types": [
@@ -10618,504 +11143,6 @@ var PAGE_DATA = {
       }
     },
     {
-      "id": "B-ogabee",
-      "name": "O'GaBee & Co Coffee Roastery",
-      "types": [
-        "roaster",
-        "cafe"
-      ],
-      "scope": "retail",
-      "descZh": "店名來自創辦人養的邊境牧羊犬「GaBee」；2022 年從市中心擴展到北區的 Chermside。",
-      "descEn": "Named after the founder's border collie, GaBee; it expanded from the city to Chermside in the north in 2022.",
-      "website": "",
-      "instagram": "",
-      "related": [],
-      "locations": [
-        {
-          "id": "L-ogabee-brisbane-quarter",
-          "name": "Brisbane Quarter",
-          "address": "Shop 8/300 George St, Brisbane City QLD 4000",
-          "suburb": "Brisbane City",
-          "city": "Brisbane",
-          "state": "QLD",
-          "lat": -27.4699177,
-          "lng": 153.0221707,
-          "type": "standalone",
-          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=O%27GaBee%20%26%20Co%20Coffee%20Roastery%20Shop%208/300%20George%20St%2C%20Brisbane%20City%20QLD%204000",
-          "google": {
-            "rating": 4.5,
-            "reviews": 100,
-            "checkedAt": "2026-11-04"
-          }
-        },
-        {
-          "id": "L-ogabee-queen-street",
-          "name": "Queen Street",
-          "address": "G11A/141 Queen St, Brisbane City QLD 4000",
-          "suburb": "Brisbane City",
-          "city": "Brisbane",
-          "state": "QLD",
-          "lat": -27.4696418,
-          "lng": 153.0258888,
-          "type": "standalone",
-          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=O%27GaBee%20%26%20Co%20Coffee%20Roastery%20G11A/141%20Queen%20St%2C%20Brisbane%20City%20QLD%204000",
-          "google": {
-            "rating": 4.6,
-            "reviews": 81,
-            "checkedAt": "2026-11-04"
-          }
-        },
-        {
-          "id": "L-ogabee-chermside",
-          "name": "Westfield Chermside",
-          "address": "Shop 397, Westfield Chermside, Chermside QLD 4032",
-          "suburb": "Chermside",
-          "city": "Brisbane",
-          "state": "QLD",
-          "lat": -27.3814598,
-          "lng": 153.0331798,
-          "type": "standalone",
-          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=O%27GaBee%20%26%20Co%20Coffee%20Roastery%20Shop%20397%2C%20Westfield%20Chermside%2C%20Chermside%20QLD%204032",
-          "google": {
-            "rating": 4.1,
-            "reviews": 106,
-            "checkedAt": "2026-11-04"
-          }
-        },
-        {
-          "id": "L-ogabee-birkdale",
-          "name": "Birkdale Fair",
-          "address": "Shop 14/2 Mary Pleasant Dr, Birkdale QLD 4159",
-          "suburb": "Birkdale",
-          "city": "Brisbane",
-          "state": "QLD",
-          "lat": -27.4912095,
-          "lng": 153.2184918,
-          "type": "standalone",
-          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=O%27GaBee%20%26%20Co%20Coffee%20Roastery%20Shop%2014/2%20Mary%20Pleasant%20Dr%2C%20Birkdale%20QLD%204159",
-          "google": {
-            "rating": 4.0,
-            "reviews": 106,
-            "checkedAt": "2026-11-04"
-          }
-        }
-      ],
-      "awards": [
-        {
-          "id": "GBA-2025-CAT4-G-ogabee-o-gabee-blend-ii-gabee-1228",
-          "comp": "GBA",
-          "year": 2025,
-          "level": "medal",
-          "medal": "gold",
-          "rank": null,
-          "tier": "top",
-          "score": null,
-          "title": "Gold Medal",
-          "category": "Alternative Milk",
-          "group": "coffee_other",
-          "product": "O'GaBee Blend II (GABEE 1228)",
-          "locationId": null,
-          "relation": "entrant",
-          "sources": [
-            {
-              "title": "Golden Bean 2025 Category 4 medallists",
-              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/Cat_4_Medalists.pdf",
-              "archive": "",
-              "ref": "投影片圖片，人工讀取"
-            }
-          ],
-          "verifiedAt": "2026-10-28"
-        },
-        {
-          "id": "GBA-2025-CAT10-S-ogabee-o-gabee-blend-v-ft-taiwan-alishan",
-          "comp": "GBA",
-          "year": 2025,
-          "level": "medal",
-          "medal": "silver",
-          "rank": null,
-          "tier": "also",
-          "score": null,
-          "title": "Silver Medal",
-          "category": "Small Chain/Retail/Franchise Espresso",
-          "group": "coffee_espresso",
-          "product": "O'GaBee Blend V (Ft. Taiwan Alishan)",
-          "locationId": null,
-          "relation": "entrant",
-          "sources": [
-            {
-              "title": "Golden Bean 2025 Category 10 medallists",
-              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/Cat_10_Medalists.pdf",
-              "archive": "",
-              "ref": "投影片圖片，人工讀取"
-            }
-          ],
-          "verifiedAt": "2026-10-28"
-        },
-        {
-          "id": "GBA-2025-CAT11-S-ogabee-o-gabee-blend-v-ft-taiwan-alishan",
-          "comp": "GBA",
-          "year": 2025,
-          "level": "medal",
-          "medal": "silver",
-          "rank": null,
-          "tier": "also",
-          "score": null,
-          "title": "Silver Medal",
-          "category": "Small Chain/Retail/Franchise Milk",
-          "group": "coffee_milk",
-          "product": "O'GaBee Blend V (Ft. Taiwan Alishan)",
-          "locationId": null,
-          "relation": "entrant",
-          "sources": [
-            {
-              "title": "Golden Bean 2025 Category 11 medallists",
-              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/Cat_11_Medalists.pdf",
-              "archive": "",
-              "ref": "投影片圖片，人工讀取"
-            }
-          ],
-          "verifiedAt": "2026-10-28"
-        },
-        {
-          "id": "GBA-2025-CAT2-S-ogabee-o-gabee-blend-ii-gabee-1228",
-          "comp": "GBA",
-          "year": 2025,
-          "level": "medal",
-          "medal": "silver",
-          "rank": null,
-          "tier": "also",
-          "score": null,
-          "title": "Silver Medal",
-          "category": "Milk-Based",
-          "group": "coffee_milk",
-          "product": "O'GaBee Blend II (GABEE 1228)",
-          "locationId": null,
-          "relation": "entrant",
-          "sources": [
-            {
-              "title": "Golden Bean 2025 Category 2 medallists",
-              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/Cat_2_Medalists.pdf",
-              "archive": "",
-              "ref": "投影片圖片，人工讀取"
-            }
-          ],
-          "verifiedAt": "2026-10-28"
-        },
-        {
-          "id": "GBA-2025-CAT4-S-ogabee-o-gabee-festival-blend-l-and-e",
-          "comp": "GBA",
-          "year": 2025,
-          "level": "medal",
-          "medal": "silver",
-          "rank": null,
-          "tier": "also",
-          "score": null,
-          "title": "Silver Medal",
-          "category": "Alternative Milk",
-          "group": "coffee_other",
-          "product": "O'GaBee Festival Blend (L & E)",
-          "locationId": null,
-          "relation": "entrant",
-          "sources": [
-            {
-              "title": "Golden Bean 2025 Category 4 medallists",
-              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/Cat_4_Medalists.pdf",
-              "archive": "",
-              "ref": "投影片圖片，人工讀取"
-            }
-          ],
-          "verifiedAt": "2026-10-28"
-        },
-        {
-          "id": "GBA-2024-CAT10-G-ogabee-ogabee-birkdale-w-and-l",
-          "comp": "GBA",
-          "year": 2024,
-          "level": "medal",
-          "medal": "gold",
-          "rank": null,
-          "tier": "top",
-          "score": null,
-          "title": "Gold Medal",
-          "category": "SML Chain/Store/Retail Espresso",
-          "group": "coffee_espresso",
-          "product": "OGABEE @ BIRKDALE (W & L)",
-          "locationId": null,
-          "relation": "entrant",
-          "sources": [
-            {
-              "title": "Golden Bean 2024 Category 10 medallists",
-              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_10-results.pdf",
-              "archive": "",
-              "ref": "投影片圖片，人工讀取"
-            }
-          ],
-          "verifiedAt": "2026-10-28"
-        },
-        {
-          "id": "GBA-2024-CAT4-G-ogabee-l-and-e-xmas",
-          "comp": "GBA",
-          "year": 2024,
-          "level": "medal",
-          "medal": "gold",
-          "rank": null,
-          "tier": "top",
-          "score": null,
-          "title": "Gold Medal",
-          "category": "Alternative Milk",
-          "group": "coffee_other",
-          "product": "L & E (XMAS)",
-          "locationId": null,
-          "relation": "entrant",
-          "sources": [
-            {
-              "title": "Golden Bean 2024 Category 4 medallists",
-              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_4-results.pdf",
-              "archive": "",
-              "ref": "投影片圖片，人工讀取"
-            }
-          ],
-          "verifiedAt": "2026-10-28"
-        },
-        {
-          "id": "GBA-2024-CAT1-S-ogabee-blend-v-gabee-419",
-          "comp": "GBA",
-          "year": 2024,
-          "level": "medal",
-          "medal": "silver",
-          "rank": null,
-          "tier": "also",
-          "score": null,
-          "title": "Silver Medal",
-          "category": "Espresso",
-          "group": "coffee_espresso",
-          "product": "BLEND V (GABEE 419)",
-          "locationId": null,
-          "relation": "entrant",
-          "sources": [
-            {
-              "title": "Golden Bean 2024 Category 1 medallists",
-              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_1-results-website_a943b9a9-830b-4d84-8d0b-6dd819969715.pdf",
-              "archive": "",
-              "ref": "投影片圖片，人工讀取"
-            }
-          ],
-          "verifiedAt": "2026-10-28"
-        },
-        {
-          "id": "GBA-2024-CAT1-S-ogabee-l-and-e-xmas",
-          "comp": "GBA",
-          "year": 2024,
-          "level": "medal",
-          "medal": "silver",
-          "rank": null,
-          "tier": "also",
-          "score": null,
-          "title": "Silver Medal",
-          "category": "Espresso",
-          "group": "coffee_espresso",
-          "product": "L & E (XMAS)",
-          "locationId": null,
-          "relation": "entrant",
-          "sources": [
-            {
-              "title": "Golden Bean 2024 Category 1 medallists",
-              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_1-results-website_a943b9a9-830b-4d84-8d0b-6dd819969715.pdf",
-              "archive": "",
-              "ref": "投影片圖片，人工讀取"
-            }
-          ],
-          "verifiedAt": "2026-10-28"
-        },
-        {
-          "id": "GBA-2024-CAT11-S-ogabee-l-and-e-xmas",
-          "comp": "GBA",
-          "year": 2024,
-          "level": "medal",
-          "medal": "silver",
-          "rank": null,
-          "tier": "also",
-          "score": null,
-          "title": "Silver Medal",
-          "category": "SML Chain/Store/Retail Milk-Based",
-          "group": "coffee_milk",
-          "product": "L & E (XMAS)",
-          "locationId": null,
-          "relation": "entrant",
-          "sources": [
-            {
-              "title": "Golden Bean 2024 Category 11 medallists",
-              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_11-results.pdf",
-              "archive": "",
-              "ref": "投影片圖片，人工讀取"
-            }
-          ],
-          "verifiedAt": "2026-10-28"
-        },
-        {
-          "id": "GBA-2024-CAT2-S-ogabee-l-and-e-xmas",
-          "comp": "GBA",
-          "year": 2024,
-          "level": "medal",
-          "medal": "silver",
-          "rank": null,
-          "tier": "also",
-          "score": null,
-          "title": "Silver Medal",
-          "category": "Milk Based",
-          "group": "coffee_milk",
-          "product": "L & E (XMAS)",
-          "locationId": null,
-          "relation": "entrant",
-          "sources": [
-            {
-              "title": "Golden Bean 2024 Category 2 medallists",
-              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_2-results_6f9dc1c1-c537-42cf-9c5c-adba7046b0e2.pdf",
-              "archive": "",
-              "ref": "投影片圖片，人工讀取"
-            }
-          ],
-          "verifiedAt": "2026-10-28"
-        },
-        {
-          "id": "GBA-2024-CAT3-S-ogabee-colombia-caturra-nitro",
-          "comp": "GBA",
-          "year": 2024,
-          "level": "medal",
-          "medal": "silver",
-          "rank": null,
-          "tier": "also",
-          "score": null,
-          "title": "Silver Medal",
-          "category": "Filter",
-          "group": "coffee_filter",
-          "product": "COLOMBIA CATURRA NITRO",
-          "locationId": null,
-          "relation": "entrant",
-          "sources": [
-            {
-              "title": "Golden Bean 2024 Category 3 medallists",
-              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_3-results_91f3121d-73f7-4da5-938f-e72fde96c527.pdf",
-              "archive": "",
-              "ref": "投影片圖片，人工讀取"
-            }
-          ],
-          "verifiedAt": "2026-10-28"
-        },
-        {
-          "id": "GBA-2024-CAT3-S-ogabee-colombia-double-cm",
-          "comp": "GBA",
-          "year": 2024,
-          "level": "medal",
-          "medal": "silver",
-          "rank": null,
-          "tier": "also",
-          "score": null,
-          "title": "Silver Medal",
-          "category": "Filter",
-          "group": "coffee_filter",
-          "product": "COLOMBIA DOUBLE CM",
-          "locationId": null,
-          "relation": "entrant",
-          "sources": [
-            {
-              "title": "Golden Bean 2024 Category 3 medallists",
-              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_3-results_91f3121d-73f7-4da5-938f-e72fde96c527.pdf",
-              "archive": "",
-              "ref": "投影片圖片，人工讀取"
-            }
-          ],
-          "verifiedAt": "2026-10-28"
-        },
-        {
-          "id": "GBA-2024-CAT3-S-ogabee-colombia-maypop",
-          "comp": "GBA",
-          "year": 2024,
-          "level": "medal",
-          "medal": "silver",
-          "rank": null,
-          "tier": "also",
-          "score": null,
-          "title": "Silver Medal",
-          "category": "Filter",
-          "group": "coffee_filter",
-          "product": "COLOMBIA MAYPOP",
-          "locationId": null,
-          "relation": "entrant",
-          "sources": [
-            {
-              "title": "Golden Bean 2024 Category 3 medallists",
-              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_3-results_91f3121d-73f7-4da5-938f-e72fde96c527.pdf",
-              "archive": "",
-              "ref": "投影片圖片，人工讀取"
-            }
-          ],
-          "verifiedAt": "2026-10-28"
-        },
-        {
-          "id": "GBA-2024-CAT6-S-ogabee-colombia-bourbon",
-          "comp": "GBA",
-          "year": 2024,
-          "level": "medal",
-          "medal": "silver",
-          "rank": null,
-          "tier": "also",
-          "score": null,
-          "title": "Silver Medal",
-          "category": "Elite",
-          "group": "coffee_other",
-          "product": "COLOMBIA BOURBON",
-          "locationId": null,
-          "relation": "entrant",
-          "sources": [
-            {
-              "title": "Golden Bean 2024 Category 6 medallists",
-              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_6-results.pdf",
-              "archive": "",
-              "ref": "投影片圖片，人工讀取"
-            }
-          ],
-          "verifiedAt": "2026-10-28"
-        },
-        {
-          "id": "GBA-2024-CAT7-S-ogabee-l-and-e-xmas",
-          "comp": "GBA",
-          "year": 2024,
-          "level": "medal",
-          "medal": "silver",
-          "rank": null,
-          "tier": "also",
-          "score": null,
-          "title": "Silver Medal",
-          "category": "Super Automatic",
-          "group": "coffee_other",
-          "product": "L & E (XMAS)",
-          "locationId": null,
-          "relation": "entrant",
-          "sources": [
-            {
-              "title": "Golden Bean 2024 Category 7 medallists",
-              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/GBA_2024_Category_7-results.pdf",
-              "archive": "",
-              "ref": "投影片圖片，人工讀取"
-            }
-          ],
-          "verifiedAt": "2026-10-28"
-        }
-      ],
-      "summary": {
-        "champion": 0,
-        "top100": 0,
-        "best100": null,
-        "gold": 3,
-        "first": 0,
-        "also": 13,
-        "years": [
-          2024,
-          2025
-        ]
-      }
-    },
-    {
       "id": "B-bakehouse-delights",
       "name": "Bakehouse Delights",
       "types": [
@@ -11334,6 +11361,104 @@ var PAGE_DATA = {
             "stars": 4.8,
             "rec": true
           }
+        ]
+      }
+    },
+    {
+      "id": "B-latitude-coffee",
+      "name": "Latitude Coffee",
+      "types": [
+        "roaster",
+        "cafe"
+      ],
+      "scope": "retail",
+      "descZh": "North Lakes 的烘豆商，也是 Golden Bean 2026 的比賽場地；自家旗艦咖啡店叫 BaseCamp。",
+      "descEn": "A North Lakes roaster that hosted Golden Bean 2026; its own flagship café is BaseCamp.",
+      "website": "https://latitudecoffee.com.au/",
+      "instagram": "",
+      "related": [],
+      "locations": [
+        {
+          "id": "L-latitude-coffee-basecamp",
+          "name": "BaseCamp (North Lakes)",
+          "address": "Shop 10/4 Cook Ct, North Lakes QLD 4509",
+          "suburb": "North Lakes",
+          "city": "Brisbane",
+          "state": "QLD",
+          "lat": -27.2143797,
+          "lng": 152.9978981,
+          "type": "standalone",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Latitude%20Coffee%20Shop%2010/4%20Cook%20Ct%2C%20North%20Lakes%20QLD%204509",
+          "google": {
+            "rating": 4.4,
+            "reviews": 255,
+            "checkedAt": "2026-12-02"
+          }
+        }
+      ],
+      "awards": [
+        {
+          "id": "GBA-2026-FILTER-G-latitude-coffee",
+          "comp": "GBA",
+          "year": 2026,
+          "level": "medal",
+          "medal": "gold",
+          "rank": null,
+          "tier": "top",
+          "score": null,
+          "title": "Gold Medal",
+          "category": "Pour-Over Filter",
+          "group": "coffee_filter",
+          "product": "",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean Australasia wraps up 2026 competition",
+              "url": "https://www.beanscenemag.com.au/golden-bean-australasia-wraps-up-2026-competition/",
+              "archive": "",
+              "ref": "Category Gold Medal winners; overall results",
+              "interim": true
+            }
+          ],
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "GBA-2025-CAT7-G-latitude-coffee-roasters-tropics-espresso-blend",
+          "comp": "GBA",
+          "year": 2025,
+          "level": "medal",
+          "medal": "gold",
+          "rank": null,
+          "tier": "top",
+          "score": null,
+          "title": "Gold Medal",
+          "category": "Super Automatic",
+          "group": "coffee_other",
+          "product": "Tropics Espresso Blend",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean 2025 Category 7 medallists",
+              "url": "https://cdn.shopify.com/s/files/1/0584/8734/1218/files/Cat_7_Medalists.pdf",
+              "archive": "",
+              "ref": "投影片圖片，人工讀取"
+            }
+          ],
+          "verifiedAt": "2026-10-28"
+        }
+      ],
+      "summary": {
+        "champion": 0,
+        "top100": 0,
+        "best100": null,
+        "gold": 2,
+        "first": 0,
+        "also": 0,
+        "years": [
+          2025,
+          2026
         ]
       }
     },
@@ -13508,6 +13633,78 @@ var PAGE_DATA = {
         "gold": 1,
         "first": 0,
         "also": 2,
+        "years": [
+          2026
+        ]
+      }
+    },
+    {
+      "id": "B-six-of-one",
+      "name": "Six of One Coffee Roasters",
+      "types": [
+        "roaster",
+        "cafe"
+      ],
+      "scope": "retail",
+      "descZh": "Toowoomba 的烘豆商，在烘焙廠的 Roastery Door 現場烘豆，有 25 種咖啡和咖啡品飲組（coffee flight）。",
+      "descEn": "A Toowoomba roaster that roasts on site at its Roastery Door, pouring 25 coffees and coffee flights.",
+      "website": "https://www.sixofone.com.au/",
+      "instagram": "",
+      "related": [],
+      "locations": [
+        {
+          "id": "L-six-of-one-toowoomba",
+          "name": "Roastery Door",
+          "address": "The Mills Precinct, 1A/279 Ruthven St, Toowoomba City QLD 4350",
+          "suburb": "Toowoomba City",
+          "city": "Toowoomba",
+          "state": "QLD",
+          "lat": -27.555154,
+          "lng": 151.9541469,
+          "type": "factory_shop",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Six%20of%20One%20Coffee%20Roasters%20The%20Mills%20Precinct%2C%201A/279%20Ruthven%20St%2C%20Toowoomba%20City%20QLD%204350",
+          "google": {
+            "rating": 4.8,
+            "reviews": 179,
+            "checkedAt": "2026-12-02"
+          }
+        }
+      ],
+      "awards": [
+        {
+          "id": "GBA-2026-ESPRESSO-G-six-of-one-las-flores-java",
+          "comp": "GBA",
+          "year": 2026,
+          "level": "medal",
+          "medal": "gold",
+          "rank": null,
+          "tier": "top",
+          "score": null,
+          "title": "Gold Medal",
+          "category": "Espresso",
+          "group": "coffee_espresso",
+          "product": "Las Flores Java",
+          "locationId": null,
+          "relation": "entrant",
+          "sources": [
+            {
+              "title": "Golden Bean Australasia wraps up 2026 competition",
+              "url": "https://www.beanscenemag.com.au/golden-bean-australasia-wraps-up-2026-competition/",
+              "archive": "",
+              "ref": "Category Gold Medal winners; overall results",
+              "interim": true
+            }
+          ],
+          "verifiedAt": "2026-12-02"
+        }
+      ],
+      "summary": {
+        "champion": 0,
+        "top100": 0,
+        "best100": null,
+        "gold": 1,
+        "first": 0,
+        "also": 0,
         "years": [
           2026
         ]
