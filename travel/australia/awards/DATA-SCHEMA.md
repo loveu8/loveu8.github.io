@@ -131,6 +131,7 @@
 | GBA | Cat 2 Milk Based、Cat 9、Cat 11（連鎖 Milk） | `coffee_milk` |
 | GBA | Cat 3 Filter | `coffee_filter` |
 | GBA | Cat 4 Alternative Milk、Cat 5 Decaf、Cat 6 Elite、Cat 7 Super Automatic | `coffee_other` |
+| GBA 2026 | 報導只寫類別名、沒有班號（2026 是 12 類），`class_code` 填類別名（例 `Espresso`、`Pour-Over Filter`），工具照名稱判斷：含 Espresso → `coffee_espresso`；含 Milk（Alternative Milk 除外）→ `coffee_milk`；含 Filter → `coffee_filter`；其他 → `coffee_other`。總亞軍填 `class_code = CHAMPION`、`award_level = placing`、`rank = 2`（「也推薦」） | 同左 |
 | 全部 | 冠軍、總冠軍 | 照產品類別歸（Champion Bread → `bread`、NABC Champion Sourdough Loaf → `sourdough`）；看不出產品的（Champion Product of Show、Overall Champion）→ `overall` |
 
 `category_group` 由人照上表手填。產生工具另外用班名關鍵字交叉比對（使用者 2026-10-29 決定），不一致或判斷不出來時印 WARNING，不擋產生：
@@ -162,7 +163,7 @@
 | `source_url` | url | ✔ | |
 | `publisher` | text | ✔ | |
 | `source_type` | enum | ✔ | `official_results`、`official_pdf`、`official_page`、`media`、`business_site`、`map` |
-| `is_official` | enum | ✔ | `yes`、`no`（主辦單位或其直接發布的檔案才算 `yes`） |
+| `is_official` | enum | ✔ | `yes`、`no`（主辦單位或其直接發布的檔案才算 `yes`）、`interim`（官方結果還沒公布時，暫代官方來源的業界媒體報導；目前只有 Golden Bean 2026 的 BeanScene 賽後報導，使用者 2026-12-02 選 A）。`interim` 只能支持冠軍、名次和金牌，支持銀牌是 ERROR；只靠 `interim` 的獎印 WARNING 提醒官方公布後換掉；卡片上的來源寫「媒體報導（官方結果未公布）↗」 |
 | `published_at` | date | | |
 | `verified_at` | date | ✔ | 最後一次打開確認內容的日期 |
 | `source_reference` | text | | 頁碼、班號或章節，例如「p.13 Professional Bakery」 |
@@ -227,7 +228,7 @@ competitions 1 ── * awards * ── * sources        （透過 award_sources
 一個獎出現在網站上，**全部**條件都要成立：
 
 1. `awards.verification_status = VERIFIED`
-2. 至少一個 `award_sources` 是 `supports`，而且那個來源 `is_official = yes`
+2. 至少一個 `award_sources` 是 `supports`，而且那個來源 `is_official = yes`（或 `interim`，見 2.6，只限冠軍、名次、金牌）
 3. 沒有任何 `conflicts` 的官方來源（有的話產生工具報 ERROR，要人把狀態改成 DISPUTED，見第 6 節）
 4. `award_attributions.attribution_status = VERIFIED`
 5. 店家的 `scope` 是 `retail`、`supermarket` 或 `chain_franchise`（D2，2026-10-27 決定）。門市怎麼挑：

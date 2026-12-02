@@ -255,7 +255,11 @@ Step 1b 還沒打勾的兩項（PARTIAL 再查、使用者送 Wayback）留到 S
     - [x] 新金牌候選查門市：Six of One VERIFIED、Auro／Yahava REJECTED、Omina PARTIAL（2026-12-02）
     - [x] Latitude、White Horse 重查；👤 Latitude 收 BaseCamp（2026-12-02）
     - [x] 讀 BeanScene 賽後報導（2026-12-02，用使用者的 Chrome）：第 10 面金牌是 Nomad（代工，不收）；Six of One 確認 Espresso 金牌；Omina 是 Large Franchise 組（不收）；O'GaBee 金牌不在報導 10 面裡，類別仍未知
-    - [ ] 寫 CSV（Six of One、Latitude BaseCamp、O'GaBee 2026、Latitude／White Horse 2026 獎項）→ 重新產生 `data.js` → 頁尾日期 → 檢查 → 重新匯入 My Maps
+    - [x] 👤 O'GaBee 只記總亞軍；👤 規則 A：BeanScene 當暫代官方來源（`is_official = interim`，只限冠軍、名次、金牌）（2026-12-02）
+    - [x] 產生工具支援 `interim`＋測試 3 個；卡片來源文字「媒體報導（官方結果未公布）↗」（2026-12-02）
+    - [x] 寫 CSV：Six of One（Roastery Door）、Latitude（BaseCamp＋2025 Cat 7 金牌＋2026 Filter 金牌）、O'GaBee 2026 總亞軍 → `data.js` 55 家／85 間、資料整理日期 2026-12；淺色、深色卡片截圖檢查（2026-12-02）
+    - [ ] 合併到 main（網站才會更新）→ 重新匯入 My Maps（匯入檔在 Downloads，使用者刪舊圖層）
+    - [ ] 之後：Latitude 已過門檻，2024、2025 銀牌還沒轉錄（D1「也推薦」）；官方 2026 結果公布後把 3 筆 `interim` 換成官方來源，補 O'GaBee 金牌
 - [ ] ~~咖啡廳、烘焙頁~~（2026-11-04 已修，`map-list.js` `renderFilters()`、左右鍵，見 `travel/australia/brisbane/CARD-PLAN.md`）和 Noosa 頁（`scripts/noosa.js`）也有「選篩選後焦點掉回頁首」的問題；咖啡廳、烘焙頁的類型篩選也還不能用左右鍵（同樣是 `innerHTML = ''` 重畫）；修法照 `awards.js` `renderFilters()`，改之前先拍 DOM 雜湊基準（2026-11-02 使用者選先只修得獎頁）
 - [ ] 之後的擴充候選：RAS Champion Coffee、BAA 其他賽事（Pie、Donut、各州 Baking Show）、和布里斯本咖啡廳頁互相標註（Espresso Club、Bellissimo）
 

@@ -58,6 +58,7 @@ var UI = {
     awardStore: '{s} 店', staffEntry: '參賽者：{r}', aloneInClass: '該班只頒出這一個名次',
     source: '官方結果 ↗', archive: '存檔 ↗', verified: '查證 {d}',
     sourceAria: '{a} 的官方來源（另開新頁）', archiveAria: '{a} 的官方來源存檔（另開新頁）',
+    sourceInterim: '媒體報導（官方結果未公布）↗', sourceInterimAria: '{a} 的媒體報導，官方結果還沒公布（另開新頁）',
     stores: '門市', moreStores: '還有 {n} 間門市',
     mapAria: '在地圖上查看：{s}', mapsAria: '在 Google Maps 開啟：{s}',
     types: { bakery: '烘焙', cafe: '咖啡廳', roaster: '烘豆' },
@@ -99,6 +100,7 @@ var UI = {
     awardStore: '{s} store', staffEntry: 'Entrant: {r}', aloneInClass: 'the only place awarded in this class',
     source: 'Official results ↗', archive: 'Archive ↗', verified: 'Checked {d}',
     sourceAria: 'Official source for {a} (opens in a new tab)', archiveAria: 'Archived official source for {a} (opens in a new tab)',
+    sourceInterim: 'Media report (official results not yet published) ↗', sourceInterimAria: 'Media report for {a}; official results not yet published (opens in a new tab)',
     stores: 'Stores', moreStores: '{n} more stores', moreStoresOne: '1 more store',
     mapAria: 'Show on map: {s}', mapsAria: 'Open in Google Maps: {s}',
     types: { bakery: 'Bakery', cafe: 'Café', roaster: 'Roaster' },
@@ -771,7 +773,9 @@ function renderAwardRow(business, award) {
   meta.appendChild(document.createTextNode(parts.join(' · ') + ' · '));
   var what = award.year + ' ' + compName + ' ' + UI[state.lang].levels[levelKey(award)] + ' ' + award.category;
   award.sources.forEach(function(source) {
-    meta.appendChild(externalLink('award-source', t('source'), source.url, t('sourceAria', { a: what })));
+    // interim: a trade report standing in until the official results are published (Golden Bean 2026)
+    meta.appendChild(externalLink('award-source', t(source.interim ? 'sourceInterim' : 'source'), source.url,
+      t(source.interim ? 'sourceInterimAria' : 'sourceAria', { a: what })));
     meta.appendChild(document.createTextNode(' · '));
     if (source.archive) {
       meta.appendChild(externalLink('award-source', t('archive'), source.archive, t('archiveAria', { a: what })));

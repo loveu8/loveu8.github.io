@@ -173,6 +173,24 @@ class CheckTest(unittest.TestCase):
         row(self.t, "award_sources", "award_id", "RAS-PB-2025-C2-E11")["source_id"] = "S-NEWS-2025-ALPHA"
         self.assertError("RAS-PB-2025-C2-E11 is VERIFIED but has no official supports source")
 
+    def interim_only(self, award_id):
+        # Golden Bean 2026: a trade report quoting the organiser stands in until the official
+        # results are published (sources.csv is_official = interim; user chose A, 2026-12-02).
+        self.t["sources"].append({"source_id": "S-MEDIA-2025-INTERIM", "source_title": "Trade report",
+                                  "source_url": "https://example.com/report", "publisher": "Test Media",
+                                  "source_type": "media", "is_official": "interim", "published_at": "",
+                                  "verified_at": "2026-10-01", "source_reference": "", "archive_url": ""})
+        row(self.t, "award_sources", "award_id", award_id)["source_id"] = "S-MEDIA-2025-INTERIM"
+
+    def test_interim_source_backs_a_gold_with_a_warning(self):
+        self.interim_only("RAS-PB-2025-C2-E10")
+        row(self.t, "award_sources", "source_id", "S-NEWS-2025-ALPHA")["award_id"] = "NABC-2025-C002-P1"
+        self.assertWarning("RAS-PB-2025-C2-E10 rests on an interim source only")
+
+    def test_interim_source_cannot_back_a_silver(self):
+        self.interim_only("RAS-PB-2025-C2-E11")
+        self.assertError("RAS-PB-2025-C2-E11 is a silver medal; an interim source backs only")
+
     def test_verified_with_official_conflict(self):
         self.t["award_sources"].append({"award_id": "RAS-PB-2025-C2-E11", "source_id": "S-NABC-2025-PDF",
                                         "stance": "conflicts", "evidence_note": "lists a different score"})
@@ -594,6 +612,19 @@ class BuildTest(unittest.TestCase):
         gold = next(a for a in self.by_id["B-alpha"]["awards"] if a["id"] == "RAS-PB-2025-C2-E10")
         self.assertEqual([s["title"] for s in gold["sources"]], ["Test RAS 2025 results",
                                                                  "Local news on Alpha Bakery"])
+
+    def test_interim_source_publishes_and_is_marked(self):
+        t = copy.deepcopy(TABLES)
+        t["sources"].append({"source_id": "S-MEDIA-2025-INTERIM", "source_title": "Trade report",
+                             "source_url": "https://example.com/report", "publisher": "Test Media",
+                             "source_type": "media", "is_official": "interim", "published_at": "",
+                             "verified_at": "2026-10-01", "source_reference": "", "archive_url": ""})
+        row(t, "award_sources", "award_id", "NABC-2025-CHAMP-SHOW")["source_id"] = "S-MEDIA-2025-INTERIM"
+        alpha = next(b for b in m.build(t)[0] if b["id"] == "B-alpha")
+        champ = next(a for a in alpha["awards"] if a["id"] == "NABC-2025-CHAMP-SHOW")
+        self.assertEqual(champ["sources"][0]["interim"], True)
+        gold = next(a for a in alpha["awards"] if a["id"] == "RAS-PB-2025-C2-E10")
+        self.assertNotIn("interim", gold["sources"][0])
 
     def test_staff_entry_keeps_recipient(self):
         first = self.by_id["B-gamma"]["awards"][0]
