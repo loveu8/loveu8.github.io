@@ -1,0 +1,102 @@
+id,source,corridor,claim
+C-001,S-001,North,Gateway to Bruce Upgrade design and construct contract awarded to address congestion.
+C-002,S-002,West,Citybound traffic switching to new Centenary Bridge. Existing bridge to be rehabilitated for southbound traffic. Congestion relief is an objective.
+C-003,S-003,North,Gympie Road (A3.27): Northern Brisbane multimodal corridor including bus priority
+C-004,S-003,South,"Pacific Motorway (A3.35): Gateway Motorway at Eight Mile Plains to Logan Motorway at Loganholme, congestion relief planning"
+C-005,S-003,West,Centenary Motorway (A3.23): Toowong to Ellen Grove widening and separate Deebing Heights to Amberley extension planning
+C-006,S-003,West,Ipswich Motorway (A3.29): Rocklea to Darra multimodal planning
+C-007,S-003,West,Warrego Highway (A3.40): Safety planning within Ipswich LGA
+C-008,S-003,East,Port of Brisbane Motorway (Lindum Street): Lindum Street to Pritchard Street listed in regional plan
+C-009,S-003,Cross,Logan Motorway (Logan Enhancement Project): Ipswich Motorway to Pacific Motorway
+C-010,S-003,Cross,Logan Motorway / Centenary Highway (A3.31): Interchange upgrade planning
+C-011,S-003,Cross,Gateway Motorway (A3.26): Corridor protection and investment planning
+C-012,S-004,East,Metropolitan District map p.1 legend distinguishes U27 Port of Brisbane Motorway from 904 Port of Brisbane Road. Undated lead only.
+C-013,S-005,Cross,p.6 compares 2024 with Story Bridge and 2046 without it. Different years preclude isolating closure effects.
+C-014,S-005,Cross,"p.6 compares Captain Cook, Gateway, William Jolly, Go Between and Clem7 as alternative crossings."
+C-015,S-006,Cross,"Linkt lists AirportlinkM7, Clem7, Gateway Motorway, Go Between Bridge, Legacy Way and Logan Motorway in Brisbane."
+C-016,S-007,East,AirportlinkM7 connects to the airport precinct and to Legacy Way via Inner City Bypass.
+C-017,S-008,East,Airport signage plan p.26 shows Moreton Drive and Airport Drive.
+C-018,S-009,South,"Design EOI announced for Stage 2 from Yawalpah Road in Pimpama to Shipper Drive in Coomera, an intended M1 alternative."
+C-019,S-010,South,"Future stages planning covers Loganholme M1/Logan interchange to Shipper Drive, Coomera."
+C-020,S-011,Region,"ASGS Edition 4 defines functional capital regions built from SA4s, distinct from administrative boundaries."
+C-021,S-012,Region,"Category B: planning in progress (North West). Category C: protected but outside current delivery programs (Moggill, Western Ipswich and Goodna). D: funded construction."
+C-022,S-013,North,"Strathpine to Alderley corridor retained. Multimodal concept includes rail, road and active travel with potential tunnel links."
+C-023,S-014,West,Fig Tree Pocket to North Tivoli via Kenmore. No decision or construction funding for Kenmore Bypass per update.
+C-024,S-015,West,Western Ipswich Bypass links proposed between Haigslea and Willowbank via Walloon and Amberley.
+C-025,S-016,West,Goodna Bypass corridor Gailes to Dinmore. No construction proposal in 2021 update.
+C-026,S-017,South,Park Ridge Connector preservation aims to improve access for growth areas and relieve Mount Lindesay Highway and Wembley Road.
+C-027,S-018,North,"Undated lead only: Moreton Motorway stages 1, 2 and 4 corridor protection complete, stage 3 Narangba to Bald Hills next."
+C-028,S-019,West,"Investment 3115009 covers corridor protection planning on Darra to Yamanto, not construction."
+C-029,S-020,Region,"Grow table 3, Brisbane LGA 2021 to 2046 projection: people 1264000 to 1726400, dwellings 518500 to 729300."
+C-030,S-020,Region,"Grow table 3, Ipswich LGA 2021 to 2046 projection: people 233300 to 480000, dwellings 87200 to 177000."
+C-031,S-020,Region,"Grow table 3, Logan LGA 2021 to 2046 projection: people 350700 to 667100, dwellings 125700 to 235900."
+C-032,S-020,Region,"Grow table 3, Moreton Bay LGA 2021 to 2046 projection: people 484400 to 792700, dwellings 188100 to 313900."
+C-033,S-020,Region,"Grow table 3, Redland LGA 2021 to 2046 projection: people 161700 to 211500, dwellings 65000 to 84800."
+C-034,S-021,West,"Item 17 links Cunningham Highway upgrades to Ebenezer, Ripley Valley growth and freight between South West Industrial Corridor, Springfield and Ipswich."
+C-035,S-022,Region,QTRIP 2026-27 through 2029-30 includes current and planned transport investment.
+C-036,S-023,West,"Joint AUD 20m detailed planning commitment covers Amberley intersection, Ripley Road and Swanbank Road interchanges together."
+C-037,S-024,South,Proposed Games-related works schedule includes Coomera Connector Stage 2. No opening guarantee.
+C-038,S-025,West,Ripley Valley PDA potential 48750 dwellings and 131000 residents.
+C-039,S-026,South,Greater Flagstone PDA about 51500 dwellings and up to 138000 residents.
+C-040,S-027,South,Yarrabilba PDA up to 20000 dwellings and 50000 residents.
+C-041,S-028,West,Ripley Road Stage 1 agreement: four lanes between Cunningham Highway and Monterea Road.
+C-042,S-029,South,Council links Teviot Road traffic growth to Greater Flagstone development. Stage 1A primary works reported complete.
+C-043,S-030,South,Waterford-Tamborine Road intersection project Logan Village to Yarrabilba delivered September 2018.
+C-044,S-031,North,Waraba PDA aims for 30000 homes for about 70000 residents.
+C-045,S-032,North,Morayfield South projected to accommodate up to 26000 residents over coming decades.
+C-046,S-033,North,Waraba formerly Caboolture West. PDA declared August 2024.
+C-047,S-034,North,"More than 30km protected Elimbah to Narangba (1,2,4); stage 3 Narangba to Bald Hills still in planning. Confirms C-027."
+C-048,S-034,North,"TMR identifies Waraba PDA, Morayfield South and Narangba among intended growth areas served."
+C-049,S-035,Region,"2025 both directions, collected 2025: 289 unique sites in map sample, 251 with one-year growth."
+C-050,S-035,North,"2025 AADT 135970: 179550 (+7.1%), 135995: 168230 (+0.35%)."
+C-051,S-035,South,2025 AADT 135799: 167788 (+3.38%).
+C-052,S-035,North,"Largest reported annual growth in sample: 136193 +21.89%, AADT 22943."
+C-053,S-036,Cross,October 2026 site 3 AM/PM seconds 487/419.
+C-054,S-036,Cross,October 2026 site 4 AM/PM seconds 605/424.
+C-055,S-037,Cross,"Inner City Bypass EB site 3, WB site 4, Hale/Milton to Cooksley/Kingsford Smith and reverse."
+C-056,S-038,North,"1510417 Gateway Motorway, Bracken Ridge to Pine River upgrade (Contractually Committed). AUD thousands (federal/state/local or other/total/estimated through June 2026/FY27/later): 800000/200000/NA/1000000/155194/54000/790806. "
+C-057,S-038,North,"1509103 Bruce Highway (Brisbane - Gympie), Gateway Motorway to Dohles Rocks Road upgrade (Stage 1) (Contractually Committed). AUD thousands (federal/state/local or other/total/estimated through June 2026/FY27/later): 758400/189600/NA/948000/139078/45000/763922. "
+C-058,S-038,North,"1739444 Bruce Highway (Brisbane - Gympie), Dohles Rocks Road to Anzac Avenue upgrade (Stage 1) (Contractually Committed). AUD thousands (federal/state/local or other/total/estimated through June 2026/FY27/later): 232000/58000/NA/290000/156109/79000/54891. "
+C-059,S-038,North,"3217683 Bruce Highway (Brisbane - Gympie), Gateway Motorway to Dohles Rocks Road upgrade (Stage 2), detailed design (Planned). $50 million to $250 million, planning Complete. This project has a business case, with scope, cost and timing subject to further project development, site investigations, consideration and funding contribution negotiation with the Australian Government."
+C-060,S-038,South,"2543934 Pacific Motorway, Daisy Hill to Logan Motorway, funding allocation (Planned). $1 billion plus, planning Underway. "
+C-061,S-038,South,"3646282 Coomera Connector (Stage 2), Pimpama to Coomera, planning and design (Planned). $250 million to $1 billion, planning Underway. Project scope, cost and timing subject to further planning and negotiation with the Australian Government."
+C-062,S-038,West,669801 Centenary Bridge Upgrade (Contractually Committed). AUD thousands (federal/state/local or other/total/estimated through June 2026/FY27/later): 139250/214250/NA/353500/244013/45000/64487. Funding splits under negotiation with Australian Government.
+C-063,S-038,West,"2369175 Ipswich Motorway (Cunningham Arterial Road), Rocklea to Darra, remaining sections, planning (Contractually Committed). AUD thousands (federal/state/local or other/total/estimated through June 2026/FY27/later): 12500/12500/NA/25000/21300/3700/NA. "
+C-064,S-038,West,"3792301 Centenary Motorway (Ellen Grove - Toowong), Brisbane River to Fig Tree Pocket, business case (Contractually Committed). AUD thousands (federal/state/local or other/total/estimated through June 2026/FY27/later): NA/10000/NA/10000/500/3600/5900. "
+C-065,S-038,East,"1213128 Lindum rail level crossing, funding allocation (Contractually Committed). AUD thousands (federal/state/local or other/total/estimated through June 2026/FY27/later): 65000/NA/NA/65000/NA/NA/65000. "
+C-066,S-038,East,"2330976 Lindum rail level crossing, upgrade signalisation, funding allocation (Contractually Committed). AUD thousands (federal/state/local or other/total/estimated through June 2026/FY27/later): 20000/10000/10000/40000/8750/NA/21250. This project is led by Brisbane City Council, with final cost subject to the completion of planning and negotiation with funding partners."
+C-067,S-039,North,One design and construct contract covers Bracken Ridge to Pine River and Gateway to Dohles Rocks Stage 1. Early works at Bracken Ridge.
+C-068,S-039,North,Gateway to Dohles Rocks Stage 2 detailed design underway for two additional Pine River bridges.
+C-069,S-040,North,Dohles Rocks to Anzac Stage 1 main construction began April 2025 according to timing and project history.
+C-070,S-041,North,Median widening complete by July 2026. New northbound entry and southbound exit ramps are a subsequent stage.
+C-071,S-042,South,Daisy Hill to Logan Motorway in planning. TMR reports recurrent congestion and unreliable travel times.
+C-072,S-043,South,"Coomera Connector Stage 2 delivery funding subject to project development, investigations and negotiations."
+C-073,S-044,West,Centenary Bridge new three-lane northbound crossing opened late 2025. Existing bridge rehabilitation for southbound traffic ongoing.
+C-074,S-045,West,2025 FAQ reports early 2023 construction start and forecasts 2027 construction completion.
+C-075,S-046,East,TMR AADT report notes define class 0B as heavy vehicles.
+C-076,S-035,East,"2025 PORT OF BRISBANE MOTORWAY site 136260 both directions AADT 22026, class 0B 6639 per day (30.14%)."
+C-077,S-035,East,"2025 PORT OF BRISBANE MOTORWAY site 160580 both directions AADT 30231, class 0B 8265 per day (27.34%)."
+C-078,S-035,East,"2025 PORT OF BRISBANE MOTORWAY site 162122 both directions AADT 13654, class 0B 6163 per day (45.14%)."
+C-079,S-035,East,"2025 PORT OF BRISBANE ROAD site 131683 both directions AADT 13630, class 0B 3720 per day (27.29%)."
+C-080,S-035,East,"2025 PORT OF BRISBANE ROAD site 135971 both directions AADT 4886, class 0B 2429 per day (49.72%)."
+C-081,S-047,East,"Rev D section 5.5 describes Gateway commuter and freight conflicts at merges, weaving sections and interchanges affecting peak reliability."
+C-082,S-047,East,Section 5.6 estimates trucks carry about 98.5% of landside containerised freight. Reference year unspecified in summary.
+C-083,S-048,East,Consultation on draft 2027 plan began 7 December 2026.
+C-084,S-049,East,2014 master plan section 12.12 identifies Moreton Drive and Airport Drive as primary access roads connecting to the regional network including Gateway.
+C-085,S-050,East,Stage 1 intended to provide an alternative to Lytton Road for heavy vehicles between Gateway and port.
+C-086,S-052,Greater Brisbane,"ASGS 2021 Greater Brisbane 3GBRI comprises SA4 codes 301-305, 310, 311, 313 and 314."
+C-087,S-051,Greater Brisbane,"2021 Brisbane - East SA4 employed residents 118757, people working there 91716, both 55489, largest other Queensland SA4 destination Brisbane Inner City 21784, Inner City destination 21784."
+C-088,S-051,Greater Brisbane,"2021 Brisbane - North SA4 employed residents 118257, people working there 123796, both 45434, largest other Queensland SA4 destination Brisbane Inner City 39822, Inner City destination 39822."
+C-089,S-051,Greater Brisbane,"2021 Brisbane - South SA4 employed residents 192826, people working there 174508, both 73596, largest other Queensland SA4 destination Brisbane Inner City 58592, Inner City destination 58592."
+C-090,S-051,Greater Brisbane,"2021 Brisbane - West SA4 employed residents 97063, people working there 63658, both 28724, largest other Queensland SA4 destination Brisbane Inner City 36841, Inner City destination 36841."
+C-091,S-051,Greater Brisbane,"2021 Brisbane Inner City SA4 employed residents 175617, people working there 364268, both 112136, largest other Queensland SA4 destination Brisbane - South 14696, Inner City destination 112136."
+C-092,S-051,Greater Brisbane,"2021 Ipswich SA4 employed residents 162797, people working there 129477, both 87354, largest other Queensland SA4 destination Brisbane Inner City 20850, Inner City destination 20850."
+C-093,S-051,Greater Brisbane,"2021 Logan - Beaudesert SA4 employed residents 157407, people working there 108438, both 65944, largest other Queensland SA4 destination Brisbane - South 26479, Inner City destination 16147."
+C-094,S-051,Greater Brisbane,"2021 Moreton Bay - North SA4 employed residents 110957, people working there 77457, both 55299, largest other Queensland SA4 destination Brisbane - North 13657, Inner City destination 10818."
+C-095,S-051,Greater Brisbane,"2021 Moreton Bay - South SA4 employed residents 111110, people working there 60959, both 34445, largest other Queensland SA4 destination Brisbane Inner City 24487, Inner City destination 24487."
+C-096,S-053,Greater Brisbane,"2021 Greater Brisbane employed residents aged 15+: car driver or passenger for at least one leg 756899 (60.8%), worked at home 217138 (17.4%) on Census day."
+C-097,S-054,South,"Schedule 4 Part 2 lists Coomera Connector Stage 2 (3646282), Shipper Drive to Yawalpah Road, as Games-related transport infrastructure in the 21 July 2026 version."
+C-098,S-055,North,Gympie Road Planning Program from Herston to Carseldine explicitly supports 2032 Games preparations. Early planning underway.
+C-099,S-038,North,"3655457 Gympie Road Planning Program is a planned investment in the up to AUD 50 million band, planning underway."
+C-100,S-056,East,June 2026 Lindum update targets late 2026 or early 2027 construction tender and mid-2027 major construction start.
+C-101,S-057,Region,"2021 3GBRI polygon test with S-035 sites and S-038 midpoints: all 289 sites inside, 20 of 21 sketch towns inside, 9 of 11 investment midpoints inside. See synthesis.md for bridge exception."

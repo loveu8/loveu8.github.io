@@ -1,0 +1,52 @@
+﻿<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大布里斯本｜道路研究地圖</title>
+<script>
+try { var theme = localStorage.getItem('theme'); if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme; } catch (error) {}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&amp;family=Open+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles/tokens.css?v=20261026c">
+<link rel="stylesheet" href="../../styles/base.css?v=20261024">
+<link rel="stylesheet" href="roads-map.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand-link" href="../../index.html">阿星</a>
+    <div class="controls">
+      <button class="lang-toggle" data-toggle="lang" type="button">EN</button>
+      <button class="theme-toggle" data-toggle="theme" type="button"></button>
+    </div>
+  </div>
+</header>
+<main>
+<h1></h1><p id="intro"></p>
+<div class="layout">
+<div class="canvas">
+<svg viewBox="0 0 800 820" aria-labelledby="title" id="map"><title id="title">Greater Brisbane</title></svg>
+<div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset">↺</button></div>
+</div>
+<section>
+<div id="layers"></div>
+<div id="traffic" hidden>
+<label id="sortLabel" for="sortTraffic"></label><select id="sortTraffic"></select>
+<label id="siteLabel" for="station"></label><select id="station"></select>
+<div id="reading" aria-live="polite"></div>
+<a href="https://www.data.qld.gov.au/dataset/traffic-census-for-the-queensland-state-declared-road-network">Queensland TMR · 2025 · CC BY 4.0</a>
+</div>
+<label for="town" id="choose"></label><select id="town"></select>
+<div aria-live="polite" id="info"></div>
+<div id="districts"></div>
+<p id="key"></p><p id="note"></p>
+</section>
+</div>
+<footer>© State of Queensland · Queensland Spatial Catalogue · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://www.planning.qld.gov.au/__data/assets/pdf_file/0030/99435/shaping-seq-review-grow-background-paper.pdf">ShapingSEQ 2023 · Table 3</a> · <a href="https://www.tmr.qld.gov.au/travel-and-transport/maps-and-guides/queensland-state-controlled-roads-and-region-maps">TMR</a></footer>
+</main>
+<script src="../../scripts/site.js"></script>
+<script src="brisbane-corridors.data.js"></script>
+<script src="roads-traffic.data.js"></script>
+<script src="roads-map.js"></script>
+</body></html>
