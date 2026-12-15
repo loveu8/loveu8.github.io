@@ -100,3 +100,28 @@ C-098,S-055,North,Gympie Road Planning Program from Herston to Carseldine explic
 C-099,S-038,North,"3655457 Gympie Road Planning Program is a planned investment in the up to AUD 50 million band, planning underway."
 C-100,S-056,East,June 2026 Lindum update targets late 2026 or early 2027 construction tender and mid-2027 major construction start.
 C-101,S-057,Region,"2021 3GBRI polygon test with S-035 sites and S-038 midpoints: all 289 sites inside, 20 of 21 sketch towns inside, 9 of 11 investment midpoints inside. See synthesis.md for bridge exception."
+C-102,S-058,South,Release on Stage 1 South estimates up to 60000 local trips per day removed from M1 once complete. Not a Stage 2 traffic count.
+C-103,S-059,North,Site 135970 both directions AADT 2015/2024/2025: 146085/167645/179550. Change 2015-25 +22.9%.
+C-104,S-059,North,Site 135995 both directions AADT 2015/2024/2025: 146347/167648/168230. Change 2015-25 +15.0%.
+C-105,S-059,South,Site 135799 both directions AADT 2015/2024/2025: 146043/162307/167788. Change 2015-25 +14.9%. 2018-23 carry 2017.
+C-106,S-059,North,Site 136193 both directions AADT 2015/2024/2025: 24510/18822/22943. Change 2015-25 -6.4%. 2018-19 carry 2017.
+C-107,S-060,South,"2041 Coomera River forecast >300000 vehicles/day, M1 approx 192000, Connector >100000. Planning for the future."
+C-108,S-061,Cross,"Class 2 AUD from July 2026 Murarrie 6.02, Loganlea 2.28, Heathwood/Paradise Road 3.76."
+C-109,S-062,North,Kedron to Carseldine proposed tunnel study anticipated tolling.
+C-110,S-055,North,Herston to Carseldine corridor program page does not specify a toll decision.
+C-111,S-034,North,Moreton planning page does not specify a toll decision.
+C-112,S-043,South,Stage 2 planning and design page does not specify a toll decision.
+C-113,S-063,Cross,"Brisbane toll road list includes Gateway and Logan motorways, not Captain Cook or William Jolly bridges."
+C-114,S-064,East,Gateway northbound permits entry at Wynnum Road and exit at Moreton Drive.
+C-115,S-065,Cross,Logan eastbound permits entry at Centenary Motorway and exit at Loganlea Road.
+C-116,S-066,North,Reference case includes a tolled tunnel priced like full Airport Link and Gympie Arterial widening. Forecast 50400 tunnel trips daily in 2046.
+C-117,S-066,North,Fig 6 discussion: 2046 daily diversion to bypass approx 17300 trips from Gympie Road and 11800 from Gateway.
+C-118,S-045,West,"FAQ reports over 85000 vehicles/day and projected demand of about 152000 vehicles/day by 2036, not measured throughput."
+C-119,S-067,East,"Chart 2.7 and note 5: almost 4 million local container truck movements FY2017-18, roughly 13 million annually by 2050 without rail investment (Chart 4.1)."
+C-120,S-047,East,Section 5.6 and Fig 7: FY24 approx 1.6 million TEU and over 5 million TEU forecast by 2060.
+C-121,S-068,Cross-regional,"p45 full year ADT (thousands), FY24 to FY25: Logan 205 to 209 (+1.8%), Gateway 128 to 128 (+0.5%), published changes."
+C-122,S-059,Cross-regional,"Site 136411 Gateway North BOTH DIRECTIONS 2022-25 AADT 104194,110872,112362,113355."
+C-123,S-059,Cross-regional,"Site 140035 Ipswich Motorway Railway Tce BOTH DIRECTIONS 2022-25 AADT 117415,120642,126185,127738."
+C-124,S-060,South,"Planning for the future: 2041 full corridor split M1 60-70%, Coomera Connector 30-40% of trips."
+C-125,S-060,South,Planning for the future: greatest modelled M1 peak speed improvement at Logan River from 24 to 62 km/h with Connector in place.
+C-126,S-063,Cross,"TMR current toll list excludes Centenary Bridge, Bruce Highway and Lindum level crossing. No inference about future pricing."
