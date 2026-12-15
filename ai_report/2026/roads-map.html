@@ -31,6 +31,14 @@ try { var theme = localStorage.getItem('theme'); if (theme === 'light' || theme 
 </div>
 <section>
 <div id="layers"></div>
+<div id="venues" hidden>
+<label id="venueLabel" for="venue"></label>
+<select id="venue"></select>
+<p id="venueNote" aria-live="polite"></p>
+<p id="venueAccess" aria-live="polite" hidden></p>
+<a id="accessLink" href="reference/roads-preview.html#access"></a><br>
+<a href="https://giica.au/venues">GIICA</a> · <a id="transit" href="brisbane-transport-report.html"></a>
+</div>
 <div id="traffic" hidden>
 <label id="sortLabel" for="sortTraffic"></label><select id="sortTraffic"></select>
 <label id="siteLabel" for="station"></label><select id="station"></select>

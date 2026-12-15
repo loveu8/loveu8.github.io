@@ -31,3 +31,44 @@
 [市府 2026 年 6 月更新](https://www.brisbane.qld.gov.au/content/dam/brisbanecitycouncil/corpwebsite/projects/documents/project-update-june-2026.pdf)預計 2026 年底至 2027 年初招標，2027 年中展開主體施工（C-100）。公告談整體平交道改善，未逐筆拆分兩項投資。車站無障礙工程已完成，道路開放日仍待確認。
 
 [來源](sources.csv) · [逐項證據](claims.csv)
+
+## 奧運場館附近，平常有多少車？
+
+沿用大眾運輸篇第 5 章的場館區示意點，選取五個研究行政區內的六組，未納入黃金海岸一組和陽光海岸兩組。每組從 289 個測站按直線距離取最近一站。更換入口或增加測站可能改變結果。 GIICA 名錄 S-069 僅供地名交叉核對。座標取 scripts/report-brisbane.js 的 venueSites。經緯度差各乘 98.7、111.2 公里後以畢氏定理估距，排序後取一位小數。C-098、C-127、C-128、C-129、C-130、C-131、C-132、C-133
+
+| 場館區 | 最近的樣本測站 | 直線約距 | 2025 年雙向日均輛次 |
+| --- | --- | ---: | ---: |
+| Victoria Park・布里斯本體育場、國家水上中心 | Pacific Motorway（136070） | 1.7 公里 | 104,698 |
+| Chandler / Belmont・Chandler 運動園區、Belmont 射擊中心 | Old Cleveland Rd（135769） | 1.6 公里 | 55,535 |
+| Birkdale・Redland 激流中心 | Birkdale Rd（131679） | 1.0 公里 | 15,748 |
+| Tennyson・昆士蘭網球中心 | Ipswich Motorway（140043） | 3.7 公里 | 54,280 |
+| Logan Central・Logan 室內運動中心 | Springwood Connection Rd（136224） | 0.4 公里 | 23,115 |
+| Petrie・Moreton Bay 室內運動中心 | Redcliffe Rd（135987） | 0.2 公里 | 32,198 |
+
+## 第 23 輪場館聯外核對
+
+### 開車看比賽，車要停在哪裡？
+
+先看球場當天開不開放停車。以 Tennyson 的昆士蘭網球中心為例，平常去打球可以免費停車，遇到大型活動，場內停車場就不開放。若要改搭接駁車，查路線時要把目的地設在轉乘點。
+
+下表依場館日常指引和 GIICA 於 2025 年 3 月提出的交通評估整理。接駁點是當時的規劃構想，2032 年的班次、觀眾車位與停車費仍待確認。
+
+| 場館區 | 出發前先查哪裡？ | 2025 年評估的賽時交通構想 |
+| --- | --- | --- |
+| Victoria Park | 從 Exhibition 站步行到主場館 | 評估提出新步道銜接車站和 Brisbane Metro。觀眾停車待確認。 |
+| Chandler／Belmont | Chandler 園區可從 Tilley Road 或 Old Cleveland Road 進入，設有停車位。 | 評估指出 Tilley Road 車流與 Old Cleveland Road 接駁車需要協調。Belmont 另查，不能沿用 Chandler 入口。 |
+| Birkdale | 先看 Birkdale 火車站和 Carindale 轉運站 | 評估提出在 Birkdale 站停車轉乘，並利用 Carindale 轉運。車位與班次待確認。 |
+| Tennyson | 網球中心平常多數時間可從 King Arthur Terrace 進場免費停車，大型活動期間停車場不開放。 | 評估提出從 Corinda 站和 Rocklea 停車轉乘點接駁，並改善 Yeerongpilly 站到球場的通行能力。 |
+| Logan Central | 從 Woodridge 站前往室內運動中心 | 評估提出提升車站容量，並從 Browns Plains、Daisy Hill 停車轉乘，另以 Darra 站為轉運點。 |
+| Petrie | 從 Petrie 站前往室內運動中心 | 評估提出接駁車銜接車站停車轉乘設施。場館旁能否停車仍待確認。 |
+
+通行費和停車費分開算。假設開小客車去 Chandler，去回各經過一次 Gateway 橋的 Murarrie 收費點，按 2026 年 7 月費率合計 12.04 澳元。若行程沒經過該站，就不用付這筆錢。這個例子未計其他收費點、停車或接駁費。
+
+賽後可以先看兩段路。到 Tennyson 打球的人，從 Yeerongpilly 站走到球場是否更方便？住在 Chandler 附近的人，活動散場時經過 Tilley Road 路口要等多久？前者可量步行時間，後者可比較有活動和沒活動的同時段車程。
+
+<details><summary>停車與接駁資料來源</summary>
+
+[GIICA 百日評估](https://cdn.giica.au/documents/100%20Day%20Review%20Report%20-%208%20March%202025%20APPROVED.pdf) · [Chandler 交通指引](https://sleemansports.com.au/plan-your-visit/getting-here) · [網球中心常見問題](https://www.queenslandtenniscentre.com.au/about/faqs/)｜C-108、C-134、C-135、C-136、C-137、C-138、C-139、C-140、C-141
+</details>
+
+S-070 按各場館 connectivity 段落、Victoria Park 選址表及 Chandler 接駁討論核對。S-071、S-072 是未標日期的日常指引，不推定賽時開放。

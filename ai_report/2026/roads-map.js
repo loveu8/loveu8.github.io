@@ -56,11 +56,93 @@ const borders=Object.entries(window.BRISBANE_LGA_BOUNDARIES).map(([name,polys])=
 });
 const routeGroup=el('g',{});
 let zoom=1, selected=0;
-const layers=[true,false,false,false];
+// Approximate clusters from report-brisbane.js, limited to the five study LGAs.
+const venues=[
+ ['Victoria Park',153.022,27.455,'布里斯本體育場、國家水上中心','Brisbane Stadium and National Aquatic Centre',-25,-26],
+ ['Chandler / Belmont',153.150,27.508,'Chandler 運動園區、Belmont 射擊中心','Chandler Sports Precinct and Belmont shooting centre',-8,32],
+ ['Birkdale',153.213,27.497,'Redland 激流中心','Redland Whitewater Centre',26,-20],
+ ['Tennyson',153.004,27.524,'昆士蘭網球中心','Queensland Tennis Centre',-28,18],
+ ['Logan Central',153.110,27.640,'Logan 室內運動中心','Logan Indoor Sports Centre',-30,-12],
+ ['Petrie',152.980,27.268,'Moreton Bay 室內運動中心','Moreton Bay Indoor Sports Centre',-28,-20]
+];
+const access=[
+ [
+  "從 Exhibition 站步行到主場館 評估提出新步道銜接車站和 Brisbane Metro。觀眾停車待確認。",
+  "Victoria Park option: pedestrian access from Exhibition and links to Brisbane Metro."
+ ],
+ [
+  "Chandler 園區可從 Tilley Road 或 Old Cleveland Road 進入，設有停車位。 評估指出 Tilley Road 車流與 Old Cleveland Road 接駁車需要協調。Belmont 另查，不能沿用 Chandler 入口。",
+  "Sleeman has parking and entrances on Tilley and Old Cleveland roads. Chandler: coordinate Tilley Road traffic with Old Cleveland Road shuttle operations. Belmont access unverified."
+ ],
+ [
+  "先看 Birkdale 火車站和 Carindale 轉運站 評估提出在 Birkdale 站停車轉乘，並利用 Carindale 轉運。車位與班次待確認。",
+  "Redland: Birkdale station park and ride and Carindale transit hub identified as needs."
+ ],
+ [
+  "網球中心平常多數時間可從 King Arthur Terrace 進場免費停車，大型活動期間停車場不開放。 評估提出從 Corinda 站和 Rocklea 停車轉乘點接駁，並改善 Yeerongpilly 站到球場的通行能力。",
+  "Free parking off King Arthur Terrace most of the year, closed during major events. Tennis: Corinda and Rocklea shuttles and improvements between Yeerongpilly station and venue."
+ ],
+ [
+  "從 Woodridge 站前往室內運動中心 評估提出提升車站容量，並從 Browns Plains、Daisy Hill 停車轉乘，另以 Darra 站為轉運點。",
+  "Logan: Woodridge capacity, Browns Plains and Daisy Hill park and ride, Darra rail hub."
+ ],
+ [
+  "從 Petrie 站前往室內運動中心 評估提出接駁車銜接車站停車轉乘設施。場館旁能否停車仍待確認。",
+  "Moreton Bay: link shuttles with Petrie station park and ride."
+ ]
+];
+const layers=[true,false,false,false,location.hash==='#venues'];
+let venue=-1;
 const counts=el('g',{});
 const places=el('g',{}), highlighted=el('g',{});
 let station=0,focusSite=false;
 const data=window.ROAD_COUNTS;
+const pins=el('g',{});
+function nearest(i){
+ const [,x,y]=venues[i];
+ const distance=r=>Math.hypot((r[3]-x)*98.7,(r[4]+y)*111.2);
+ const row=data.reduce((a,b)=>distance(a)<distance(b)?a:b);
+ return [data.indexOf(row),distance(row).toFixed(1)];
+}
+function chooseVenue(i){
+ venue=i;
+ if(i>=0){
+  station=nearest(i)[0];
+  focusSite=false;
+  zoom=2;
+  layers[3]=true;
+  $('layers').querySelectorAll('input')[3].checked=true;
+ }else zoom=1;
+ draw();
+}
+function drawVenues(){
+ pins.replaceChildren();
+ $('venues').hidden=!layers[4];
+ if(!layers[4])return;
+ $('venue').value=venue;
+ $('venueLabel').textContent=tr('奧運場館區（示意）','Games venue areas (approx.)');
+ $('transit').textContent=tr('大眾運輸篇第 5 章','Transit report, chapter 5');
+ let note=tr('選擇編號，查看六個場館區附近的測站。','Select a number to see a nearby traffic count.');
+ if(venue>=0){
+  const [i,km]=nearest(venue), [id,road,,, ,daily]=data[i];
+  const v=venues[venue];
+  note=tr(v[3],v[4])+' · '+road+' ('+id+') · '+tr('距示意點約 '+km+' 公里，2025 年雙向日均 '+daily.toLocaleString('en-US')+' 輛次。','About '+km+' km from marker, '+daily.toLocaleString('en-US')+' vehicles/day in 2025, both ways. ');
+ }
+ $('venueNote').textContent=note+tr(' 以直線距離從 289 站選最近一站。數字不代表賽日車流，連線只標位置。',' Nearest of 289 sites by straight-line distance. Counts do not predict Games traffic. Lines are pointers only.');
+ $('accessLink').textContent=tr('看六區停車與接駁比較（中文）','Parking and connections (Chinese)');
+ $('venueAccess').hidden=venue<0;
+ if(venue>=0)$('venueAccess').textContent=tr('日常指引與 2025 年評估（賽時安排待確認） · ','Visitor guidance and 2025 review (Games arrangements unconfirmed) · ')+tr(...access[venue]);
+ venues.forEach(([name,x,y,zh,en,dx,dy],i)=>{
+  const [a,b]=xy(x,y);
+  const g=el('g',{class:'venue-pin',transform:'translate('+a+' '+b+') scale('+1/Math.sqrt(zoom)+')'},pins);
+  el('title',{},g,name+' · '+tr(zh,en));
+  el('line',{x2:dx,y2:dy,stroke:'var(--color-violet)','stroke-width':2},g);
+  el('circle',{r:4,fill:'var(--color-violet)'},g);
+  el('circle',{cx:dx,cy:dy,r:15,fill:i===venue?'var(--color-violet)':'var(--color-surface)',stroke:'var(--color-violet)','stroke-width':3},g);
+  el('text',{x:dx,y:dy,'text-anchor':'middle','dominant-baseline':'central',class:i===venue?'picked':''},g,String(i+1));
+  g.onclick=()=>chooseVenue(i);
+ });
+}
 function listSites(){
  const ids=data.map((_,i)=>i);
  if($('sortTraffic').selectedIndex===1)ids.sort((a,b)=>(data[b][6]??-Infinity)-(data[a][6]??-Infinity));
@@ -72,7 +154,7 @@ function listSites(){
  $('station').value=station;
 }
 function chooseSite(i){
- station=i;focusSite=true;zoom=Math.max(zoom,2);draw();
+ venue=-1;station=i;focusSite=true;zoom=Math.max(zoom,2);draw();
 }
 function drawCounts(){
  counts.replaceChildren();
@@ -95,8 +177,8 @@ function drawCounts(){
 }
 const tr=(zh,en)=>Site.getLang()==='en'?en:zh;
 function draw(){
- const [name,x,y,area]=towns[selected], [cx,cy]=layers[3]&&focusSite?xy(data[station][3],-data[station][4]):xy(x,y);
- drawCounts();
+ const [name,x,y,area]=towns[selected], [cx,cy]=layers[3]&&focusSite?xy(data[station][3],-data[station][4]):venue>=0?xy(venues[venue][1],venues[venue][2]):xy(x,y);
+ drawCounts();drawVenues();
  const w=800/zoom,h=820/zoom;
  $('map').setAttribute('viewBox',[Math.max(0,Math.min(800-w,cx-w/2)),Math.max(0,Math.min(820-h,cy-h/2)),w,h].join(' '));
  for(const [id,path] of borders){
@@ -121,7 +203,7 @@ function draw(){
   const offset={Caboolture:-10,Rosewood:22,'Redbank Plains':-17,Springfield:4,Jimboomba:34,Yarrabilba:-5,'Park Ridge':32,Beenleigh:-6};
   if(n==='Waraba')el('line',{x1:-10,y1:-10,x2:-20,y2:-28,stroke:'var(--color-primary)'},g);
   el('text',{x:side*(districts[n]?18:14),y:n==='Waraba'?-32:offset[n]??7,'text-anchor':side<0?'end':'start'},g,n);
-  g.onclick=()=>{focusSite=false;selected=i;draw()};
+  g.onclick=()=>{venue=-1;focusSite=false;selected=i;draw()};
  });
  if(zoom>1){
   const box=$('map').getBoundingClientRect();
@@ -157,12 +239,14 @@ function init(){
  $('choose').textContent=tr('選擇城鎮或地標','Choose a place');
  $('reset').setAttribute('aria-label',tr('回到全圖','Reset map'));
  $('layers').replaceChildren();
+ $('venue').replaceChildren(new Option(tr('顯示全部六區','All six areas'),-1),...venues.map(([name],i)=>new Option((i+1)+' · '+name,i)));
+ $('venue').onchange=e=>chooseVenue(Number(e.target.value));
  const heading=document.createElement('b');heading.textContent=tr('探索北部、西部與南部（圈選地名）','Explore the north, west and south (rings)');
  $('districts').replaceChildren(heading);
  for(const name of Object.keys(districts)){
   const b=document.createElement('button');b.textContent=name;
   b.onclick=()=>{
-   focusSite=false;selected=towns.findIndex(t=>t[0]===name);
+   venue=-1;focusSite=false;selected=towns.findIndex(t=>t[0]===name);
    const north=towns[selected][3]==='Moreton Bay';
    zoom=north?1.75:1;
    if(north){
@@ -178,9 +262,9 @@ function init(){
  const sort=$('sortTraffic'),order=sort.selectedIndex;
  sort.replaceChildren(new Option(tr('日車流量由高到低','Daily traffic ↓')),new Option(tr('年增率由高到低','Annual change ↓')));
  sort.selectedIndex=Math.max(0,order);listSites();
- [tr('主要道路','Main roads'),tr('未來走廊示意','Future corridors'),tr('人口成長預測','Population growth'),tr('2025 年車流量','2025 traffic counts')].forEach((label,i)=>{
+ [tr('主要道路','Main roads'),tr('未來走廊示意','Future corridors'),tr('人口成長預測','Population growth'),tr('2025 年車流量','2025 traffic counts'),tr('奧運場館','Games venues')].forEach((label,i)=>{
   const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=layers[i];
-  c.onchange=()=>{layers[i]=c.checked;if(i===3){focusSite=c.checked;zoom=1}draw()};l.append(c,label);$('layers').append(l);
+  c.onchange=()=>{layers[i]=c.checked;if(i===4&&!c.checked&&venue>=0){venue=-1;zoom=1}if(i===3&&venue<0){focusSite=c.checked;zoom=1}draw()};l.append(c,label);$('layers').append(l);
  });
  $('note').textContent=tr('研究草圖 · 城鎮為約略位置，線條僅示方向，不供導航。人口增幅採 2021–2046 年五區規劃預測，灰色區域未比較。','Research sketch · Approximate locations and routes, not for navigation. Growth covers five LGAs in 2021–2046. Grey areas excluded.');
  draw();
@@ -188,9 +272,9 @@ function init(){
 towns.forEach(([n],i)=>$('town').add(new Option(n,i)));
 $('station').onchange=e=>chooseSite(Number(e.target.value));
 $('sortTraffic').onchange=()=>{listSites();chooseSite(Number($('station').options[0].value))};
-$('town').onchange=e=>{focusSite=false;selected=Number(e.target.value);draw()};
+$('town').onchange=e=>{venue=-1;focusSite=false;selected=Number(e.target.value);draw()};
 $('plus').onclick=()=>{zoom=Math.min(3,zoom+.5);draw()};
 $('minus').onclick=()=>{zoom=Math.max(1,zoom-.5);draw()};
-$('reset').onclick=()=>{focusSite=false;zoom=1;selected=0;draw()};
+$('reset').onclick=()=>{venue=-1;focusSite=false;zoom=1;selected=0;draw()};
 Site.onLangChange(init);init();
 })();

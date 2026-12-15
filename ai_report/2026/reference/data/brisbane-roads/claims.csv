@@ -125,3 +125,18 @@ C-123,S-059,Cross-regional,"Site 140035 Ipswich Motorway Railway Tce BOTH DIRECT
 C-124,S-060,South,"Planning for the future: 2041 full corridor split M1 60-70%, Coomera Connector 30-40% of trips."
 C-125,S-060,South,Planning for the future: greatest modelled M1 peak speed improvement at Logan River from 24 to 62 km/h with Connector in place.
 C-126,S-063,Cross,"TMR current toll list excludes Centenary Bridge, Bruce Highway and Lindum level crossing. No inference about future pricing."
+C-127,S-069,Games,"GIICA lists venues in Victoria Park, Chandler/Belmont, Birkdale, Tennyson, Logan Central and Petrie. Six clusters follow the transit report, not an exhaustive list."
+C-128,S-035,Games,"Victoria Park (153.022, -27.455) nearest sample site 136070 at 1.7 km, 2025 two-way AADT 104698. Approximate point from transit report ch. 5."
+C-129,S-035,Games,"Chandler / Belmont (153.150, -27.508) nearest sample site 135769 at 1.6 km, 2025 two-way AADT 55535. Approximate point from transit report ch. 5."
+C-130,S-035,Games,"Birkdale (153.213, -27.497) nearest sample site 131679 at 1.0 km, 2025 two-way AADT 15748. Approximate point from transit report ch. 5."
+C-131,S-035,Games,"Tennyson (153.004, -27.524) nearest sample site 140043 at 3.7 km, 2025 two-way AADT 54280. Approximate point from transit report ch. 5."
+C-132,S-035,Games,"Logan Central (153.110, -27.640) nearest sample site 136224 at 0.4 km, 2025 two-way AADT 23115. Approximate point from transit report ch. 5."
+C-133,S-035,Games,"Petrie (152.980, -27.268) nearest sample site 135987 at 0.2 km, 2025 two-way AADT 32198. Approximate point from transit report ch. 5."
+C-134,S-070,Games,Victoria Park option: pedestrian access from Exhibition and links to Brisbane Metro.
+C-135,S-070,Games,Chandler: coordinate Tilley Road traffic with Old Cleveland Road shuttle operations. Belmont access unverified.
+C-136,S-070,Games,Redland: Birkdale station park and ride and Carindale transit hub identified as needs.
+C-137,S-070,Games,Tennis: Corinda and Rocklea shuttles and improvements between Yeerongpilly station and venue.
+C-138,S-070,Games,"Logan: Woodridge capacity, Browns Plains and Daisy Hill park and ride, Darra rail hub."
+C-139,S-070,Games,Moreton Bay: link shuttles with Petrie station park and ride.
+C-140,S-071,Games,"Sleeman: Tilley Road and Old Cleveland Road entrances, parking bays and bus stops."
+C-141,S-072,Games,"Tennis centre FAQ: free parking off King Arthur Terrace most of the year, unavailable during major events."

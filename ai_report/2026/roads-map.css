@@ -37,3 +37,9 @@ a{color:var(--color-primary-strong)} .brand-link{text-decoration:none} .brand-li
 #reading{line-height:1.6;margin-bottom:var(--space-sm)}
 #map .count{cursor:pointer;stroke:var(--color-surface);stroke-width:1;fill:var(--chart-1)}
 #map .count:hover,#map .chosen{fill:var(--color-accent-strong);stroke-width:2}
+
+#venues{background:var(--color-surface-soft);padding:var(--space-md);border-radius:var(--radius-md);font-size:var(--fs-sm);margin-bottom:var(--space-md)}
+#map .venue-pin{cursor:pointer}
+#map .venue-pin text{fill:var(--color-violet);stroke:none;font-size:var(--fs-md)}
+#map .venue-pin .picked{fill:var(--color-surface)}
+#map .venue-pin:hover circle:last-of-type{stroke-width:5}
