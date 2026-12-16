@@ -6,9 +6,9 @@
 |---|---|---|---|
 | 西區 Jindalee 往 Kenmore，跨布里斯本河 | 2023 年初開工，2025 年底北向新橋三車道開放。2026 年 11 月南向舊橋仍整修中 | 北向已可用。2025 年常見問題頁預估 2027 年完工，尚無南向三車道開放日期 | C-062、073–074 |
 | 北區 Bracken Ridge 到 Pine River，接 Bruce 到 Dohles Rocks Road 第一期 | 兩筆投資共用一份設計施工合約。2026 年 10 月已有 Bracken Ridge 前期工程 | 無法從該工地推定兩段同時開放 | C-056–057、067 |
-| 北區 Gateway 到 Dohles Rocks Road 第二期 | 同一帶另規劃兩座跨 Pine River 橋，10 月進行詳細設計 | 未確認施工或通車日 | C-059、068 |
+| 北區 Gateway 到 Dohles Rocks Road 第二期 | 同一帶另規劃兩座跨 Pine River 橋，10 月進行詳細設計，12 月州府稱撥款延後（C-153） | 未確認施工或通車日 | C-059、068 |
 | 北區 Dohles Rocks Road 再往北到 Anzac Avenue 第一期 | 2025 年 4 月主體開工，2026 年 7 月已完成中央分隔帶拓寬 | 尚未確認北上入口與南下出口開放日 | C-058、069–070 |
-| 南區 Daisy Hill 往 Logan Motorway | 2026 年 8 月仍在規劃。州政府指出此段經常壅塞，車程不穩定 | 沒有可引用的通車日 | C-060、071 |
+| 南區 Daisy Hill 往 Logan Motorway | 2026 年 8 月仍在規劃。州政府指出此段經常壅塞，車程不穩定。12 月州府稱聯邦資金取消（C-154） | 沒有可引用的通車日 | C-060、071 |
 | 更南方 Pimpama 到 Coomera，區外銜接 | 2026 年 9 月第二期施工經費仍待協商 | 賽事關聯不能作為交付日期 | C-061、072 |
 | 西區 Rocklea 到 Darra 剩餘路段、河岸到 Fig Tree Pocket | 前者列規劃費，後者列可行性評估費 | 兩案均待補工程時程，不能套用橋梁完工年 | C-063–064 |
 | 東區 Lindum 平交道與號誌 | 兩筆經費配置，尚待釐清範圍和地方出資口徑 | [市府招標頁](https://www.brisbane.qld.gov.au/business/council-tenders-and-market-led-proposals/current-tenders)為動態線索，無法確認截點當天的招標或通車狀態 | C-065–066 |

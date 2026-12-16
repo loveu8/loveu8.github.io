@@ -2,13 +2,15 @@
 
 截至 2026-12-14，首批 11 筆投資有一筆能按編號對上昆州賽事法規，位於大布里斯本以南。另補一筆區內的北側走廊規劃，州交通廳明列支援賽事。兩案都缺可核實的賽前通車日。首批唯一已確認開放的方向是西區 Centenary Bridge 北向，未查到它承擔特定賽事任務。
 
-## 兩種賽事關聯
+## 三種賽事關聯
 
 **南往黃金海岸｜Coomera Connector 第二期。** [昆州法規 2026 年 7 月 21 日版](https://www.legislation.qld.gov.au/view/whole/html/inforce/2026-07-21/act-2021-025)附表 4 第二部分明列 3646282，範圍從 Coomera 的 Shipper Drive 到 Pimpama 的 Yawalpah Road。附表依據 2025–29 投資計畫，以編號和端點對照 2026–30 版。先前的提案紀錄 C-037 可更新為法規已有列名（C-097）。未核實 12 月 14 日法規整合版本，引用時保留版本日期。
 
 [8 月公告](https://statements.qld.gov.au/statements/105858)徵求設計意向（C-101），[9 月工程頁](https://www.tmr.qld.gov.au/projects/coomera-connector-stage-2-shipper-drive-to-yawalpah-road)仍待協商施工經費（C-072）。只作區外銜接，日後應看 Pimpama 到 Coomera 能否分擔 M1 車流。第一期進度不能代用。
 
 **從內城往北｜Gympie Road。** 從 Herston 沿 Bowen Bridge Road、Lutwyche Road 和 Gympie Road 到 Carseldine。[州交通廳 12 月 2 日更新](https://www.tmr.qld.gov.au/projects/gympie-road-planning-program)明列支援奧運與帕運，仍在早期規劃。新增的 3655457 落在最高 5,000 萬澳元的規劃投資級距，實際工程總價未定（C-098–099）。日常評估可比較同方向尖峰車程與公車準點率。此段與更北的 Gateway 工程分列。
+
+**以賽前完工為目標｜Pine River 新橋。** [昆州 11 月 30 日公告](https://statements.qld.gov.au/statements/106532)把 2032 年前交付與聯邦出資八成連在一起。[12 月 11 日公告](https://statements.qld.gov.au/statements/106634)分列第二期撥款延後、橋梁分攤維持各半，以及南區 M1 改善案聯邦資金取消。這是州府對聯邦年中預算更新的說明，未獨立核實聯邦逐項金額。不能推定工程撤案、實際完工日或指定場館動線（C-152 至 C-154）。
 
 ## 首批投資逐筆核對
 
@@ -19,8 +21,8 @@
 | 1510417 | Gateway，Bracken Ridge 至 Pine River | 未確認 | 前期工程，未確認開放日 |
 | 1509103 | Bruce，Gateway 至 Dohles Rocks 第一期 | 未確認 | 與上案共約，未確認開放日 |
 | 1739444 | Dohles Rocks 至 Anzac 第一期 | 未確認 | 中央分隔帶拓寬完成，兩座匝道開放日待核 |
-| 3217683 | Gateway 至 Dohles Rocks 第二期 | 未確認 | 詳細設計，跨河橋梁開放日待核 |
-| 2543934 | M1，Daisy Hill 至 Logan Motorway | 未確認 | 規劃中，不能套用北側已完工路段 |
+| 3217683 | Gateway 至 Dohles Rocks 第二期 | 州府提出賽前交付條件，場館任務未確認 | 詳細設計，州府稱撥款延後，跨河橋梁開放日待核 |
+| 2543934 | M1，Daisy Hill 至 Logan Motorway | 未確認 | 8 月規劃中，12 月州府稱聯邦資金取消，後續財源待查 |
 | 3646282 | Coomera Connector 第二期 | 附表列名 | 設計徵詢，施工經費待協商 |
 | 669801 | Centenary Bridge | 未確認 | 2025 年底北向開放，南向整修中。2027 年為舊版完工預估 |
 | 2369175 | Rocklea 至 Darra 剩餘路段 | 未確認 | 規劃費 |
