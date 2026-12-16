@@ -71,8 +71,8 @@ const access=[
   "Victoria Park option: pedestrian access from Exhibition and links to Brisbane Metro."
  ],
  [
-  "Chandler 園區可從 Tilley Road 或 Old Cleveland Road 進入，設有停車位。 評估指出 Tilley Road 車流與 Old Cleveland Road 接駁車需要協調。Belmont 另查，不能沿用 Chandler 入口。",
-  "Sleeman has parking and entrances on Tilley and Old Cleveland roads. Chandler: coordinate Tilley Road traffic with Old Cleveland Road shuttle operations. Belmont access unverified."
+  "Chandler 園區可從 Tilley Road 或 Old Cleveland Road 進入，設有停車位。 評估指出 Tilley Road 車流與 Old Cleveland Road 接駁車需要協調。2024 年方案提出在 Chandler 園內轉車往 Belmont。Belmont 平日正門是 Old Cleveland Road 上的 Memorial Gate，賽時入口待確認。",
+  "Sleeman has parking and entrances on Tilley and Old Cleveland roads. Chandler: coordinate Tilley Road traffic with Old Cleveland Road shuttle operations. The 2024 plan proposes a transfer inside Chandler for Belmont. Belmont’s usual main entrance is Memorial Gate on Old Cleveland Road. Games access remains unconfirmed."
  ],
  [
   "先看 Birkdale 火車站和 Carindale 轉運站 評估提出在 Birkdale 站停車轉乘，並利用 Carindale 轉運。車位與班次待確認。",
@@ -83,8 +83,8 @@ const access=[
   "Free parking off King Arthur Terrace most of the year, closed during major events. Tennis: Corinda and Rocklea shuttles and improvements between Yeerongpilly station and venue."
  ],
  [
-  "從 Woodridge 站前往室內運動中心 評估提出提升車站容量，並從 Browns Plains、Daisy Hill 停車轉乘，另以 Darra 站為轉運點。",
-  "Logan: Woodridge capacity, Browns Plains and Daisy Hill park and ride, Darra rail hub."
+  "2024 年方案估計從 Woodridge 站步行至新館約 750 公尺。2025 年評估提出提升車站容量，並從 Browns Plains、Daisy Hill 停車轉乘，另以 Darra 站為轉運點。",
+  "Logan: about 750 m on foot from Woodridge station (2024 plan). The 2025 review calls for more Woodridge capacity, Browns Plains and Daisy Hill park and ride, Darra rail hub."
  ],
  [
   "從 Petrie 站前往室內運動中心 評估提出接駁車銜接車站停車轉乘設施。場館旁能否停車仍待確認。",
@@ -131,7 +131,7 @@ function drawVenues(){
  $('venueNote').textContent=note+tr(' 以直線距離從 289 站選最近一站。數字不代表賽日車流，連線只標位置。',' Nearest of 289 sites by straight-line distance. Counts do not predict Games traffic. Lines are pointers only.');
  $('accessLink').textContent=tr('看六區停車與接駁比較（中文）','Parking and connections (Chinese)');
  $('venueAccess').hidden=venue<0;
- if(venue>=0)$('venueAccess').textContent=tr('日常指引與 2025 年評估（賽時安排待確認） · ','Visitor guidance and 2025 review (Games arrangements unconfirmed) · ')+tr(...access[venue]);
+ if(venue>=0)$('venueAccess').textContent=tr('日常指引與 2024–25 年規劃（賽時安排待確認） · ','Visitor guidance and 2024–25 plans (Games arrangements unconfirmed) · ')+tr(...access[venue]);
  venues.forEach(([name,x,y,zh,en,dx,dy],i)=>{
   const [a,b]=xy(x,y);
   const g=el('g',{class:'venue-pin',transform:'translate('+a+' '+b+') scale('+1/Math.sqrt(zoom)+')'},pins);

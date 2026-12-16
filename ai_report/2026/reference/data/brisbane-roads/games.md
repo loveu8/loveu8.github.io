@@ -56,11 +56,23 @@
 | 場館區 | 出發前先查哪裡？ | 2025 年評估的賽時交通構想 |
 | --- | --- | --- |
 | Victoria Park | 從 Exhibition 站步行到主場館 | 評估提出新步道銜接車站和 Brisbane Metro。觀眾停車待確認。 |
-| Chandler／Belmont | Chandler 園區可從 Tilley Road 或 Old Cleveland Road 進入，設有停車位。 | 評估指出 Tilley Road 車流與 Old Cleveland Road 接駁車需要協調。Belmont 另查，不能沿用 Chandler 入口。 |
+| Chandler／Belmont | Chandler 園區可從 Tilley Road 或 Old Cleveland Road 進入，設有停車位。 | 評估指出 Tilley Road 車流與 Old Cleveland Road 接駁車需要協調。Belmont 平日正門是 Old Cleveland Road 上的 Memorial Gate，賽時入口待確認。 |
 | Birkdale | 先看 Birkdale 火車站和 Carindale 轉運站 | 評估提出在 Birkdale 站停車轉乘，並利用 Carindale 轉運。車位與班次待確認。 |
 | Tennyson | 網球中心平常多數時間可從 King Arthur Terrace 進場免費停車，大型活動期間停車場不開放。 | 評估提出從 Corinda 站和 Rocklea 停車轉乘點接駁，並改善 Yeerongpilly 站到球場的通行能力。 |
 | Logan Central | 從 Woodridge 站前往室內運動中心 | 評估提出提升車站容量，並從 Browns Plains、Daisy Hill 停車轉乘，另以 Darra 站為轉運點。 |
 | Petrie | 從 Petrie 站前往室內運動中心 | 評估提出接駁車銜接車站停車轉乘設施。場館旁能否停車仍待確認。 |
+
+Chandler 和 Petrie 的車位數，能告訴我們什麼？2024 年評估記載，Chandler 園區當時有三座停車場，共 1,100 格。Petrie 室內運動中心則預計設置超過 300 格（GIICA 場館頁未標日期）。兩份資料都沒有說明賽時會開放幾格給觀眾。
+
+施工也會改變平日的選擇。Logan 市府公告，靠近 Jacaranda Avenue 與 Democracy Way 新館用地的 PCYC 門前小停車場，自 2026 年 1 月 30 日起停止對外開放。Victoria Park 的 2026 年 11 月公告則列出 Bowen Bridge Road 與 Gregory Terrace 附近的人行道小型工程。
+
+Birkdale 的進度要看工程表上的階段。Redland 市府在 2025–26 年度把園區北側道路和東側停車場列為設計項目。開車前往的觀眾還得等開放日期和收費公告。
+
+從 Chandler 轉車去 Belmont，要在哪裡換車？2024 年園區評估提出在 Chandler 園內設臨時轉乘站。按這份方案，Tilley Road 部分路段會在賽時封閉，供臨時轉運站使用。賽後會留下的是 Old Cleveland Road 與 Ring Road 交會處的永久轉運站。
+
+Logan 的規劃則能看出平日怎麼到球場。2024 年 9 月的商業論證估計，從 Woodridge 站步行到新館約 750 公尺。車輛規劃從 Jacaranda Avenue 進出，南側新停車場加上 Democracy Way 既有車位，合計規劃 252 格供社區使用。
+
+截至 2026 年 12 月 14 日，本文查閱的六區資料仍無法確認賽時接駁班次、票價或觀眾停車費。
 
 通行費和停車費分開算。假設開小客車去 Chandler，去回各經過一次 Gateway 橋的 Murarrie 收費點，按 2026 年 7 月費率合計 12.04 澳元。若行程沒經過該站，就不用付這筆錢。這個例子未計其他收費點、停車或接駁費。
 
@@ -68,7 +80,7 @@
 
 <details><summary>停車與接駁資料來源</summary>
 
-[GIICA 百日評估](https://cdn.giica.au/documents/100%20Day%20Review%20Report%20-%208%20March%202025%20APPROVED.pdf) · [Chandler 交通指引](https://sleemansports.com.au/plan-your-visit/getting-here) · [網球中心常見問題](https://www.queenslandtenniscentre.com.au/about/faqs/)｜C-108、C-134、C-135、C-136、C-137、C-138、C-139、C-140、C-141
+[GIICA 百日評估](https://cdn.giica.au/documents/100%20Day%20Review%20Report%20-%208%20March%202025%20APPROVED.pdf) · [Chandler 交通指引](https://sleemansports.com.au/plan-your-visit/getting-here) · [網球中心常見問題](https://www.queenslandtenniscentre.com.au/about/faqs/) · [Belmont 正門](https://qldrifle.com/war-memorial/) · [Chandler 2024 評估](https://cdn.giica.au/documents/Chandler%20Sports%20Precinct%20PVR%20Summary%20%28public%20version%29_16052024.docx.pdf#page=4) · [Petrie 場館計畫](https://giica.au/venues/moreton-bay-indoor-sports-centre) · [Logan 市府施工問答](https://www.logan.qld.gov.au/community/community-services-and-support/sport-and-recreation/planning/logan-indoor-sports-centre) · [Redland 年度工程表](https://www.redland.qld.gov.au/files/assets/public/v/2/about-council/documents/strategy-planning-and-policy/council-plans-and-financial-information/annual-capital-works-program/documents/2025_2026_annual_capital_works_program.pdf#page=15) · [Victoria Park 施工公告](https://giica.au/uploads/documents/20261015_VP_Construction%20Notice_November%202026.pdf#page=2) · [Chandler 轉運方案 §2.6](https://cdn.giica.au/documents/Chandler%20Sports%20Precinct%20PVR%20Summary%20%28public%20version%29_16052024.docx.pdf#page=7) · [Logan 商業論證 §§2.5–2.6](https://cdn.giica.au/documents/Logan%20Indoor%20Sports%20Centre%20Public%20Facing%20DBC%20Summary-1.pdf#page=8)｜C-108、C-134、C-135、C-136、C-137、C-138、C-139、C-140、C-141、C-142 至 C-151
 </details>
 
 S-070 按各場館 connectivity 段落、Victoria Park 選址表及 Chandler 接駁討論核對。S-071、S-072 是未標日期的日常指引，不推定賽時開放。
