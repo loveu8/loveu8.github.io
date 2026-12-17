@@ -117,6 +117,40 @@ h3 { margin-top: var(--space-lg); }
   .section-date, .road-part > a { display: none; }
   .road-part { padding: var(--space-xs); margin: 0; }
 }
+.section-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  margin: var(--space-sm);
+  font-size: var(--fs-xs);
+}
+.section-legend small { font-size: inherit; flex-basis: 100%; }
+.section-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 32px;
+  vertical-align: middle;
+  margin-inline-end: var(--space-xs);
+  border-top: 4px dashed var(--chart-1);
+}
+.section-legend .contract::before, .contract .connector { border-top-style: dotted; }
+.section-legend .open::before { border-top: 4px solid var(--chart-2); }
+.section-legend .work::before { border-top: 4px solid var(--chart-3); }
+.section-map { grid-column: 1 / -1; width: 100%; max-width: 540px; margin: var(--space-sm) auto; }
+.section-map svg { width: 100%; display: block; border-radius: var(--radius-sm); }
+.section-map polyline { stroke-linejoin: round; stroke-width: 10; fill: none; stroke: var(--chart-1); }
+.section-map .outline { stroke-width: 17; stroke: var(--color-surface); }
+.open .alignment { stroke: var(--chart-2); }
+.work .alignment { stroke: var(--chart-3); }
+.plan .alignment { stroke-dasharray: 24 12; }
+.section-map circle { fill: var(--color-text); stroke: var(--color-surface); stroke-width: 4; }
+.section-map text { font-size: calc(var(--fs-md) * 2); font-weight: 800; fill: var(--color-surface); }
+.section-map figcaption { font-size: var(--fs-xs); margin-top: var(--space-xs); color: var(--color-text-muted); }
+@media print {
+  .section-map { max-width: 260px; }
+  .section-panel { break-inside: auto; }
+}
 </style>
 </head>
 <body>
@@ -131,7 +165,8 @@ h3 { margin-top: var(--space-lg); }
 </header>
 <main class="page" id="report"></main>
 <script src="roads-traffic.data.js"></script>
-<script src="roads-locations.js?v=20261217c"></script>
+<script src="roads-basemaps/maps.js?v=20261217"></script>
+<script src="roads-locations.js?v=20261217d"></script>
 <script src="roads-report.data.js?v=20261217c"></script>
 <script src="../../scripts/site.js?v=20261217"></script>
 <script>
