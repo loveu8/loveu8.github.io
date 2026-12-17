@@ -39,4 +39,12 @@ for lang, kind in [("zh-TW", "正文"), ("en", "英文稿")]:
 zh, en = reports.values()
 assert re.findall(r'C-\d{3}</a>', zh) == re.findall(r'C-\d{3}</a>', en)
 output = ref.parent / "roads-report.data.js"
-output.write_text("window.roadsReport = " + json.dumps(reports, ensure_ascii=False, indent=2) + ";\n", encoding="utf8")
+sections = {}
+with (base / "sections.csv").open(encoding="utf-8-sig", newline="") as stream:
+    for row in csv.DictReader(stream):
+        row["url"] = sources[claims[row["claim"]]["source"]]["url"]
+        sections.setdefault(row.pop("project"), []).append(row)
+
+script = "window.roadsReport = " + json.dumps(reports, ensure_ascii=False, indent=2) + ";\n"
+script += "window.roadSections = " + json.dumps(sections, ensure_ascii=False, indent=2) + ";\n"
+output.write_text(script, encoding="utf8")

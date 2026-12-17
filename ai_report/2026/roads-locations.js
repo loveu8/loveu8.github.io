@@ -38,6 +38,59 @@
     'c9-4': [dohles, 'Pimpama', bridge, port, 'Logan Motorway, Heathwood']
   };
 
+  // Section keys follow report rows. A point identifies a site, not a corridor.
+  const projects = {
+    'c3-2': ['moreton', 'bruce', 'gateway', 'gympie'],
+    'c4-2': ['m1', 'm9'],
+    'c5-1': ['northbound', 'southbound'],
+    'c6-3': [null, 'lindum'],
+    'c7-1': ['logan', 'park', 'bypass'],
+    'c8-1': ['northbound southbound', 'bruce', 'lindum', 'm9', 'moreton', 'gympie']
+  };
+
+  function drawSections(row, keys, lang) {
+    const zh = lang === 'zh-TW';
+    const panel = document.createElement('tr');
+    panel.className = 'section-panel';
+    const cell = panel.insertCell();
+    cell.colSpan = row.cells.length;
+    const heading = document.createElement('div');
+    heading.className = 'section-date';
+    heading.textContent = zh ? '路段示意 · 截至 2026 年 12 月 14 日 · 點地名查位置' :
+      'Section sketch · 14 Dec 2026 · Select a place to locate it';
+    cell.append(heading);
+    for (const key of keys.split(' ')) {
+      for (const part of window.roadSections[key]) {
+        const block = document.createElement('div');
+        block.className = 'road-part ' + part.state;
+        const label = document.createElement('strong');
+        label.textContent = part.road;
+        const status = document.createElement('span');
+        status.className = 'part-status';
+        status.textContent = zh ? part.zh : part.en;
+        const from = place(part.start);
+        const line = document.createElement('div');
+        line.className = 'endpoints';
+        line.append(from);
+        if (part.end) {
+          const connector = document.createElement('span');
+          connector.className = 'connector';
+          connector.setAttribute('aria-label', zh ? '至' : 'to');
+          if (key === 'northbound' || key === 'southbound') connector.classList.add('one-way');
+          line.append(connector, place(part.end));
+        }
+        block.append(label, status, line, link(zh ? '工程資料' : 'Source', part.url));
+        cell.append(block);
+      }
+    }
+    row.after(panel);
+
+    function place(name) {
+      return link(name, google(name.replace(/[()]/g, '') + ', QLD, Australia'));
+    }
+  }
+
+
   function link(label, url) {
     const a = document.createElement('a');
     a.textContent = label + ' ↗';
@@ -94,7 +147,7 @@
         link(tr('全區示意圖', 'Regional map'), local), ' · ',
         link('Google Maps', google(lat + ',' + lon)),
         document.createElement('br'),
-        tr('圖釘是測站位置。街道圖需連網。', 'The pin marks the count site. Street map requires internet.'));
+        tr('圖釘只標示測站，車流量只代表該點。街道圖需連網。', 'Counts apply only at the pin. Street map requires internet.'));
       row.after(panel);
       function show(visible) {
         panel.hidden = !visible;
@@ -107,11 +160,14 @@
     report.querySelectorAll('table').forEach(table => {
       const key = table.closest('article')?.id || 'lead';
       const rows = [...table.tBodies[0].rows];
+      if (projects[key] && projects[key].length !== rows.length) throw new Error('Check sections ' + key);
       const networkTotals = key === 'c7-2' && table !== table.closest('article').querySelector('table');
       const places = networkTotals ? ['Logan Motorway', 'Gateway Motorway'] : areas[key];
       rows.forEach((row, i) => {
         if (!networkTotals && counts[key]) addStation(row, stations.get(counts[key][i]));
-        if (places?.[i]) {
+        const section = projects[key]?.[i];
+        if (section) drawSections(row, section, lang);
+        else if (places?.[i]) {
           const place = places[i];
           const a = link(tr('看周邊地圖', 'View area') + ' · ' + place, google(place + ', QLD, Australia'));
           a.className = 'area-map';

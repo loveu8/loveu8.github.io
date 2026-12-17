@@ -1,0 +1,17 @@
+﻿project,state,road,start,end,zh,en,claim
+moreton,plan,Moreton Motorway,Elimbah,Narangba,已預留走廊・未通車,Corridor protected · not open,C-047
+moreton,plan,Moreton Motorway,Narangba,Bald Hills,仍在規劃,Planning,C-047
+bruce,open,Bruce Highway,Dohles Rocks Road / Bruce Highway,Anzac Avenue / Bruce Highway,中央分隔帶拓寬已完成,Median widening complete,C-070
+bruce,plan,Bruce Highway,Dohles Rocks Road / Bruce Highway,,北向入口、南向出口待建・通車日未定,Northbound entry and southbound exit planned · opening unconfirmed,C-070
+gateway,work,Gateway Motorway,Bracken Ridge,Pine River Bridge,Bracken Ridge 已展開前期工程,Early works at Bracken Ridge,C-067
+gateway,contract,Bruce Highway · 1,Gateway Motorway / Bruce Highway,Dohles Rocks Road / Bruce Highway,第一期已簽約・分段通車日待確認,Stage 1 contracted · opening dates unconfirmed,C-067
+gateway,plan,Bruce Highway · 2,Gateway Motorway / Bruce Highway,Dohles Rocks Road / Bruce Highway,第二期增建兩座橋・細部設計中,Stage 2 · two additional bridges in detailed design,C-068
+gympie,plan,Gympie Road,Herston,Carseldine,既有道路・改善方案初步規劃中,Existing road · upgrade in early planning,C-098
+m1,plan,Pacific Motorway · M1,Daisy Hill,Logan Motorway / Pacific Motorway,既有道路・拓寬仍在規劃,Existing motorway · upgrade in planning,C-071
+m9,plan,Coomera Connector · M9,Yawalpah Road (Pimpama),Shipper Drive (Coomera),第二期規劃設計中・未確認開工日,Stage 2 in planning and design · construction start unconfirmed,C-018
+northbound,open,Centenary Bridge,Jindalee,Kenmore,北向新橋・2025 年底通車,Northbound new bridge · opened late 2025,C-073
+southbound,work,Centenary Bridge,Kenmore,Jindalee,南向舊橋・整修中,Southbound old bridge · refurbishment under way,C-073
+lindum,plan,Lindum,Lindum Station (Wynnum West),,既有平交道・主要工程預計 2027 年中開始,Existing crossing · main works expected mid-2027,C-100
+logan,open,Logan Motorway,Ipswich Motorway / Logan Motorway,Pacific Motorway / Logan Motorway,已通車・收費道路,Open · toll road,C-015
+park,plan,Park Ridge Connector,Park Ridge,,已預留走廊・僅示地區,Protected corridor · area only,C-026
+bypass,plan,Western Ipswich Bypass,Haigslea,Willowbank,已預留走廊・未列入現行施工計畫,Protected corridor · outside current delivery programme,C-021
