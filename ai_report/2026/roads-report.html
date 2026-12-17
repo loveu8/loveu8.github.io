@@ -57,6 +57,7 @@ h3 { margin-top: var(--space-lg); }
   color: var(--color-on-primary);
 }
 .site-map { background: var(--color-surface-soft); font-size: var(--fs-sm); }
+.report-table tr.site-map[hidden] { display: none; }
 .site-map iframe {
   display: block;
   border: 0;
@@ -82,7 +83,7 @@ h3 { margin-top: var(--space-lg); }
 </header>
 <main class="page" id="report"></main>
 <script src="roads-traffic.data.js"></script>
-<script src="roads-locations.js?v=20261217"></script>
+<script src="roads-locations.js?v=20261217b"></script>
 <script src="roads-report.data.js?v=20261217"></script>
 <script src="../../scripts/site.js?v=20261217"></script>
 <script>
@@ -90,11 +91,12 @@ const report = document.getElementById('report');
 function render(lang) {
   const current = [...report.querySelectorAll('[id]')].filter(el => el.getBoundingClientRect().top <= 90).pop();
   const open = Array.from(report.querySelectorAll('details'), el => el.open);
+  const maps = Array.from(report.querySelectorAll('.site-map'), row => !row.hidden);
   report.innerHTML = window.roadsReport[lang];
   document.title = report.querySelector('h1').textContent;
   report.querySelectorAll('details').forEach((el, i) => el.open = !!open[i]);
   report.querySelectorAll('a[href^="roads-map.html"]').forEach(link => link.search = '?lang=' + lang);
-  addRoadLocations(report, lang);
+  addRoadLocations(report, lang, maps);
   const target = document.getElementById(current ? current.id : location.hash.slice(1));
   if (target) target.scrollIntoView();
 }

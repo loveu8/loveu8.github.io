@@ -51,9 +51,9 @@
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
   }
 
-  window.addRoadLocations = (report, lang) => {
+  window.addRoadLocations = (report, lang, previous) => {
     const tr = (zh, en) => lang === 'en' ? en : zh;
-    let active;
+    let index = 0;
     function addStation(row, site) {
       const [id, road, location, lon, lat, daily] = site;
       if (!row.textContent.includes(daily.toLocaleString('en-US'))) {
@@ -77,33 +77,31 @@
         button.textContent = open ? tr('收起地圖', 'Hide map') : tr('查看測站位置', 'Locate count site');
         button.setAttribute('aria-label', button.textContent + ' · ' + location + ' · ' + id);
       }
-      toggle(false);
       info.append(button);
       row.cells[0].append(info);
-      button.onclick = () => {
-        const closing = button.getAttribute('aria-expanded') === 'true';
-        if (active) active();
-        if (closing) return;
-        toggle(true);
-        const panel = document.createElement('tr');
-        panel.className = 'site-map';
-        const cell = panel.insertCell();
-        cell.colSpan = row.cells.length;
-        const frame = document.createElement('iframe');
-        frame.title = road + ' · ' + location;
-        const bbox = [lon - .014, lat - .008, lon + .014, lat + .008];
-        frame.src = 'https://www.openstreetmap.org/export/embed.html?layer=mapnik&bbox=' +
-          bbox.join(',') + '&marker=' + lat + ',' + lon;
-        const local = 'roads-map.html?lang=' + lang + '&site=' + id + '#map';
-        cell.append(tr('測站 ', 'Count site ') + id + ' · ' + location, frame,
-          link(tr('全區示意圖', 'Regional map'), local), ' · ',
-          link('Google Maps', google(lat + ',' + lon)),
-          document.createElement('br'),
-          tr('圖釘是測站位置。街道圖需連網。', 'The pin marks the count site. Street map requires internet.'));
-        row.after(panel);
-        active = () => { panel.remove(); toggle(false); active = null; };
-        button.scrollIntoView({block: 'start'});
-      };
+      const panel = document.createElement('tr');
+      panel.className = 'site-map';
+      const cell = panel.insertCell();
+      cell.colSpan = row.cells.length;
+      const frame = document.createElement('iframe');
+      frame.loading = 'lazy';
+      frame.title = road + ' · ' + location;
+      const bbox = [lon - .014, lat - .008, lon + .014, lat + .008];
+      frame.src = 'https://www.openstreetmap.org/export/embed.html?layer=mapnik&bbox=' +
+        bbox.join(',') + '&marker=' + lat + ',' + lon;
+      const local = 'roads-map.html?lang=' + lang + '&site=' + id + '#map';
+      cell.append(tr('測站 ', 'Count site ') + id + ' · ' + location, frame,
+        link(tr('全區示意圖', 'Regional map'), local), ' · ',
+        link('Google Maps', google(lat + ',' + lon)),
+        document.createElement('br'),
+        tr('圖釘是測站位置。街道圖需連網。', 'The pin marks the count site. Street map requires internet.'));
+      row.after(panel);
+      function show(visible) {
+        panel.hidden = !visible;
+        toggle(visible);
+      }
+      show(previous[index++] ?? true);
+      button.onclick = () => show(panel.hidden);
     }
 
     report.querySelectorAll('table').forEach(table => {
