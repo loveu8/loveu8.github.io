@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大布里斯本道路建設｜中文預覽</title>
+<script>
+try { var theme = localStorage.getItem('theme'); if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme; } catch (error) {}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&amp;family=Open+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles/tokens.css?v=20261026c">
+<link rel="stylesheet" href="../../styles/base.css?v=20261024">
+<link rel="stylesheet" href="../../styles/report.css?v=20261120">
+<link rel="stylesheet" href="../../styles/report-brisbane.css?v=20261130c">
+<meta name="robots" content="noindex">
+<style>
+article { scroll-margin-top: var(--space-xl); }
+article + article { margin-top: var(--space-xl); border-top: 1px solid var(--color-border-soft); }
+.volume { display: block; height: var(--space-sm); background: var(--color-primary); border-radius: var(--radius-sm); margin-top: var(--space-xs); }
+@media print {
+  #toc, .page a[href^="#"] { display: none; }
+  h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+summary { cursor: pointer; color: var(--color-primary-strong); padding-block: var(--space-sm); }
+details {
+  font-size: var(--fs-sm);
+  background: var(--color-surface-soft);
+  padding: var(--space-sm);
+  margin-block: var(--space-md);
+  border-radius: var(--radius-sm);
+}
+.page { overflow-wrap: anywhere; }
+h3 { margin-top: var(--space-lg); }
+.report-table { margin-block: var(--space-md); }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand-link" href="../../index.html">阿星</a>
+    <div class="controls">
+      <button class="lang-toggle" data-toggle="lang" type="button">EN</button>
+      <button class="theme-toggle" data-toggle="theme" type="button"></button>
+    </div>
+  </div>
+</header>
+<main class="page" id="report"></main>
+<script src="roads-report.data.js?v=20261217"></script>
+<script src="../../scripts/site.js?v=20261217"></script>
+<script>
+const report = document.getElementById('report');
+function render(lang) {
+  const current = [...report.querySelectorAll('[id]')].filter(el => el.getBoundingClientRect().top <= 90).pop();
+  const open = Array.from(report.querySelectorAll('details'), el => el.open);
+  report.innerHTML = window.roadsReport[lang];
+  document.title = report.querySelector('h1').textContent;
+  report.querySelectorAll('details').forEach((el, i) => el.open = !!open[i]);
+  report.querySelectorAll('a[href^="roads-map.html"]').forEach(link => link.search = '?lang=' + lang);
+  const target = document.getElementById(current ? current.id : location.hash.slice(1));
+  if (target) target.scrollIntoView();
+}
+Site.onLangChange(render);
+render(Site.getLang());
+let collapsed = [];
+window.addEventListener('beforeprint', () => {
+  collapsed = [...report.querySelectorAll('details:not([open])')];
+  collapsed.forEach(el => el.open = true);
+});
+window.addEventListener('afterprint', () => collapsed.forEach(el => el.open = false));
+</script>
+</body>
+</html>

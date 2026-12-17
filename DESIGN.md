@@ -213,7 +213,7 @@
 
   | Shared file | Loaded by |
   |---|---|
-  | `styles/tokens.css`, `styles/base.css`, `scripts/site.js` | all 7 pages: `index.html`, `travel/australia/brisbane/cafe/index.html`, `travel/australia/brisbane/bakery/index.html`, `travel/australia/noosa/itinerary.html`, `travel/australia/awards/index.html`, `ai_report/2026/starlux-australia-report.html`, `ai_report/2026/brisbane-transport-report.html` |
+  | `styles/tokens.css`, `styles/base.css`, `scripts/site.js` | all 9 pages: `index.html`, `travel/australia/brisbane/cafe/index.html`, `travel/australia/brisbane/bakery/index.html`, `travel/australia/noosa/itinerary.html`, `travel/australia/awards/index.html`, `ai_report/2026/starlux-australia-report.html`, `ai_report/2026/brisbane-transport-report.html`, `ai_report/2026/roads-map.html`, `ai_report/2026/roads-report.html` |
   | `styles/app-shell.css` | the 4 travel pages (cafe, bakery, Noosa, awards) |
   | `styles/map-list.css`, `scripts/list-map-shell.js` | cafe, bakery, awards |
   | `scripts/map-list.js` | cafe, bakery |
@@ -221,6 +221,7 @@
   | `styles/noosa.css`, `scripts/noosa.js` | Noosa |
   | `styles/home.css`, `scripts/home.js` | homepage |
   | `styles/report.css`, `scripts/report-core.js` | STARLUX and Brisbane transport reports |
+  | `styles/report.css`, `styles/report-brisbane.css` | Greater Brisbane roads report |
   | `styles/report-starlux.css`, `scripts/report-starlux.js` | STARLUX report |
   | `styles/report-brisbane.css`, `scripts/report-brisbane.js` | Brisbane transport report |
 

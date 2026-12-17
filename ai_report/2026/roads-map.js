@@ -129,7 +129,8 @@ function drawVenues(){
   note=tr(v[3],v[4])+' · '+road+' ('+id+') · '+tr('距示意點約 '+km+' 公里，2025 年雙向日均 '+daily.toLocaleString('en-US')+' 輛次。','About '+km+' km from marker, '+daily.toLocaleString('en-US')+' vehicles/day in 2025, both ways. ');
  }
  $('venueNote').textContent=note+tr(' 以直線距離從 289 站選最近一站。數字不代表賽日車流，連線只標位置。',' Nearest of 289 sites by straight-line distance. Counts do not predict Games traffic. Lines are pointers only.');
- $('accessLink').textContent=tr('看六區停車與接駁比較（中文）','Parking and connections (Chinese)');
+ $('accessLink').href='roads-report.html?lang='+Site.getLang()+'#access';
+ $('accessLink').textContent=tr('看六區停車與接駁比較（中文）','Parking and connections');
  $('venueAccess').hidden=venue<0;
  if(venue>=0)$('venueAccess').textContent=tr('日常指引與 2024–25 年規劃（賽時安排待確認） · ','Visitor guidance and 2024–25 plans (Games arrangements unconfirmed) · ')+tr(...access[venue]);
  venues.forEach(([name,x,y,zh,en,dx,dy],i)=>{
