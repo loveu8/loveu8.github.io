@@ -97,6 +97,13 @@ const counts=el('g',{});
 const places=el('g',{}), highlighted=el('g',{});
 let station=0,focusSite=false;
 const data=window.ROAD_COUNTS;
+const requestedSite=new URLSearchParams(location.search).get('site');
+const siteIndex=data.findIndex(row=>row[0]===requestedSite);
+if(siteIndex>=0){
+ station=siteIndex;
+ layers[3]=focusSite=true;
+ zoom=2;
+}
 const pins=el('g',{});
 function nearest(i){
  const [,x,y]=venues[i];

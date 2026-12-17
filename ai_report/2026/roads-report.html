@@ -33,6 +33,41 @@ details {
 .page { overflow-wrap: anywhere; }
 h3 { margin-top: var(--space-lg); }
 .report-table { margin-block: var(--space-md); }
+.road-location, .area-map {
+  display: block;
+  margin-top: var(--space-sm);
+  font-size: var(--fs-xs);
+}
+.road-location { color: var(--color-text-muted); }
+.locate {
+  display: block;
+  margin-top: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  scroll-margin-top: var(--space-xl);
+}
+.locate:hover, .locate[aria-expanded="true"] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.site-map { background: var(--color-surface-soft); font-size: var(--fs-sm); }
+.site-map iframe {
+  display: block;
+  border: 0;
+  width: 100%;
+  height: min(42vh, 360px);
+  margin-block: var(--space-sm);
+  border-radius: var(--radius-sm);
+}
+@media print {
+  .locate, .area-map, .report-table tr.site-map { display: none; }
+}
 </style>
 </head>
 <body>
@@ -46,6 +81,8 @@ h3 { margin-top: var(--space-lg); }
   </div>
 </header>
 <main class="page" id="report"></main>
+<script src="roads-traffic.data.js"></script>
+<script src="roads-locations.js?v=20261217"></script>
 <script src="roads-report.data.js?v=20261217"></script>
 <script src="../../scripts/site.js?v=20261217"></script>
 <script>
@@ -57,6 +94,7 @@ function render(lang) {
   document.title = report.querySelector('h1').textContent;
   report.querySelectorAll('details').forEach((el, i) => el.open = !!open[i]);
   report.querySelectorAll('a[href^="roads-map.html"]').forEach(link => link.search = '?lang=' + lang);
+  addRoadLocations(report, lang);
   const target = document.getElementById(current ? current.id : location.hash.slice(1));
   if (target) target.scrollIntoView();
 }
