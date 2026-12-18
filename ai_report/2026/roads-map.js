@@ -67,27 +67,27 @@ const venues=[
 ];
 const access=[
  [
-  "從 Exhibition 站步行到主場館 評估提出新步道銜接車站和 Brisbane Metro。觀眾停車待確認。",
+  "從 Exhibition 站步行到主場館。評估提出新步道銜接車站和 Brisbane Metro。觀眾停車待確認。",
   "Victoria Park option: pedestrian access from Exhibition and links to Brisbane Metro."
  ],
  [
-  "Chandler 園區可從 Tilley Road 或 Old Cleveland Road 進入，設有停車位。 評估指出 Tilley Road 車流與 Old Cleveland Road 接駁車需要協調。2024 年方案提出在 Chandler 園內轉車往 Belmont。Belmont 平日正門是 Old Cleveland Road 上的 Memorial Gate，賽時入口待確認。",
+  "Chandler 園區可從 Tilley Road 或 Old Cleveland Road 進入，設有停車位。評估指出 Tilley Road 車流與 Old Cleveland Road 接駁車需要協調。2024 年方案提出在 Chandler 園內轉車往 Belmont。Belmont 平日正門是 Old Cleveland Road 上的 Memorial Gate，賽時入口待確認。",
   "Sleeman has parking and entrances on Tilley and Old Cleveland roads. Chandler: coordinate Tilley Road traffic with Old Cleveland Road shuttle operations. The 2024 plan proposes a transfer inside Chandler for Belmont. Belmont’s usual main entrance is Memorial Gate on Old Cleveland Road. Games access remains unconfirmed."
  ],
  [
-  "先看 Birkdale 火車站和 Carindale 轉運站 評估提出在 Birkdale 站停車轉乘，並利用 Carindale 轉運。車位與班次待確認。",
+  "先看 Birkdale 火車站和 Carindale 轉運站。評估提出在 Birkdale 站停車轉乘，並利用 Carindale 轉運。車位與班次待確認。",
   "Redland: Birkdale station park and ride and Carindale transit hub identified as needs."
  ],
  [
-  "網球中心平常多數時間可從 King Arthur Terrace 進場免費停車，大型活動期間停車場不開放。 評估提出從 Corinda 站和 Rocklea 停車轉乘點接駁，並改善 Yeerongpilly 站到球場的通行能力。",
+  "網球中心一年中大部分時間都可從 King Arthur Terrace 進場免費停車，大型活動期間停車場不開放。評估提出從 Corinda 站和 Rocklea 停車轉乘點接駁，並改善 Yeerongpilly 站到球場的通行能力。",
   "Free parking off King Arthur Terrace most of the year, closed during major events. Tennis: Corinda and Rocklea shuttles and improvements between Yeerongpilly station and venue."
  ],
  [
-  "2024 年方案估計從 Woodridge 站步行至新館約 750 公尺。2025 年評估提出提升車站容量，並從 Browns Plains、Daisy Hill 停車轉乘，另以 Darra 站為轉運點。",
+  "2024 年方案估計從 Woodridge 站步行至新館約 750 公尺。2025 年評估提出增加車站可容納的旅客人數，並從 Browns Plains、Daisy Hill 停車轉乘，另以 Darra 站為轉運點。",
   "Logan: about 750 m on foot from Woodridge station (2024 plan). The 2025 review calls for more Woodridge capacity, Browns Plains and Daisy Hill park and ride, Darra rail hub."
  ],
  [
-  "從 Petrie 站前往室內運動中心 評估提出接駁車銜接車站停車轉乘設施。場館旁能否停車仍待確認。",
+  "從 Petrie 站前往室內運動中心。評估提出安排接駁車，方便旅客在車站停車後轉乘。場館旁能否停車仍待確認。",
   "Moreton Bay: link shuttles with Petrie station park and ride."
  ]
 ];

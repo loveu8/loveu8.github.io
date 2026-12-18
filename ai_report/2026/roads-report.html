@@ -21,6 +21,7 @@ article + article { margin-top: var(--space-xl); border-top: 1px solid var(--col
   #toc, .page a[href^="#"] { display: none; }
   h3 { break-after: avoid; }
   tr { break-inside: avoid; }
+  .report-table { overflow-wrap: break-word; }
 }
 summary { cursor: pointer; color: var(--color-primary-strong); padding-block: var(--space-sm); }
 details {
@@ -210,7 +211,7 @@ body:has(.road-zoom[open]) { overflow: hidden; }
 <script src="roads-traffic.data.js"></script>
 <script src="roads-basemaps/maps.js?v=20261217"></script>
 <script src="roads-locations.js?v=20261217e"></script>
-<script src="roads-report.data.js?v=20261217c"></script>
+<script src="roads-report.data.js?v=20261218b"></script>
 <script src="../../scripts/site.js?v=20261217"></script>
 <script>
 const report = document.getElementById('report');

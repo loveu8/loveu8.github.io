@@ -4,6 +4,7 @@ import json
 import re
 from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 from report_text import render
 
 base = Path(__file__).resolve().parents[1]
@@ -17,13 +18,24 @@ def rows(name):
 
 sources = rows("sources.csv")
 claims = rows("claims.csv")
+pages = rows("claim-pages.csv")
+assert pages.keys() <= claims.keys()
+
+
+def claim_url(key):
+    url = sources[claims[key]["source"]]["url"]
+    if key in pages:
+        page = int(pages[key]["page"])
+        assert page > 0 and urlsplit(url).path.lower().endswith((".pdf", "-pdf"))
+        return f'{url.partition("#")[0]}#page={page}'
+    return url
 
 
 def cite(match):
     key = match[0]
     row = claims[key]
     source = sources[row["source"]]
-    url = source["url"]
+    url = claim_url(key)
     assert url.startswith(("https://", "http://")), url
     label = escape(source["publisher"] + " · " + row["claim"])
     return f'<a href="{escape(url)}" title="{label}">{key}</a>'
@@ -42,7 +54,7 @@ output = ref.parent / "roads-report.data.js"
 sections = {}
 with (base / "sections.csv").open(encoding="utf-8-sig", newline="") as stream:
     for row in csv.DictReader(stream):
-        row["url"] = sources[claims[row["claim"]]["source"]]["url"]
+        row["url"] = claim_url(row["claim"])
         sections.setdefault(row.pop("project"), []).append(row)
 
 script = "window.roadsReport = " + json.dumps(reports, ensure_ascii=False, indent=2) + ";\n"
