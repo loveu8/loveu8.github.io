@@ -1,0 +1,77 @@
+summary{cursor:pointer;color:var(--color-primary-strong);padding-block:var(--space-sm)}details{font-size:var(--fs-sm);background:var(--color-surface-soft);padding:var(--space-sm);margin-block:var(--space-md);border-radius:var(--radius-sm)}.page{overflow-wrap:anywhere}h3{margin-top:var(--space-lg)}.report-table{margin-block:var(--space-md)}
+#regions, .report-panel { scroll-margin-top: var(--space-xl); }
+.overview td:first-child, .progress td:first-child { font-weight: 700; }
+.overview, .progress { overflow-wrap: break-word; }
+.progress td:first-child { color: var(--color-primary-strong); }
+.progress td:first-child, .overview td:first-child { background: var(--color-primary-soft); }
+@media screen and (min-width: 681px), print {
+  .progress th:first-child { width: 16%; }
+  .progress th:nth-child(2) { width: 30%; }
+  .overview th:first-child { width: 12%; }
+  .overview th:nth-child(2), .overview th:nth-child(3) { width: 25%; }
+}
+@media screen and (max-width: 680px) {
+  .progress td .cell-label, .overview td:first-child .cell-label { display: none; }
+  .progress td:first-child, .overview td:first-child { padding-inline: var(--space-sm); }
+  .progress td:nth-child(2) { font-weight: 700; }
+}
+@media print { .progress tr, .overview tr { break-inside: avoid; } }
+
+@media screen and (max-width: 680px) {
+  .overview { display: table; table-layout: fixed; font-size: var(--fs-sm); }
+  .overview thead { display: table-header-group; position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .overview tbody { display: table-row-group; }
+  .overview tr { display: table-row; }
+  .overview th, .overview td { display: table-cell; padding: var(--space-sm) var(--space-xs); overflow-wrap: anywhere; }
+  .overview th:first-child { width: 3em; }
+  .overview td:first-child { padding-inline: var(--space-xs); }
+  .overview td .cell-label { display: none; }
+}
+/* Three series share the same 2020 baseline. */
+#plot-population .c-val[text-anchor="start"] ~ .c-val[text-anchor="start"] { display: none; }
+.route-demo { margin:var(--space-lg) 0; font-size:var(--fs-sm); line-height:1.65; break-inside:avoid; }
+.route-demo strong { font-size:var(--fs-md); }
+.route-demo figcaption { margin-top:var(--space-sm); color:var(--color-text-muted); font-size:var(--fs-xs); }
+.bridge-pair,.south-layout { display:grid; gap:var(--space-md); grid-template-columns:repeat(2,minmax(0,1fr)); }
+.south-layout { align-items:center; }
+.route-view { position:relative; margin:var(--space-sm) 0; border:1px solid var(--color-border); border-radius:var(--radius-lg); overflow:hidden; background:var(--color-surface); color:var(--chart-1); }
+.northbound .route-view { color:var(--color-success); }
+.southbound .route-view { color:var(--color-warning); }
+.route-view img { width:100%; height:auto; opacity:.72; display:block; }
+.route-view svg { position:absolute; inset:0; width:100%; height:100%; }
+.route-view polyline { fill:none; stroke-linejoin:round; stroke-linecap:round; }
+.route-halo { stroke:var(--color-surface); stroke-width:30; }
+.route-line { stroke:currentColor; stroke-width:18; }
+.route-arrow,.route-point,.route-end { stroke:var(--color-surface); stroke-width:7; fill:currentColor; }
+.route-end { fill:var(--color-text); }
+.pin-label,.route-north { position:absolute; font-weight:700; color:var(--color-text); background:var(--color-surface); padding:var(--space-2xs) var(--space-sm); border-radius:var(--radius-sm); font-size:var(--fs-xs); line-height:1.45; white-space:nowrap; }
+.pin-label.right { transform:translate(var(--space-md),-50%); }
+.pin-label.left { transform:translate(calc(-100% - var(--space-md)),-50%); }
+.route-north { top:var(--space-sm); right:var(--space-sm); }
+@media screen and (max-width:740px) {
+  .bridge-pair,.south-layout { grid-template-columns:1fr; }
+  .route-view { max-width:440px; margin-inline:auto; }
+}
+@media print { .route-demo { print-color-adjust:exact; } }
+
+.route-demo { scroll-margin-top: var(--space-2xl); }
+.route-zoom-button { display:block; margin-bottom:var(--space-sm); }
+.road-zoom .route-view { max-width:none; min-width: min(560px, 140vw); }
+#map-gympie .route-north { top:auto; bottom:var(--space-sm); }
+.road-zoom > div { position:sticky; left:0; top:0; z-index:1; background:var(--color-surface); }
+@media print {
+  .route-zoom-button { display:none; }
+  .route-view { max-width: 310px; }
+}
+
+.pin-label.above { transform:translate(-50%,calc(-100% - var(--space-sm))); }
+.pin-label.below { transform:translate(-50%,var(--space-sm)); }
+#map-beenleigh .route-north { top:var(--space-xs); right:var(--space-xs); }
+
+details.chapter-notes {
+  background: transparent;
+  padding: 0;
+  margin-block: var(--space-md);
+}
+.chapter-notes > summary { color: var(--color-text-muted); font-size: var(--fs-sm); }
+.chapter-notes > details { margin-block: var(--space-xs); }

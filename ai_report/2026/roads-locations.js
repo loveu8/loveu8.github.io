@@ -1,6 +1,6 @@
 (() => {
   const stations = new Map(window.ROAD_COUNTS.map(row => [row[0], row]));
-  // Keys follow chapter and observation anchors. Station IDs are checked
+  // Keys come from explicit manuscript markers. Station IDs are checked
   // against the published 2025 count in each row before adding any pin.
   const opening = ['135970', '135995', '135799', '136193'];
   const counts = {
@@ -32,21 +32,24 @@
     'c9-4': [dohles, 'Pimpama', bridge, port, 'Logan Motorway, Heathwood']
   };
 
-  // Section keys follow report rows. A point identifies a site, not a corridor.
+  // Match a named section, even when the comparison table is reordered.
   const projects = {
-    'c3-2': ['moreton', 'bruce', 'gateway', 'gympie'],
-    'c4-2': ['m1', 'm9'],
-    'c5-1': ['northbound', 'southbound'],
-    'c6-3': [null, 'lindum'],
-    'c7-1': ['logan', 'park', 'bypass'],
-    'c8-1': ['northbound southbound', 'bruce', 'lindum', 'm9', 'moreton', 'gympie']
+    'c3-2': [['Waraba','moreton'],['Dohles Rocks','bruce'],['Bracken Ridge','gateway'],['Carseldine','gympie']],
+    'c4-2': [['Daisy Hill','m1'],['Pimpama','m9']],
+    'c5-1': [['Jindalee.*Kenmore','northbound'],['Kenmore.*Jindalee','southbound']],
+    'c6-3': [['Gateway',null],['Lindum','lindum']],
+    'c7-1': [['Logan Motorway','logan'],['Park Ridge','park'],['Western Ipswich','bypass']],
+    'c8-1': [['Centenary','northbound southbound'],['Bruce','bruce'],['Lindum','lindum'],
+             ['M9','m9'],['Moreton','moreton'],['Gympie','gympie']]
   };
+  const figures = {bruce:'bruce', gateway:'gateway', gympie:'gympie', m1:'beenleigh', m9:'beenleigh',
+    northbound:'centenary', southbound:'centenary', lindum:'lindum', logan:'logan'};
 
   function legend(zh) {
     const box = document.createElement('div');
     box.className = 'section-legend';
     const title = document.createElement('strong');
-    title.textContent = zh ? '工程進度圖例' : 'Project status key';
+    title.textContent = zh ? '工程卡線型代表工程進度' : 'Project card lines show work status';
     box.append(title);
     const labels = {
       open: ['綠實線 · 已通車或工項完成', 'Green solid · open or work completed'],
@@ -60,86 +63,49 @@
       entry.textContent = words[zh ? 0 : 1];
       box.append(entry);
     }
-    const note = document.createElement('small');
-    note.textContent = zh ? '只看 A、B 間的粗線判讀工程進度。底圖紅線是道路，沒有表示塞車或封路。' :
-      'Read the bold A–B overlay for project status. Red roads on the base map do not indicate traffic or closures.';
-    box.append(note);
     return box;
   }
 
-  function sectionMap(key, part, zh) {
-    const bridge = key === 'northbound' || key === 'southbound';
-    const id = key === 'northbound' ? 'bridge' : key;
-    const map = window.sectionMaps[id];
-    if (!map || !part.end || part !== window.roadSections[key][0]) return null;
-    const figure = document.createElement('figure');
-    figure.className = 'section-map';
-    const {width, height, points} = map;
-    const path = points;
-    const ns = 'http://www.w3.org/2000/svg';
-    function svgNode(tag, attrs) {
-      const node = document.createElementNS(ns, tag);
-      for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
-      return node;
-    }
-    const svg = svgNode('svg', {viewBox: [0,0,width,height].join(' '), role:'img',
-      'aria-label': part.road + ' · A ' + part.start + ' · B ' + part.end});
-    svg.append(svgNode('image', {width, height, href:'roads-basemaps/' + map.image + '.jpg'}));
-    for (const cls of ['outline','alignment']) {
-      svg.append(svgNode('polyline', {points:path.join(' '), class:cls}));
-    }
-    for (const [name,[x,y]] of [['A',path[0]],['B',path[path.length-1]]]) {
-      const label = svgNode('text',{x,y:y+12,'text-anchor':'middle'});
-      label.textContent = name;
-      svg.append(svgNode('circle',{cx:x,cy:y,r:27}),label);
-      const inward = x < width / 2 ? 1 : -1;
-      const place = svgNode('text', {class:'map-place', x:x+inward*38, y:y+10,
-        'text-anchor':inward === 1 ? 'start' : 'end'});
-      place.textContent = (name === 'A' ? part.start : part.end).split(' / ')[0];
-      const limit = Math.min(310, (inward === 1 ? width-x : x)-55);
-      if (place.textContent.length * 18 > limit) {
-        place.setAttribute('textLength', limit);
-        place.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+  function zoomControls(report, zh) {
+    report.querySelectorAll('.route-view').forEach(view => {
+      const button = document.createElement('button');
+      button.className = 'locate route-zoom-button';
+      const title = view.getAttribute('aria-label');
+      button.setAttribute('aria-label', (zh ? '放大地圖 ' : 'Enlarge map ') + title);
+      const hint = document.createElement('span');
+      hint.textContent = zh ? '放大 ⤢' : 'Enlarge ⤢';
+      button.append(hint);
+      button.onclick = () => {
+        const dialog = document.createElement('dialog');
+        dialog.className = 'road-zoom';
+        dialog.setAttribute('aria-label', title);
+        const bar = document.createElement('div');
+        const close = document.createElement('button');
+        close.className = 'locate';
+        close.textContent = zh ? '關閉' : 'Close';
+        close.onclick = () => dialog.close();
+        const enlarged = view.cloneNode(true);
+
+        const wrap = document.createElement('section');
+        wrap.className = view.parentElement.className;
+        wrap.classList.remove('south-layout');
+        wrap.append(enlarged);
+        bar.append(title, close);
+        dialog.append(bar, wrap);
+        dialog.addEventListener('close', () => dialog.remove(), {once:true});
+        dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+        document.body.append(dialog);
+        dialog.showModal();
+      };
+      if (view.parentElement.classList.contains('south-layout')) {
+        const box = document.createElement('div');
+        view.replaceWith(box);
+        box.append(view, button);
+      } else {
+        view.after(button);
       }
-      svg.append(place);
-    }
-    const caption = document.createElement('figcaption');
-    caption.textContent = bridge ?
-      (zh ? 'A 到 B 為過河方向，線條僅示橋位與引道。' : 'A to B shows the crossing direction. Bridge and approaches are approximate.') :
-      (zh ? '色線沿既有道路標示，施工範圍請查工程資料。' :
-        'Colour follows the existing road. See project details for work limits.');
-    if (key === 'gateway') caption.prepend(zh ? 'B 在 Pine River 南側引道。' : 'B is on the southern approach to Pine River. ');
-    figure.append(svg, caption);
-    return figure;
-  }
 
-
-  function addCredits(refs) {
-    refs.append(document.createElement('br'), '© State of Queensland · ',
-      link('QTopo', 'https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Basemaps/QldMap_Topo/MapServer'),
-      ' · ', link('TMR', 'https://www.data.qld.gov.au/dataset/state-controlled-roads-queensland'),
-      ' · ', link('CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/au/'));
-  }
-
-  function showMap(figure, part, zh) {
-    const dialog = document.createElement('dialog');
-    dialog.className = 'road-zoom ' + part.state;
-    const bar = document.createElement('div');
-    const title = document.createElement('strong');
-    title.textContent = part.road + ' · ' + (zh ? part.zh : part.en);
-    dialog.setAttribute('aria-label', title.textContent);
-    const close = document.createElement('button');
-    close.className = 'locate';
-    close.textContent = zh ? '關閉' : 'Close';
-    close.onclick = () => dialog.close();
-    bar.append(title, close);
-    const full = figure.cloneNode(true);
-    full.querySelector('button').remove();
-    dialog.append(bar, full);
-    dialog.addEventListener('close', () => dialog.remove(), {once:true});
-    dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
-    document.body.append(dialog);
-    dialog.showModal();
+    });
   }
 
   function drawProjects(table, rows, key, lang) {
@@ -147,10 +113,17 @@
     const wrap = document.createElement('div');
     wrap.className = 'project-list';
     const guide = legend(zh);
-    const sections = projects[key];
-    if (!sections.some(k => k && (window.sectionMaps[k] || k.includes('northbound')))) {
-      guide.querySelector('small').remove();
+    const notes = table.closest('.report-panel').querySelector('.chapter-notes');
+    let refs = notes.querySelector('.project-refs');
+    if (!refs) {
+      refs = document.createElement('details');
+      refs.className = 'project-refs';
+      const summary = document.createElement('summary');
+      summary.textContent = zh ? '工程來源' : 'Project sources';
+      refs.append(summary);
+      notes.append(refs);
     }
+    const sections = projects[key];
     const compare = document.createElement('button');
     compare.className = 'locate compare';
     function toggle(open) {
@@ -172,7 +145,9 @@
         header.remove();
         return {label:header.textContent, text:copy.textContent.trim()};
       });
-      const parts = sections[i]?.split(' ') || [null];
+      const matches = sections.filter(([pattern]) => new RegExp(pattern).test(fields[0].text));
+      if (matches.length !== 1) throw new Error('Check project ' + fields[0].text);
+      const parts = matches[0][1]?.split(' ') || [null];
       for (const project of parts) {
         const card = document.createElement('section');
         card.className = 'project-card';
@@ -180,17 +155,10 @@
         const title = document.createElement('h4');
         const segments = project ? window.roadSections[project] : [];
         title.textContent = key === 'c8-1' ? fields[0].text : (segments[0]?.road || fields[0].text);
-        const date = document.createElement('div');
-        date.className = 'section-date';
-        date.textContent = zh ? '截至 2026 年 12 月 14 日' : 'As at 14 December 2026';
-        body.append(date, title);
-        const refs = document.createElement('details');
-        const summary = document.createElement('summary');
-        summary.textContent = zh ? '資料來源' : 'Sources';
-        refs.append(summary);
+        body.append(title);
         let previousPart;
         for (const part of segments) {
-          const map = sectionMap(project, part, zh);
+
           const segment = document.createElement('div');
           segment.className = 'road-part ' + part.state;
           const status = document.createElement('strong');
@@ -203,7 +171,7 @@
           previousPart = part;
           for (const [index, name] of [part.start, part.end].entries()) {
             if (!name || repeatsStart) continue;
-            const prefix = map ? (index ? 'B · ' : 'A · ') : (index ? ' → ' : '');
+            const prefix = index ? ' → ' : '';
             const displayName = name.endsWith(' / ' + part.road) ? name.split(' / ')[0] : name;
             line.append(link(prefix + displayName, google(name.replace(/[()]/g, '') + ', QLD, Australia')));
           }
@@ -211,28 +179,21 @@
           if (line.childElementCount) segment.append(line);
           body.append(segment);
           refs.append(document.createElement('br'), link(part.road + ' · ' + part.claim, part.url));
-          if (map) {
-            card.classList.add('mapped', part.state);
-            card.append(map);
-            addCredits(refs);
-            const zoom = document.createElement('button');
-            zoom.className = 'map-expand';
-            zoom.setAttribute('aria-label', (zh ? '放大地圖 ' : 'Enlarge map ') + part.road);
-            const hint = document.createElement('span');
-            zoom.append(hint);
-            hint.textContent = zh ? '放大地圖 ⤢' : 'Enlarge ⤢';
-            zoom.onclick = () => showMap(map, part, zh);
-            map.append(zoom);
-          }
+        }
+        if (figures[project]) {
+          const jump = document.createElement('a');
+          jump.href = '#map-' + figures[project];
+          jump.textContent = zh ? '查看路段圖' : 'See section map';
+          body.append(jump);
         }
         if (!project) {
-          const place = areas[key][i];
+          const place = areas[key][0];
           body.append(link(zh ? '看周邊地圖' : 'View area', google(place + ', QLD, Australia')));
         }
-        if (key === 'c3-2' && i === 0) title.textContent += ' · ' + fields[0].text;
+        if (key === 'c3-2' && project === 'moreton') title.textContent += ' · ' + fields[0].text;
         // The comparison table retains the full wording, including overlapping status fields.
-        const repeatsStatus = (key === 'c3-2' && [1, 2].includes(i)) ||
-          (key === 'c8-1' && [1, 2, 4, 5].includes(i));
+        const repeatsStatus = (key === 'c3-2' && ['bruce','gateway'].includes(project)) ||
+          (key === 'c8-1' && ['bruce','lindum','moreton','gympie'].includes(project));
         const facts = fields.slice(repeatsStatus ? 2 : 1);
         if (key === 'c8-1' && project === 'southbound') facts.pop();
         for (const field of facts) {
@@ -242,7 +203,7 @@
           p.append(label, field.text);
           body.append(p);
         }
-        if (project) body.append(refs);
+
         card.prepend(body);
         wrap.append(card);
       }
@@ -311,16 +272,17 @@
         panel.hidden = !visible;
         toggle(visible);
       }
-      show(previous[index++] ?? true);
+      show(previous[index++] ?? !row.closest('details'));
       button.onclick = () => show(panel.hidden);
     }
 
-    report.querySelectorAll('table').forEach(table => {
-      const key = table.closest('article')?.id || 'lead';
+    zoomControls(report, lang !== 'en');
+    report.querySelectorAll('table[data-table]').forEach(table => {
+      const key = table.dataset.table;
       const rows = [...table.tBodies[0].rows];
       if (projects[key] && projects[key].length !== rows.length) throw new Error('Check sections ' + key);
       if (projects[key]) return drawProjects(table, rows, key, lang);
-      const networkTotals = key === 'c7-2' && table !== table.closest('article').querySelector('table');
+      const networkTotals = key === 'network';
       const places = networkTotals ? ['Logan Motorway', 'Gateway Motorway'] : areas[key];
       rows.forEach((row, i) => {
         if (!networkTotals && counts[key]) addStation(row, stations.get(counts[key][i]));

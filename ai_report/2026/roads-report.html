@@ -153,7 +153,7 @@ body:has(.road-zoom[open]) { overflow: hidden; }
 .road-zoom > div { display: flex; gap: var(--space-sm); align-items: center; justify-content: space-between; }
 .road-zoom button { flex-shrink: 0; margin: 0; }
 .road-zoom .section-map { max-width: none; }
-.road-zoom svg { max-height: 74dvh; }
+
 @media print {
   .compare, .map-expand, .project-table, .road-zoom { display: none; }
   .project-card { margin-block: var(--space-sm); padding: var(--space-sm); }
@@ -196,6 +196,7 @@ body:has(.road-zoom[open]) { overflow: hidden; }
 
 }
 </style>
+<link rel="stylesheet" href="roads-reading.css?v=20261219">
 </head>
 <body>
 <header class="site-header">
@@ -209,26 +210,36 @@ body:has(.road-zoom[open]) { overflow: hidden; }
 </header>
 <main class="page" id="report"></main>
 <script src="roads-traffic.data.js"></script>
-<script src="roads-basemaps/maps.js?v=20261217"></script>
-<script src="roads-locations.js?v=20261217e"></script>
-<script src="roads-report.data.js?v=20261218b"></script>
+<script src="../../scripts/report-core.js"></script>
+<script src="roads-locations.js?v=20261219"></script>
+<script src="roads-report.data.js?v=20261219"></script>
 <script src="../../scripts/site.js?v=20261217"></script>
 <script>
 const report = document.getElementById('report');
+const charts = ReportCore.createCharts(value => value, () => Site.getLang() !== 'en');
 function render(lang) {
-  const current = [...report.querySelectorAll('[id]')].filter(el => el.getBoundingClientRect().top <= 90).pop();
+  charts.clear();
+  report.lang = lang;
+  const current = [...report.querySelectorAll('[id]')].filter(el => el.getClientRects().length && el.getBoundingClientRect().top <= 90).pop();
   const open = Array.from(report.querySelectorAll('details'), el => el.open);
   const comparisons = Array.from(report.querySelectorAll('.project-table'), table => !table.hidden);
   const maps = Array.from(report.querySelectorAll('.site-map'), row => !row.hidden);
   report.innerHTML = window.roadsReport[lang];
   document.title = report.querySelector('h1').textContent;
 
-  report.querySelectorAll('a[href^="roads-map.html"]').forEach(link => link.search = '?lang=' + lang);
+  report.querySelectorAll('a[href^="roads-map.html"]').forEach(link => { const url = new URL(link.href); url.searchParams.set('lang',lang); link.href = url.href; });
   addRoadLocations(report, lang, maps);
   report.querySelectorAll('details').forEach((el, i) => el.open = !!open[i]);
   report.querySelectorAll('.compare').forEach((button, i) => { if (comparisons[i]) button.click(); });
+  Object.entries(window.roadFigures[lang]).forEach(([key, chart]) => {
+    document.getElementById('plot-' + key).appendChild(charts.build(chart));
+  });
+  charts.draw(true);
   const target = document.getElementById(current ? current.id : location.hash.slice(1));
-  if (target) target.scrollIntoView();
+  if (target) {
+    for (let node = target.closest('details'); node; node = node.parentElement.closest('details')) node.open = true;
+    target.scrollIntoView();
+  }
 }
 Site.onLangChange(render);
 render(Site.getLang());

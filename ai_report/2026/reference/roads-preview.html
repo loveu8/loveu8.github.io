@@ -13,36 +13,7 @@ try { var theme = localStorage.getItem('theme'); if (theme === 'light' || theme 
 <link rel="stylesheet" href="../../../styles/report.css?v=20261120">
 <link rel="stylesheet" href="../../../styles/report-brisbane.css?v=20261130c">
 <meta name="robots" content="noindex">
-<style>summary{cursor:pointer;color:var(--color-primary-strong);padding-block:var(--space-sm)}details{font-size:var(--fs-sm);background:var(--color-surface-soft);padding:var(--space-sm);margin-block:var(--space-md);border-radius:var(--radius-sm)}.page{overflow-wrap:anywhere}h3{margin-top:var(--space-lg)}.report-table{margin-block:var(--space-md)}
-#regions, .report-panel { scroll-margin-top: var(--space-xl); }
-.overview td:first-child, .progress td:first-child { font-weight: 700; }
-.overview, .progress { overflow-wrap: break-word; }
-.progress td:first-child { color: var(--color-primary-strong); }
-.progress td:first-child, .overview td:first-child { background: var(--color-primary-soft); }
-@media screen and (min-width: 681px), print {
-  .progress th:first-child { width: 16%; }
-  .progress th:nth-child(2) { width: 30%; }
-  .overview th:first-child { width: 12%; }
-  .overview th:nth-child(2), .overview th:nth-child(3) { width: 25%; }
-}
-@media screen and (max-width: 680px) {
-  .progress td .cell-label, .overview td:first-child .cell-label { display: none; }
-  .progress td:first-child, .overview td:first-child { padding-inline: var(--space-sm); }
-  .progress td:nth-child(2) { font-weight: 700; }
-}
-@media print { .progress tr, .overview tr { break-inside: avoid; } }
-
-@media screen and (max-width: 680px) {
-  .overview { display: table; table-layout: fixed; font-size: var(--fs-sm); }
-  .overview thead { display: table-header-group; position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
-  .overview tbody { display: table-row-group; }
-  .overview tr { display: table-row; }
-  .overview th, .overview td { display: table-cell; padding: var(--space-sm) var(--space-xs); overflow-wrap: anywhere; }
-  .overview th:first-child { width: 3em; }
-  .overview td:first-child { padding-inline: var(--space-xs); }
-  .overview td .cell-label { display: none; }
-}
-</style></head>
+<link rel="stylesheet" href="../roads-reading.css"></head>
 <body>
 <header class="site-header">
   <div class="bar">
@@ -54,316 +25,464 @@ try { var theme = localStorage.getItem('theme'); if (theme === 'light' || theme 
 </header>
 <main class="page" id="report" lang="zh-TW">
 
-<section class="report-panel"><div class="report-meta">中文預覽 · 資料截至 2026 年 12 月 14 日　<a href="#regions">五區總覽</a>　<a href="#toc">九章目錄</a>　<a href="#c8">工程與收費</a></div>
+<section class="report-panel"><div class="report-meta">中文預覽 · 資料截至 2026 年 12 月 14 日　<a href="#regions">行程總覽</a>　<a href="#toc">九章目錄</a>　<a href="#c8">工程與收費</a></div>
 <h1>大布里斯本道路建設｜2032 奧運前，哪些路能走？賽後，誰會天天用？</h1>
-<div id="regions"><h2>我常走的路，現在能怎麼走？</h2><p>點選區域，看哪個路口還得繞、哪座橋已能走。</p><table class="report-table overview"><thead><tr><th scope="col">方向</th><th scope="col">完成或可走</th><th scope="col">施工中</th><th scope="col">規劃或待建</th></tr></thead><tbody><tr><td><span class="cell-label" aria-hidden="true">方向</span><a href="#c3">北區</a></td><td><span class="cell-label" aria-hidden="true">完成或可走</span>Bruce 分隔帶拓寬</td><td><span class="cell-label" aria-hidden="true">施工中</span>Bracken Ridge 前期工程</td><td><span class="cell-label" aria-hidden="true">規劃或待建</span>新匝道、新橋等</td></tr><tr><td><span class="cell-label" aria-hidden="true">方向</span><a href="#c4">南區</a></td><td><span class="cell-label" aria-hidden="true">完成或可走</span>既有 M1</td><td><span class="cell-label" aria-hidden="true">施工中</span>未確認</td><td><span class="cell-label" aria-hidden="true">規劃或待建</span>M1 拓寬、M9 第二期</td></tr><tr><td><span class="cell-label" aria-hidden="true">方向</span><a href="#c5">西區</a></td><td><span class="cell-label" aria-hidden="true">完成或可走</span>北向新橋</td><td><span class="cell-label" aria-hidden="true">施工中</span>南向舊橋整修</td><td><span class="cell-label" aria-hidden="true">規劃或待建</span>Ripley Road 拓寬</td></tr><tr><td><span class="cell-label" aria-hidden="true">方向</span><a href="#c6">東區</a></td><td><span class="cell-label" aria-hidden="true">完成或可走</span>車站無障礙改善</td><td><span class="cell-label" aria-hidden="true">施工中</span>未確認</td><td><span class="cell-label" aria-hidden="true">規劃或待建</span>Lindum 平交道</td></tr><tr><td><span class="cell-label" aria-hidden="true">方向</span><a href="#c7">跨區</a></td><td><span class="cell-label" aria-hidden="true">完成或可走</span>Logan 收費道路</td><td><span class="cell-label" aria-hidden="true">施工中</span>未確認</td><td><span class="cell-label" aria-hidden="true">規劃或待建</span>兩條預留路廊</td></tr></tbody></table><p class="report-meta">截至 2026 年 12 月 14 日，只列本文追蹤的路段。「未確認」表示查不到該項工程已施工的紀錄。既有道路能走，拓寬或新匝道仍可能要等。</p></div>
-<h2>哪些路車最多？先看四個測站</h2>
-<p>2025 年，布里斯本北邊的 <strong>Pine River Bridge 平均每天有近 18 萬輛次通過</strong>，比前一年多 7.1%。在本篇選取的 289 個測站中，這裡車最多。有公布年增幅的 251 站中，South Pine Road 的增幅最高，接近 22%。</p>
-<table class="report-table"><thead><tr><th scope="col">2025 年測站位置</th><th scope="col">雙向年平均每日車流（輛次）</th><th scope="col">比上年增加</th></tr></thead><tbody>
-<tr><td><span class="cell-label" aria-hidden="true">2025 年測站位置</span>Gympie Arterial Road，Pine River Bridge</td><td><span class="cell-label" aria-hidden="true">雙向年平均每日車流（輛次）</span>179,550</td><td><span class="cell-label" aria-hidden="true">比上年增加</span>7.10%</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">2025 年測站位置</span>Bruce Highway，Dohles Rocks Road 以南 500 公尺</td><td><span class="cell-label" aria-hidden="true">雙向年平均每日車流（輛次）</span>168,230</td><td><span class="cell-label" aria-hidden="true">比上年增加</span>0.35%</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">2025 年測站位置</span>Pacific Motorway（M1），Underwood Road 橋處</td><td><span class="cell-label" aria-hidden="true">雙向年平均每日車流（輛次）</span>167,788</td><td><span class="cell-label" aria-hidden="true">比上年增加</span>3.38%</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">2025 年測站位置</span>South Pine Road，Leitchs Road 與 Linkfield Road 之間</td><td><span class="cell-label" aria-hidden="true">雙向年平均每日車流（輛次）</span>22,943</td><td><span class="cell-label" aria-hidden="true">比上年增加</span>21.89%</td></tr>
-</tbody></table>
-<p>Bruce Highway 和 M1 這兩站每天都接近 17 萬輛次，M1 這一站的年增幅卻大得多。South Pine Road 這一站車少得多，增幅卻超過兩成。想知道哪裡最塞，還得看尖峰車程。</p>
-<details><summary>為什麼選這四站？</summary>
-<p>昆州交通及主要道路廳（TMR）於 2026 年 8 月更新道路普查。研究地圖涵蓋五個地方政府區內的 289 個測站，車流統計年度與實際調查年度都是 2025 年。前三列是樣本中日均車流最高的三站，最後一列是 251 個公布年增率的測站中，增幅最大的一站。單年變化不能代表長期趨勢，各站也可能重複計入同一輛車。</p>
-<p>已確認｜<a href="data/brisbane-roads/traffic.md">車流與取樣</a>｜C-049、C-050、C-051、C-052</p></details>
-<p><strong>新路能讓舊路少多少車？</strong> 昆州政府在 Coomera Connector（M9）第一期南段公告中預估，工程完成後，M1 每天最多可減少 6 萬趟當地行程。這個上限不能直接從 Underwood 測站的車流扣掉。</p>
-<p><strong>新路本身會有多少車？</strong> 另一份研究預測，若 M9 全線建成，到 2041 年每天會有超過 10 萬輛次走 M9 跨越 Coomera River。其中包括從其他路線轉過來的車。要算整個路網因此多了多少趟行程，還缺同一年不蓋新路的對照數據。</p>
-<p><strong>哪些路已經能走？</strong> 從 Jindalee 往 Kenmore，早上已能走 Centenary 新橋，晚上回程的南向舊橋仍在整修。至於列入奧運相關工程的 M9 第二期，截至 2026 年 12 月 14 日，還無法確認能否在賽前通車。</p>
-<p><strong>改走新路要付費嗎？</strong> Centenary Bridge 過橋免費。M9 第二期、Moreton Motorway 和 Gympie Road 新方案是否收費都待確認。想先算通勤支出，可直接看第 8 章的六項工程總覽和現行費率。按 2026 年 7 月生效的小客車費率，每月通勤 20 天、每天往返各過一次 Gateway 橋，通行費合計 <strong>240.80 澳元</strong>。</p>
+<p>假設你住在 Jindalee，每天到河對岸的 Kenmore 上班。早上往北，車子開上 Centenary 新橋。傍晚沿原路回家，過的卻是還在整修的舊橋。</p>
+<p>同一天過兩次河，「新橋通車」只說中了其中一趟。</p>
+<p>看布里斯本為 2032 年奧運準備的道路，也得問得這麼細。比賽開始前，哪一段真的能走？等觀眾散場，住在附近的人能少繞哪個路口、少等哪一次過河？</p>
+<h2 id="regions">先找你每天走的方向</h2>
+<table class="report-table overview" data-table=""><thead><tr><th scope="col">行程</th><th scope="col">目前能走</th><th scope="col">還在等什麼</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">行程</span><a href="#c3">北區</a></td><td><span class="cell-label" aria-hidden="true">目前能走</span>既有 Bruce Highway</td><td><span class="cell-label" aria-hidden="true">還在等什麼</span>Dohles Rocks Road 新匝道</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">行程</span><a href="#c4">南區</a></td><td><span class="cell-label" aria-hidden="true">目前能走</span>M1 高速公路</td><td><span class="cell-label" aria-hidden="true">還在等什麼</span>M1 北上改善財源未定，M9 第二期另案規劃</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">行程</span><a href="#c5">西區</a></td><td><span class="cell-label" aria-hidden="true">目前能走</span>北向新橋</td><td><span class="cell-label" aria-hidden="true">還在等什麼</span>南向舊橋整修完成</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">行程</span><a href="#c6">東區</a></td><td><span class="cell-label" aria-hidden="true">目前能走</span>既有港區匝道</td><td><span class="cell-label" aria-hidden="true">還在等什麼</span>Lindum 平交道改善</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">行程</span><a href="#c7">跨區</a></td><td><span class="cell-label" aria-hidden="true">目前能走</span>Logan 收費道路</td><td><span class="cell-label" aria-hidden="true">還在等什麼</span>兩條預留路廊仍未通車</td></tr></tbody></table>
+<p>工程狀態截至 2026 年 12 月 14 日。選一趟行程直接看，或先從河邊的 Jindalee 讀起。</p>
 <p><a href="../roads-map.html#venues">場館與車流</a>　·　<a href="../roads-map.html">打開研究地圖</a>　·　<a href="data/brisbane-roads/claims.csv">查看主張編號</a>　·　<a href="data/brisbane-roads/sources.csv">查閱原始來源</a></p>
-<nav id="toc" class="report-nav"><ol><li><a href="#c1">先認河流和方向，再看車流</a></li><li><a href="#c2">把時間拉長到十年，哪裡的車變多了？</a></li><li><a href="#c3">北區｜分隔帶拓寬了，為什麼上高速公路還得繞？</a></li><li><a href="#c4">南區｜往北上班塞在 M1，南邊蓋 M9 能幫上忙嗎？</a></li><li><a href="#c5">西區｜早上有新橋，為什麼晚上回家還要看舊橋？</a></li><li><a href="#c6">東區｜去機場怕誤點，過平交道怕久等，哪裡在改善？</a></li><li><a href="#c7">跨區｜從 Springfield 到 Logan，付過路費能省多少時間？</a></li><li><a href="#c8">改走新路，要付多少通行費？</a></li><li><a href="#c9">奧運散場後，哪一趟路值得再走一次？</a></li></ol></nav>
-</section><section class="report-panel" id="c1"><div class="chapter-heading"><h2>1　先認河流和方向，再看車流</h2><a class="chapter-link" href="#toc">回目錄</a></div>
+<nav id="toc" class="report-nav"><ol><li><a href="#c1">從一座橋，看布里斯本往哪裡長</a></li><li><a href="#c2">兩個測站日均車流只差 3 輛次，一年後呢？</a></li><li><a href="#c3">北區｜高速公路就在旁邊，為什麼還要繞？</a></li><li><a href="#c4">南區｜從 Beenleigh 往北上班，南邊的新路幫得上忙嗎？</a></li><li><a href="#c5">西區｜早上走新橋，晚上幾點能到家？</a></li><li><a href="#c6">東區｜去機場接人，在哪裡會遇到港口貨車？</a></li><li><a href="#c7">跨區｜Springfield 到 Logan，需要繞進市中心嗎？</a></li><li><a href="#c8">每天來回，通行費一個月差多少？</a></li><li><a href="#c9">奧運散場後，回到每天那趟路</a></li></ol></nav>
+</section><section class="report-panel" id="c1"><div class="chapter-heading"><h2>1　從一座橋，看布里斯本往哪裡長</h2><a class="chapter-link" href="#toc">回目錄</a></div>
+<p>1964 年，Jindalee 正式有了今天的名字。也是那一年，第一座 Centenary Bridge 通車。當時布里斯本郊區向外擴展，Centenary Estates 這片住宅開發區陸續形成六個社區，Jindalee 是其中之一。到 1987 年，河上又增建了一座並行的橋。</p>
+<p>把時間拉回今天。2023 年初，這處河段又開始施工。2025 年底，往北的車先換到新橋。對住在南岸、每天往北上班的人來說，接下來要等的是回家那一側。<a href="#c5">第 5 章</a>會回到這裡。</p>
+<h3>哪裡長得快，哪裡增加的人最多？</h3>
+<p>把地圖縮小，找出布里斯本西邊的 Ipswich 和南邊的 Logan。2020 到 2025 年，這兩地的人口增幅在研究的五個地方政府區中排前兩名。把 2020 年當作共同起點，看看它們和 Brisbane 市的成長速度差多少。</p>
+<div id="plot-population"></div>
+<p>換個問法，這五年哪裡多了最多人？Brisbane 市的增幅只有 8.8%，但原本就住了超過 126 萬人，五年多出 111,801 人，比 Ipswich 和 Logan 加起來還多。</p>
+<table class="report-table" data-table=""><thead><tr><th scope="col">地方政府區</th><th scope="col">2020 年</th><th scope="col">2025 年</th><th scope="col">增加人數</th><th scope="col">五年增幅</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">地方政府區</span>Ipswich</td><td><span class="cell-label" aria-hidden="true">2020 年</span>226,778</td><td><span class="cell-label" aria-hidden="true">2025 年</span>268,272</td><td><span class="cell-label" aria-hidden="true">增加人數</span>41,494</td><td><span class="cell-label" aria-hidden="true">五年增幅</span>18.3%</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">地方政府區</span>Logan</td><td><span class="cell-label" aria-hidden="true">2020 年</span>343,821</td><td><span class="cell-label" aria-hidden="true">2025 年</span>403,515</td><td><span class="cell-label" aria-hidden="true">增加人數</span>59,694</td><td><span class="cell-label" aria-hidden="true">五年增幅</span>17.4%</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">地方政府區</span>Moreton Bay</td><td><span class="cell-label" aria-hidden="true">2020 年</span>476,622</td><td><span class="cell-label" aria-hidden="true">2025 年</span>532,445</td><td><span class="cell-label" aria-hidden="true">增加人數</span>55,823</td><td><span class="cell-label" aria-hidden="true">五年增幅</span>11.7%</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">地方政府區</span>Brisbane</td><td><span class="cell-label" aria-hidden="true">2020 年</span>1,263,500</td><td><span class="cell-label" aria-hidden="true">2025 年</span>1,375,301</td><td><span class="cell-label" aria-hidden="true">增加人數</span>111,801</td><td><span class="cell-label" aria-hidden="true">五年增幅</span>8.8%</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">地方政府區</span>Redland</td><td><span class="cell-label" aria-hidden="true">2020 年</span>160,418</td><td><span class="cell-label" aria-hidden="true">2025 年</span>172,831</td><td><span class="cell-label" aria-hidden="true">增加人數</span>12,413</td><td><span class="cell-label" aria-hidden="true">五年增幅</span>7.7%</td></tr></tbody></table>
+<p>把地圖拉近到 Ipswich 的 Ripley。光是 2024–25 年，這個統計區就多了約 3,100 人，增幅約 15%。從住宅區出門，第一個要找的常是接上幹道的路口。至於上了幹道後要不要過河，還得看工作地點在哪裡。</p>
+<h3>沿著河流找路</h3>
 <p>把地圖上的 Brisbane CBD 當成起點。北往 Caboolture，南往 Beenleigh，西往 Ipswich。往東則沿布里斯本河走向海灣，機場和貨櫃港分居兩岸。想從西南到南邊，還有一條不必繞進市中心的路。</p>
-<h3>地圖上的同一條路，可能服務不同方向的行程</h3>
-<table class="report-table"><thead><tr><th scope="col">先找這個地名</th><th scope="col">再沿著這條路看</th><th scope="col">這一趟要解決什麼問題</th></tr></thead><tbody>
+<figure class="route-demo" id="map-city"><div class="south-layout"><div class="route-view" role="img" aria-label="以 Brisbane CBD 為中心 · Caboolture / CBD / Airport / Ipswich / Springfield / Beenleigh">
+<img width="900" height="891" src="../roads-basemaps/city.jpg" alt="">
+<svg viewBox="0 0 900 891" aria-hidden="true"><circle class="route-point" cx="389.7" cy="45.1" r="16"/><circle class="route-point" cx="462.6" cy="467.4" r="16"/><circle class="route-point" cx="551.2" cy="375.4" r="16"/><circle class="route-point" cx="204.9" cy="626.4" r="16"/><circle class="route-point" cx="341.1" cy="697.8" r="16"/><circle class="route-point" cx="632.9" cy="737.3" r="16"/></svg>
+<span class="pin-label left" style="left:43.29921511729682%;top:5.062437591413932%">Caboolture</span><span class="pin-label right" style="left:51.40500328185742%;top:52.45988279929587%">CBD</span><span class="pin-label left" style="left:61.24002625485626%;top:42.13136987823173%">Airport</span><span class="pin-label above" style="left:22.764551767081553%;top:70.30741384948172%">Ipswich</span><span class="pin-label below" style="left:37.895356340926156%;top:78.31569568200592%">Springfield</span><span class="pin-label above" style="left:70.31850899915933%;top:82.75310204145939%">Beenleigh</span><span class="route-north">↑ 北</span></div><div><strong>以 Brisbane CBD 為中心</strong><p>北上找 Caboolture，往南看 Beenleigh。西邊是 Ipswich，機場在東北方。跨區行程從西南方的 Springfield 出發。</p><p><a href="../roads-map.html">查看互動路網</a></p></div></div><figcaption>位置示意，底圖紅線不代表塞車或封路。 底圖 © State of Queensland · <a href="https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Basemaps/QldMap_Topo/MapServer">QTopo</a> · <a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0</a></figcaption></figure>
+<table class="report-table" data-table="c1-1"><thead><tr><th scope="col">先找這個地名</th><th scope="col">再沿著這條路看</th><th scope="col">這一趟要解決什麼問題</th></tr></thead><tbody>
 <tr><td><span class="cell-label" aria-hidden="true">先找這個地名</span>北方的 Caboolture</td><td><span class="cell-label" aria-hidden="true">再沿著這條路看</span>Bruce Highway 往南，接近 Pine River</td><td><span class="cell-label" aria-hidden="true">這一趟要解決什麼問題</span>車流集中到河邊，過河後往哪裡分流？</td></tr>
 <tr><td><span class="cell-label" aria-hidden="true">先找這個地名</span>南方的 Beenleigh</td><td><span class="cell-label" aria-hidden="true">再沿著這條路看</span>Pacific Motorway（M1）往北</td><td><span class="cell-label" aria-hidden="true">這一趟要解決什麼問題</span>往北上班的人，在南區工作的多，還是在內城工作的多？</td></tr>
 <tr><td><span class="cell-label" aria-hidden="true">先找這個地名</span>西南方的 Ipswich</td><td><span class="cell-label" aria-hidden="true">再沿著這條路看</span>Ipswich Motorway 往東，接 Centenary 往北</td><td><span class="cell-label" aria-hidden="true">這一趟要解決什麼問題</span>早晚過河走的是哪座橋？</td></tr>
 <tr><td><span class="cell-label" aria-hidden="true">先找這個地名</span>東側的 Brisbane Airport</td><td><span class="cell-label" aria-hidden="true">再沿著這條路看</span>Gateway Motorway 往南跨河</td><td><span class="cell-label" aria-hidden="true">這一趟要解決什麼問題</span>何處會遇上往港口的貨車？</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">先找這個地名</span>西南方的 Springfield</td><td><span class="cell-label" aria-hidden="true">再沿著這條路看</span>找到 Logan Motorway，再向東看 M1</td><td><span class="cell-label" aria-hidden="true">這一趟要解決什麼問題</span>跨區能不能少繞一段？</td></tr>
-</tbody></table>
+<tr><td><span class="cell-label" aria-hidden="true">先找這個地名</span>西南方的 Springfield</td><td><span class="cell-label" aria-hidden="true">再沿著這條路看</span>找到 Logan Motorway，再向東看 M1</td><td><span class="cell-label" aria-hidden="true">這一趟要解決什麼問題</span>跨區能不能少繞一段？</td></tr></tbody></table>
 <p>閱讀時先開主要道路圖層，再開車流量。測站的圓點告訴你有多少車經過。要知道路上多花了幾分鐘，還得找到同方向、同路段的車程。</p>
-<details><summary>研究範圍與地圖讀法</summary>
-<p>資料截至布里斯本時間 2026 年 12 月 14 日，含當日。只要官方明列工程的賽事用途，或文件指出工程旨在改善日常壅塞或減少跨區繞路，就納入討論。既有道路用來認路，研究範圍外的工程只說明如何銜接。地圖實線為現有路網示意，虛線為未來走廊，不能用來導航。行政區人口、普查中的工作地點和個別測站各有範圍。</p>
-<p>已確認｜<a href="data/brisbane-roads/network.md">路網盤點</a>與<a href="data/brisbane-roads/synthesis.md">地圖核對</a>｜C-003、C-004、C-005、C-009、C-011、C-017、C-101</p></details>
-</section><section class="report-panel" id="c2"><div class="chapter-heading"><h2>2　把時間拉長到十年，哪裡的車變多了？</h2><a class="chapter-link" href="#toc">回目錄</a></div>
-<p>從 2015 到 2025 年，Pine River Bridge 每天多了 33,465 輛次，增幅約 23%。Bruce Highway 和 M1 Underwood 兩站也各增加約 15%。開頭四站中，只有 South Pine Road 的車流比十年前少。</p>
-<h3>South Pine Road 一年增加兩成，為什麼十年下來反而減少？</h3>
-<table class="report-table"><thead><tr><th scope="col">同一測站雙向年平均每日車流（輛次）</th><th scope="col">2015 年</th><th scope="col">2024 年</th><th scope="col">2025 年</th><th scope="col">十年累計變化</th></tr></thead><tbody>
-<tr><td><span class="cell-label" aria-hidden="true">同一測站雙向年平均每日車流（輛次）</span>Pine River Bridge</td><td><span class="cell-label" aria-hidden="true">2015 年</span>146,085</td><td><span class="cell-label" aria-hidden="true">2024 年</span>167,645</td><td><span class="cell-label" aria-hidden="true">2025 年</span>179,550</td><td><span class="cell-label" aria-hidden="true">十年累計變化</span>+22.9%</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">同一測站雙向年平均每日車流（輛次）</span>Bruce Highway</td><td><span class="cell-label" aria-hidden="true">2015 年</span>146,347</td><td><span class="cell-label" aria-hidden="true">2024 年</span>167,648</td><td><span class="cell-label" aria-hidden="true">2025 年</span>168,230</td><td><span class="cell-label" aria-hidden="true">十年累計變化</span>+15.0%</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">同一測站雙向年平均每日車流（輛次）</span>M1 Underwood</td><td><span class="cell-label" aria-hidden="true">2015 年</span>146,043</td><td><span class="cell-label" aria-hidden="true">2024 年</span>162,307</td><td><span class="cell-label" aria-hidden="true">2025 年</span>167,788</td><td><span class="cell-label" aria-hidden="true">十年累計變化</span>+14.9%</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">同一測站雙向年平均每日車流（輛次）</span>South Pine Road</td><td><span class="cell-label" aria-hidden="true">2015 年</span>24,510</td><td><span class="cell-label" aria-hidden="true">2024 年</span>18,822</td><td><span class="cell-label" aria-hidden="true">2025 年</span>22,943</td><td><span class="cell-label" aria-hidden="true">十年累計變化</span>-6.4%</td></tr>
-</tbody></table>
-<p>關鍵在於拿哪一年來比。South Pine Road 在 2024 年每天只有 18,822 輛次。隔年雖然回升了 4,121 輛次，仍比 2015 年少 1,567 輛次。</p>
-<details><summary>為什麼只列三個年份？</summary>
-<p>昆州道路普查的 2015 至 2025 年歷史表中，四站位置和座標一致。本文選取十年前及最近兩年，這三年都有當年實際調查的車流資料。M1 Underwood 在 2018 至 2023 年、South Pine Road 在 2018 至 2019 年的紀錄都沿用 2017 年資料，不能解讀成車流沒有變化。十年累計變化為 2025 年日均量除以 2015 年日均量再減一。</p>
-<p>已確認｜<a href="data/brisbane-roads/traffic.md">逐年採集紀錄</a>｜C-103、C-104、C-105、C-106</p></details>
-</section><section class="report-panel" id="c3"><div class="chapter-heading"><h2>3　北區｜分隔帶拓寬了，為什麼上高速公路還得繞？</h2><a class="chapter-link" href="#toc">回目錄</a></div>
-<p>住在 Dohles Rocks Road 附近，早上要往北上 Bruce Highway，晚上從北邊回家，最需要的是一對進出匝道。即使看見中央分隔帶已經拓寬，這兩個方向的新匝道仍不能用。每天往南過 Pine River 的人，等的又是另一項工程。</p>
-<h3>工程進度 · 2026 年 12 月 14 日</h3>
-<table class="report-table progress"><thead><tr><th scope="col">進度</th><th scope="col">路段與工程</th><th scope="col">對每天開車的人有什麼影響？</th></tr></thead><tbody><tr><td><span class="cell-label" aria-hidden="true">進度</span>已完成</td><td><span class="cell-label" aria-hidden="true">路段與工程</span>Bruce Highway，Dohles Rocks Road 至 Anzac Avenue</td><td><span class="cell-label" aria-hidden="true">對每天開車的人有什麼影響？</span>完成的是中央分隔帶拓寬。北上入口和南下出口仍待建。</td></tr><tr><td><span class="cell-label" aria-hidden="true">進度</span>施工中</td><td><span class="cell-label" aria-hidden="true">路段與工程</span>Gateway Motorway，Bracken Ridge</td><td><span class="cell-label" aria-hidden="true">對每天開車的人有什麼影響？</span>當地已開始前期工程。往機場走這段路，還不能據此推算何時能少排隊。</td></tr><tr><td><span class="cell-label" aria-hidden="true">進度</span>已簽約</td><td><span class="cell-label" aria-hidden="true">路段與工程</span>Bruce Highway，Gateway 至 Dohles Rocks Road 第一期</td><td><span class="cell-label" aria-hidden="true">對每天開車的人有什麼影響？</span>與 Gateway 改善工程一起發包，各段何時開放仍待確認。</td></tr><tr><td><span class="cell-label" aria-hidden="true">進度</span>設計中</td><td><span class="cell-label" aria-hidden="true">路段與工程</span>第二期的兩座 Pine River 新橋</td><td><span class="cell-label" aria-hidden="true">對每天開車的人有什麼影響？</span>仍在細部設計。每天過河的人要等新橋開放，才能比較尖峰車程。</td></tr><tr><td><span class="cell-label" aria-hidden="true">進度</span>規劃中</td><td><span class="cell-label" aria-hidden="true">路段與工程</span>Gympie Road，Carseldine 至 Herston</td><td><span class="cell-label" aria-hidden="true">對每天開車的人有什麼影響？</span>進城的車和公車都走這條路。改善方案還在規劃，舊隧道試算不能當成現在的通車承諾。</td></tr><tr><td><span class="cell-label" aria-hidden="true">進度</span>預留路廊</td><td><span class="cell-label" aria-hidden="true">路段與工程</span>Moreton Motorway</td><td><span class="cell-label" aria-hidden="true">對每天開車的人有什麼影響？</span>Elimbah 至 Narangba 已預留路廊，往南至 Bald Hills 仍在規劃。Waraba 居民目前還不能改走這條路。</td></tr></tbody></table>
-<a href="#regions">↑ 回五區總覽</a>
-<h3>只看進城車程，會漏掉哪些通勤族？</h3>
-<p>Pine River 橋上的測站能數出經過的車輛，卻看不出駕駛在哪裡工作。換看人口普查，可以知道北邊居民的工作地點分布。</p>
-<table class="report-table"><thead><tr><th scope="col">2021 年住在 Moreton Bay North 統計區的就業者在哪裡工作（節錄）</th><th scope="col">人數</th></tr></thead><tbody>
-<tr><td><span class="cell-label" aria-hidden="true">2021 年住在 Moreton Bay North 統計區的就業者在哪裡工作（節錄）</span>留在同一統計區</td><td><span class="cell-label" aria-hidden="true">人數</span>55,299</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">2021 年住在 Moreton Bay North 統計區的就業者在哪裡工作（節錄）</span>布里斯本北區（Brisbane North）</td><td><span class="cell-label" aria-hidden="true">人數</span>13,657</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">2021 年住在 Moreton Bay North 統計區的就業者在哪裡工作（節錄）</span>布里斯本內城（Brisbane Inner City）</td><td><span class="cell-label" aria-hidden="true">人數</span>10,818</td></tr>
-</tbody></table>
-<p>表列三個工作地區中，留在原統計區工作的人最多。跨區到布里斯本北區工作的人，也比到內城的多。要看道路改善能否讓居民準時上班，除了進城車程，也值得記錄到北區上班要花多久。</p>
-<details><summary>車流與工作地點怎麼比較？</summary>
-<p>昆州統計局 2022 年 12 月公布的工作地點統計表，依年滿 15 歲的就業居民在普查前一週的主要工作地址分類。統計區採澳洲統計局第四級統計區（SA4），內城涵蓋範圍大於 CBD。無法從工作地址推算有多少人開車過橋。</p>
-<p>已確認｜<a href="data/brisbane-roads/traffic.md">車流</a>、<a href="data/brisbane-roads/commute.md">通勤</a>｜C-049、C-050、C-086、C-094</p></details>
-<details class="comparison"><summary>從 Waraba 到 Herston，沿途各段怎麼銜接？</summary>
-<table class="report-table"><thead><tr><th scope="col">從北往南看</th><th scope="col">截至研究日的進度</th><th scope="col">對日常出行的意義</th></tr></thead><tbody>
-<tr><td><span class="cell-label" aria-hidden="true">從北往南看</span>Caboolture 西側的 Waraba 一帶</td><td><span class="cell-label" aria-hidden="true">截至研究日的進度</span>Moreton Motorway 從 Elimbah 至 Narangba 已保留超過 30 公里走廊，往南至 Bald Hills 仍在規劃</td><td><span class="cell-label" aria-hidden="true">對日常出行的意義</span>新住宅區將來可能多一個選擇，目前還不能走</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">從北往南看</span>Dohles Rocks Road 至 Anzac Avenue</td><td><span class="cell-label" aria-hidden="true">截至研究日的進度</span>中央分隔帶拓寬完成，後續包括北上入口和南下出口</td><td><span class="cell-label" aria-hidden="true">對日常出行的意義</span>要等匝道開放，才能看附近居民是否少繞路</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">從北往南看</span>Pine River 至 Bracken Ridge</td><td><span class="cell-label" aria-hidden="true">截至研究日的進度</span>Gateway 與 Bruce 第一期合併發包，Bracken Ridge 已有前期工程</td><td><span class="cell-label" aria-hidden="true">對日常出行的意義</span>同一份合約涵蓋多段路，開放時間仍須分段看</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">從北往南看</span>Carseldine 至 Herston</td><td><span class="cell-label" aria-hidden="true">截至研究日的進度</span>Gympie Road 沿線仍在早期規劃，州交通廳明列支援奧運與帕運</td><td><span class="cell-label" aria-hidden="true">對日常出行的意義</span>這條路也有公車行駛，將來可一起看開車時間與公車準點率</td></tr>
-</tbody></table></details>
-<p>過 Pine River 的兩座新橋屬於 Gateway 至 Dohles Rocks Road 第二期。昆州政府在 2026 年 11 月 30 日表示，要在 2032 年前完成，聯邦須負擔八成經費。12 月 11 日州府再公告，第二期撥款延後，橋梁經費仍由聯邦和州政府各負擔一半。每天過河的通勤族，還不能從第一期動工推算新橋何時能走。</p>
-<details><summary>預留走廊和施工有何差別？</summary>
-<p>保留走廊是為未來道路留出空間，通車還需要設計、施工和開放程序。Moreton 依 2026 年 3 月更新，匝道依 7 月公告，聯合工程依 10 月更新，Gympie Road 依 12 月更新。</p>
-<p>已確認進度，日常效益為推論｜<a href="data/brisbane-roads/delivery.md">分段紀錄</a>、<a href="data/brisbane-roads/games.md">賽事核對</a>｜C-003、C-047、C-048、C-067、C-068、C-070、C-098、C-152、C-153</p></details>
-<h3>假如北區蓋了收費隧道，哪些車會改道？</h3>
-<table class="report-table"><thead><tr><th scope="col">2046 年的模擬情境</th><th scope="col">每天約有多少趟車？</th></tr></thead><tbody>
-<tr><td><span class="cell-label" aria-hidden="true">2046 年的模擬情境</span>走新隧道的全部行程</td><td><span class="cell-label" aria-hidden="true">每天約有多少趟車？</span>50,400</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">2046 年的模擬情境</span>其中原本會走 Gympie Road 的行程</td><td><span class="cell-label" aria-hidden="true">每天約有多少趟車？</span>17,300</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">2046 年的模擬情境</span>其中原本會走 Gateway Motorway 的行程</td><td><span class="cell-label" aria-hidden="true">每天約有多少趟車？</span>11,800</td></tr>
-</tbody></table>
-<p>假設你平常走 Gympie Road，最值得看的是第二列。隧道也會吸引其他道路的車，不能把整條隧道的車流都從 Gympie Road 扣掉。地面道路騰出空間後，也可能有別的車改走這裡。</p>
-<details><summary>模型假設收多少錢？</summary>
-<p>2024 年 3 月的研究假設 Kedron 至 Carseldine 隧道按 AirportlinkM7 全程費率收費，同時拓寬 Gympie Arterial Road。模型比較同一年有、無繞道的行程選擇。這是當時的方案試算，無法據此確認現行走廊規劃會採用相同設計、費率或通車日期。</p>
-<p>歷史方案預測｜<a href="https://www.treasury.qld.gov.au/files/ARU0001532-RTI-release-documents.pdf#page=16">交通模型摘要與圖 6</a>｜C-110、C-116、C-117</p></details>
-</section><section class="report-panel" id="c4"><div class="chapter-heading"><h2>4　南區｜往北上班塞在 M1，南邊蓋 M9 能幫上忙嗎？</h2><a class="chapter-link" href="#toc">回目錄</a></div>
-<p>從 Beenleigh 往布里斯本南區上班，經過 Daisy Hill 一帶的 M1 常遇到壅塞，同一時間出門也很難抓準抵達時間。M9 第二期在 Beenleigh 以南，無法直接替代你往北上班的這一段。</p>
-<h3>工程進度 · 2026 年 12 月 14 日</h3>
-<table class="report-table progress"><thead><tr><th scope="col">進度</th><th scope="col">路段與工程</th><th scope="col">對每天開車的人有什麼影響？</th></tr></thead><tbody><tr><td><span class="cell-label" aria-hidden="true">進度</span>規劃中</td><td><span class="cell-label" aria-hidden="true">路段與工程</span>M1，Daisy Hill 至 Logan Motorway</td><td><span class="cell-label" aria-hidden="true">對每天開車的人有什麼影響？</span>既有 M1 可通行。州府已公告聯邦經費取消，拓寬工程何時動工仍待確認。</td></tr><tr><td><span class="cell-label" aria-hidden="true">進度</span>規劃設計中</td><td><span class="cell-label" aria-hidden="true">路段與工程</span>M9 第二期，Pimpama 至 Coomera</td><td><span class="cell-label" aria-hidden="true">對每天開車的人有什麼影響？</span>這是往黃金海岸方向的區外銜接路段。若未來有車改道，還要看多少車原本會繼續往北，才能評估北上通勤能省多久。</td></tr></tbody></table>
-<a href="#regions">↑ 回五區總覽</a>
-<h3>從 Logan–Beaudesert 出門，為什麼要看南區交流道的路況？</h3>
-<table class="report-table"><thead><tr><th scope="col">2021 年住在 Logan–Beaudesert 統計區的就業者在哪裡工作（節錄）</th><th scope="col">人數</th></tr></thead><tbody>
-<tr><td><span class="cell-label" aria-hidden="true">2021 年住在 Logan–Beaudesert 統計區的就業者在哪裡工作（節錄）</span>留在同一統計區</td><td><span class="cell-label" aria-hidden="true">人數</span>65,944</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">2021 年住在 Logan–Beaudesert 統計區的就業者在哪裡工作（節錄）</span>布里斯本南區</td><td><span class="cell-label" aria-hidden="true">人數</span>26,479</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">2021 年住在 Logan–Beaudesert 統計區的就業者在哪裡工作（節錄）</span>布里斯本內城</td><td><span class="cell-label" aria-hidden="true">人數</span>16,147</td></tr>
-</tbody></table>
-<p>在南區工作的人比在內城工作的多 10,332 人。對這群人來說，從家門口到南區交流道的路況，值得單獨追蹤。</p>
-<details><summary>這些人每天都走 M1 嗎？</summary>
-<p>昆州統計局 2022 年 12 月公布的普查表記錄住處與主要工作地址。表中只列部分目的地，南區與內城相差 26,479 − 16,147 ＝ 10,332 人。沒有個別路線、出勤頻率或車種。</p>
-<p>已確認｜<a href="data/brisbane-roads/commute.md">工作地對照</a>｜C-093</p></details>
-<details class="comparison"><summary>M1 和 M9 的經費與開工時程確定了嗎？</summary>
-<table class="report-table"><thead><tr><th scope="col">路段</th><th scope="col">官方文件確認了什麼</th><th scope="col">還缺什麼</th></tr></thead><tbody>
-<tr><td><span class="cell-label" aria-hidden="true">路段</span>Daisy Hill 至 Logan Motorway</td><td><span class="cell-label" aria-hidden="true">官方文件確認了什麼</span>州交通廳 2026 年 8 月列為規劃中。12 月 11 日昆州政府公告，這段 M1 改善案的聯邦資金已取消</td><td><span class="cell-label" aria-hidden="true">還缺什麼</span>後續財源、施工與開放日期</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">路段</span>Pimpama 至 Coomera</td><td><span class="cell-label" aria-hidden="true">官方文件確認了什麼</span>Coomera Connector 第二期列入昆州賽事交通建設附表，已徵求設計意向</td><td><span class="cell-label" aria-hidden="true">還缺什麼</span>施工經費仍待協商，未確認通車日</td></tr>
-</tbody></table></details>
-
-<details><summary>為何把黃金海岸的工程放進來？</summary>
-<p>州府公告說明聯邦資金變動，還不能據此認定整個 M1 改善案已取消。更南方的 Coomera Connector 第二期連接 Yawalpah Road 和 Shipper Drive，列為區外銜接。昆州法規採 2026 年 7 月 21 日版附表 4 第二部分，投資編號 3646282。設計公告為同年 8 月，經費狀態採 9 月工程頁。第一期的時程不適用於第二期。</p>
-<p>已確認法規列名，分流效果待查｜<a href="data/brisbane-roads/games.md">賽事與通車核對</a>｜C-018、C-061、C-071、C-072、C-097、C-101、C-154</p></details>
-<h3>到 2041 年，走 M9 過 Coomera 河的車可能有多少？</h3>
-<table class="report-table"><thead><tr><th scope="col">2041 年 Coomera 河過河路線</th><th scope="col">昆州交通廳預測每日車流</th></tr></thead><tbody>
-<tr><td><span class="cell-label" aria-hidden="true">2041 年 Coomera 河過河路線</span>M1</td><td><span class="cell-label" aria-hidden="true">昆州交通廳預測每日車流</span>約 19.2 萬輛次</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">2041 年 Coomera 河過河路線</span>Coomera Connector（M9）</td><td><span class="cell-label" aria-hidden="true">昆州交通廳預測每日車流</span>超過 10 萬輛次</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">2041 年 Coomera 河過河路線</span>整體過河需求</td><td><span class="cell-label" aria-hidden="true">昆州交通廳預測每日車流</span>超過 30 萬輛次</td></tr>
-</tbody></table>
-<p>在這個情境裡，即使有了新路，M1 仍承擔大部分過河車流。若想知道蓋了新路以後多了多少車，還要和同一年沒有興建 M9 的情境比較。</p>
-<details><summary>這是第二期通車當年的預測嗎？</summary>
-<p>昆州交通廳 2022 年 8 月第一期評估摘要的未來路網段落，討論 Loganholme 到 Nerang 全線發展情境。整體需求是官方另外公布的估計值。兩條路線的車流量都是約數，無法相加得出精確總量。網頁更新於 2025 年 3 月。</p>
-<p>官方預測｜<a href="https://www.tmr.qld.gov.au/projects/coomera-connector-stage-1/business-case-summary">工程評估摘要</a>｜C-107</p></details>
-<h3>M1 每天最多減少 6 萬趟，指的是哪些行程？</h3>
-<table class="report-table"><thead><tr><th scope="col">駕駛想知道的事</th><th scope="col">官方資料能回答到哪裡</th></tr></thead><tbody>
-<tr><td><span class="cell-label" aria-hidden="true">駕駛想知道的事</span>M1 能少多少車？</td><td><span class="cell-label" aria-hidden="true">官方資料能回答到哪裡</span>昆州政府在 2024 年 7 月的第一期南段公告中預估，工程完成後，M1 每天最多可減少 6 萬趟當地行程</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">駕駛想知道的事</span>第二期每天會有多少車？</td><td><span class="cell-label" aria-hidden="true">官方資料能回答到哪裡</span>公告沒有給出第二期的日均車流預測</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">駕駛想知道的事</span>兩條道路合計會多多少車？</td><td><span class="cell-label" aria-hidden="true">官方資料能回答到哪裡</span>還缺同一年、同一範圍內，興建與未興建兩種情境的路網車流</td></tr>
-</tbody></table>
-<p>如果原本走 M1 的人改走 M9，這趟行程就會從一條路移到另一條路。光看 M9 多了多少車，無法知道有多少人因此多開了一趟車。</p>
-<details><summary>能從 Underwood 的車流直接扣掉 6 萬嗎？</summary>
-<p>不能。公告談的是當地行程的分流上限，沒有指定 Underwood 測站。也不能將這項預測套用到第二期，或當成通車後的實測結果。</p>
-<p>官方預測｜<a href="https://statements.qld.gov.au/statements/100979">昆州政府公告</a>｜C-051、C-102</p></details>
-<h3>如果我繼續走 M1，也有機會開得快一點嗎？</h3>
-<p>有可能。昆州交通廳預估，到 2041 年，沿線每 10 趟行程，約 3 到 4 趟會走 M9，其餘 6 到 7 趟仍走 M1。當地短程車有了另一條路，留在 M1 的長途駕駛也可能受益。</p>
-<p>以 <strong>M1 跨越 Logan River 的路段</strong>為例，模型預估，沒有 M9 時尖峰時速約 24 公里，有了全線 M9 則可達 62 公里。這是模型中改善幅度最大的路段。如果你在過河後還要排隊下交流道，整趟通勤能省幾分鐘，仍要看出口和接續道路的路況。</p>
-<details><summary>這和前面每天 6 萬趟的預測有什麼不同？</summary>
-<p>6 萬趟是第一期南段公告所列的當地行程分流上限。這裡比較全線情境下的行程占比和特定路段的尖峰速度。占比沒有交代原本走 M1 的車有多少，速度也不能換算成減少的車次。前表的過河流量在 Coomera River，這裡的速度在 Logan River。</p>
-<p>官方模型預測｜<a href="https://www.tmr.qld.gov.au/projects/coomera-connector-stage-1/business-case-summary">昆州交通廳評估摘要，Planning for the future</a>｜C-102、C-124、C-125</p></details>
-</section><section class="report-panel" id="c5"><div class="chapter-heading"><h2>5　西區｜早上有新橋，為什麼晚上回家還要看舊橋？</h2><a class="chapter-link" href="#toc">回目錄</a></div>
-<p>住在 Jindalee、到 Kenmore 上班，一天要過兩次河。早上北上已能走新橋，傍晚南下仍要走整修中的舊橋。如果你最怕下班時在橋頭排隊，早上的車程無法告訴你晚上該多留幾分鐘。</p>
-<h3>工程進度 · 2026 年 12 月 14 日</h3>
-<table class="report-table progress"><thead><tr><th scope="col">進度</th><th scope="col">路段與工程</th><th scope="col">對每天開車的人有什麼影響？</th></tr></thead><tbody><tr><td><span class="cell-label" aria-hidden="true">進度</span>已通車</td><td><span class="cell-label" aria-hidden="true">路段與工程</span>Centenary Bridge 北向新橋</td><td><span class="cell-label" aria-hidden="true">對每天開車的人有什麼影響？</span>從 Jindalee 往 Kenmore，三條車道已於 2025 年底開放。</td></tr><tr><td><span class="cell-label" aria-hidden="true">進度</span>施工中</td><td><span class="cell-label" aria-hidden="true">路段與工程</span>Centenary Bridge 南向舊橋</td><td><span class="cell-label" aria-hidden="true">對每天開車的人有什麼影響？</span>從 Kenmore 回 Jindalee，舊橋仍在整修。三條車道何時全部開放尚未確認。</td></tr><tr><td><span class="cell-label" aria-hidden="true">進度</span>已簽協議</td><td><span class="cell-label" aria-hidden="true">路段與工程</span>Ripley Road 第一期</td><td><span class="cell-label" aria-hidden="true">對每天開車的人有什麼影響？</span>Cunningham Highway 至 Monterea Road 規劃拓寬為四車道。住在 Ripley 的人，先得從住宅區接上幹道，這段路的進度也會影響通勤。</td></tr></tbody></table>
-<a href="#regions">↑ 回五區總覽</a>
-<details class="comparison"><summary>早晚過橋方向對照</summary>
-<table class="report-table"><thead><tr><th scope="col">Centenary Bridge 行車方向</th><th scope="col">州交通廳 2026 年 11 月公布的狀態</th></tr></thead><tbody>
-<tr><td><span class="cell-label" aria-hidden="true">Centenary Bridge 行車方向</span>早上從 Jindalee 往 Kenmore</td><td><span class="cell-label" aria-hidden="true">州交通廳 2026 年 11 月公布的狀態</span>北向新橋已於 2025 年底開放三條車道</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">Centenary Bridge 行車方向</span>晚上從 Kenmore 回 Jindalee</td><td><span class="cell-label" aria-hidden="true">州交通廳 2026 年 11 月公布的狀態</span>南向使用的舊橋仍在整修，目標為三條車道</td></tr>
-</tbody></table></details>
-<p>要看新橋有沒有省下時間，可以先比通車前後同一時段的北向車程。晚上的回程得另記南向車程，等舊橋整修完成後再比一次。</p>
-<details><summary>舊橋何時能用足三條車道？</summary>
-<p>州交通廳 2025 年 8 月常見問題頁預估整體工程在 2027 年完工。較新的工程頁尚未確認南向三車道開放日。橋梁位置按官方公布的兩端道路定位。</p>
-<p>已確認北向開放，南向日期待查｜<a href="data/brisbane-roads/delivery.md">橋梁工程紀錄</a>｜C-002、C-073、C-074</p></details>
-<h3>新橋開了，早上在橋頭排隊的時間就會縮短嗎？</h3>
-<table class="report-table"><thead><tr><th scope="col">昆州交通廳 2025 年 8 月工程問答</th><th scope="col">每日車流或需求</th></tr></thead><tbody>
-<tr><td><span class="cell-label" aria-hidden="true">昆州交通廳 2025 年 8 月工程問答</span>文件描述的當時過橋車流</td><td><span class="cell-label" aria-hidden="true">每日車流或需求</span>超過 8.5 萬輛次</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">昆州交通廳 2025 年 8 月工程問答</span>2036 年模型預測的過橋需求</td><td><span class="cell-label" aria-hidden="true">每日車流或需求</span>約 15.2 萬輛次</td></tr>
-</tbody></table>
-<p>這份問答發布時北向新橋還沒開放。模型估計的是未來想從這裡過河的車有多少。要知道早上排隊會不會縮短，還得看尖峰時段有多少車能順利通過橋頭和匝道。</p>
-<details><summary>可以把兩列相減，算出新橋帶來多少車嗎？</summary>
-<p>第一列沒有標明精確觀測年度，第二列也未分列南北向。要估算新橋增加的車流，需要同一預測年、相同方向、有無新橋兩種情境的數據。</p>
-<p>官方需求預測｜<a href="https://www.tmr.qld.gov.au/projects/centenary-bridge-upgrade/frequently-asked-questions">Centenary Bridge 工程問答</a>｜C-073、C-118</p></details>
-<h3>從 Ripley 出門，先要接上幹道</h3>
-<p>把地圖的人口成長圖層打開，點選 Ipswich 南側的 Ripley。從住宅區出門，先要能接上附近幹道，再看走哪座橋到上班地點比較方便。</p>
-<table class="report-table"><thead><tr><th scope="col">地方政府區</th><th scope="col">2021 年基準人口</th><th scope="col">2046 年規劃預測人口</th><th scope="col">預測累計增幅</th></tr></thead><tbody>
+<p>住戶地址告訴我們人住在哪裡。要知道車子經過哪裡，下一站到北邊的 Pine River，看兩個測站的紀錄。</p>
+<details class="chapter-notes"><summary>補充說明與來源</summary>
+<details><summary>橋梁沿革與工程日期</summary>
+<p><a href="https://www.slq.qld.gov.au/blog/queensland-place-histories-jindalee-brisbane">昆州州立圖書館的 Jindalee 地方史</a>記載地名、住宅發展和前兩次通車。<a href="data/brisbane-roads/delivery.md">分段工程紀錄</a>記載這次施工與分向開放。｜C-155、C-062、C-073、C-074</p>
+</details>
+<details><summary>逐年人口、統計範圍與來源</summary>
+<table class="report-table" data-table=""><thead><tr><th scope="col">每年 6 月底估計人口（人）</th><th scope="col">2020</th><th scope="col">2021</th><th scope="col">2022</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">每年 6 月底估計人口（人）</span>Ipswich</td><td><span class="cell-label" aria-hidden="true">2020</span>226,778</td><td><span class="cell-label" aria-hidden="true">2021</span>233,314</td><td><span class="cell-label" aria-hidden="true">2022</span>242,070</td><td><span class="cell-label" aria-hidden="true">2023</span>250,465</td><td><span class="cell-label" aria-hidden="true">2024</span>259,134</td><td><span class="cell-label" aria-hidden="true">2025</span>268,272</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">每年 6 月底估計人口（人）</span>Logan</td><td><span class="cell-label" aria-hidden="true">2020</span>343,821</td><td><span class="cell-label" aria-hidden="true">2021</span>350,673</td><td><span class="cell-label" aria-hidden="true">2022</span>362,388</td><td><span class="cell-label" aria-hidden="true">2023</span>377,020</td><td><span class="cell-label" aria-hidden="true">2024</span>391,566</td><td><span class="cell-label" aria-hidden="true">2025</span>403,515</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">每年 6 月底估計人口（人）</span>Moreton Bay</td><td><span class="cell-label" aria-hidden="true">2020</span>476,622</td><td><span class="cell-label" aria-hidden="true">2021</span>484,353</td><td><span class="cell-label" aria-hidden="true">2022</span>495,849</td><td><span class="cell-label" aria-hidden="true">2023</span>509,123</td><td><span class="cell-label" aria-hidden="true">2024</span>521,494</td><td><span class="cell-label" aria-hidden="true">2025</span>532,445</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">每年 6 月底估計人口（人）</span>Brisbane</td><td><span class="cell-label" aria-hidden="true">2020</span>1,263,500</td><td><span class="cell-label" aria-hidden="true">2021</span>1,262,968</td><td><span class="cell-label" aria-hidden="true">2022</span>1,281,960</td><td><span class="cell-label" aria-hidden="true">2023</span>1,322,202</td><td><span class="cell-label" aria-hidden="true">2024</span>1,353,837</td><td><span class="cell-label" aria-hidden="true">2025</span>1,375,301</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">每年 6 月底估計人口（人）</span>Redland</td><td><span class="cell-label" aria-hidden="true">2020</span>160,418</td><td><span class="cell-label" aria-hidden="true">2021</span>161,709</td><td><span class="cell-label" aria-hidden="true">2022</span>163,490</td><td><span class="cell-label" aria-hidden="true">2023</span>166,557</td><td><span class="cell-label" aria-hidden="true">2024</span>169,940</td><td><span class="cell-label" aria-hidden="true">2025</span>172,831</td></tr></tbody></table>
+<p><a href="https://www.abs.gov.au/statistics/people/population/regional-population/2024-25/32180DS0004_2001-25.xlsx">澳洲統計局人口年表</a>採 2025 年地方政府區界線，2025 年為初估。折線按各年人口除以 2020 年人口再減一，以百分比表示。五區依研究路段挑選，不代表整個大布里斯本。<a href="https://www.abs.gov.au/statistics/people/population/regional-population/2024-25">Ripley 社區資料</a>採 SA2 統計區，與住宅開發區界線有別。｜C-156、C-157</p>
+</details>
+<details><summary>規劃道路時，當年預期哪些地方會長得快？</summary>
+<p>下表沿用 ShapingSEQ 2023 的規劃情境，方便對讀當時的道路計畫。公共運輸篇採用昆州統計處 2025 年版中推估，對 Logan 等地的預期不同。兩版不能接成同一條趨勢線。</p>
+<table class="report-table" data-table=""><thead><tr><th scope="col">地方政府區</th><th scope="col">2021 年基準人口</th><th scope="col">2046 年規劃預測人口</th><th scope="col">預測累計增幅</th></tr></thead><tbody>
 <tr><td><span class="cell-label" aria-hidden="true">地方政府區</span>Ipswich</td><td><span class="cell-label" aria-hidden="true">2021 年基準人口</span>233,300 人</td><td><span class="cell-label" aria-hidden="true">2046 年規劃預測人口</span>480,000 人</td><td><span class="cell-label" aria-hidden="true">預測累計增幅</span>105.7%</td></tr>
 <tr><td><span class="cell-label" aria-hidden="true">地方政府區</span>Logan</td><td><span class="cell-label" aria-hidden="true">2021 年基準人口</span>350,700 人</td><td><span class="cell-label" aria-hidden="true">2046 年規劃預測人口</span>667,100 人</td><td><span class="cell-label" aria-hidden="true">預測累計增幅</span>90.2%</td></tr>
 <tr><td><span class="cell-label" aria-hidden="true">地方政府區</span>Moreton Bay</td><td><span class="cell-label" aria-hidden="true">2021 年基準人口</span>484,400 人</td><td><span class="cell-label" aria-hidden="true">2046 年規劃預測人口</span>792,700 人</td><td><span class="cell-label" aria-hidden="true">預測累計增幅</span>63.6%</td></tr>
 <tr><td><span class="cell-label" aria-hidden="true">地方政府區</span>Brisbane</td><td><span class="cell-label" aria-hidden="true">2021 年基準人口</span>1,264,000 人</td><td><span class="cell-label" aria-hidden="true">2046 年規劃預測人口</span>1,726,400 人</td><td><span class="cell-label" aria-hidden="true">預測累計增幅</span>36.6%</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">地方政府區</span>Redland</td><td><span class="cell-label" aria-hidden="true">2021 年基準人口</span>161,700 人</td><td><span class="cell-label" aria-hidden="true">2046 年規劃預測人口</span>211,500 人</td><td><span class="cell-label" aria-hidden="true">預測累計增幅</span>30.8%</td></tr>
-</tbody></table>
-<p>昆州的規劃情境中，Ipswich 人口增幅在表列五區最高。Ripley Road 第一期協議涵蓋 Cunningham Highway 至 Monterea Road，規劃拓寬為四車道。對新住戶而言，這段聯外道路和跨河橋梁各自解決不同的問題。</p>
-<details><summary>人口翻倍，過橋的車也會翻倍嗎？</summary>
-<p>人口採 ShapingSEQ 2023 同版規劃情境，增幅以預測人口減基準人口，再除以基準人口，以百分比表示，四捨五入至小數點後一位。地方政府區和前兩章的工作地點所屬的統計區邊界不同。新增居民在哪裡工作、採用什麼交通方式，都會影響過橋需求。Ripley Road 依 2024 年 7 月協議，未據此認定已通車。</p>
-<p>官方預測與已確認協議｜<a href="data/brisbane-roads/growth.md">人口表</a>｜C-029、C-030、C-031、C-032、C-033、C-041</p></details>
-</section><section class="report-panel" id="c6"><div class="chapter-heading"><h2>6　東區｜去機場怕誤點，過平交道怕久等，哪裡在改善？</h2><a class="chapter-link" href="#toc">回目錄</a></div>
-<p>從南邊開車去機場，經過 Gateway 通往港區的交流道時，貨車進出、車輛交錯換道，尖峰抵達時間更難掌握。住在 Wynnum West 的人，更在意的是每天過 Lindum 平交道還要等多久。</p>
-<h3>工程進度 · 2026 年 12 月 14 日</h3>
-<table class="report-table progress"><thead><tr><th scope="col">進度</th><th scope="col">路段與工程</th><th scope="col">對每天開車的人有什麼影響？</th></tr></thead><tbody><tr><td><span class="cell-label" aria-hidden="true">進度</span>已完成</td><td><span class="cell-label" aria-hidden="true">路段與工程</span>Lindum 車站無障礙改善</td><td><span class="cell-label" aria-hidden="true">對每天開車的人有什麼影響？</span>改善的是進出車站的動線。開車過鐵路要等多久，得看平交道工程。</td></tr><tr><td><span class="cell-label" aria-hidden="true">進度</span>待施工</td><td><span class="cell-label" aria-hidden="true">路段與工程</span>Lindum 平交道改善</td><td><span class="cell-label" aria-hidden="true">對每天開車的人有什麼影響？</span>市府預計 2027 年中開始主體施工，路口開放日期仍待確認。</td></tr><tr><td><span class="cell-label" aria-hidden="true">進度</span>路況觀察</td><td><span class="cell-label" aria-hidden="true">路段與工程</span>Gateway 通往港區的交流道</td><td><span class="cell-label" aria-hidden="true">對每天開車的人有什麼影響？</span>港方已指出尖峰車流交織問題。本文查到的資料未列出能解決這個問題的匝道完工日。</td></tr></tbody></table>
-<a href="#regions">↑ 回五區總覽</a>
-<h3>港區哪一段重型車最多？哪一段占比最高？</h3>
-<table class="report-table"><thead><tr><th scope="col">2025 年 Port of Brisbane Motorway 雙向年平均每日車流，由西往東</th><th scope="col">全部車輛（輛次／日）</th><th scope="col">重型車（約，輛次／日）</th><th scope="col">重型車占比</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">地方政府區</span>Redland</td><td><span class="cell-label" aria-hidden="true">2021 年基準人口</span>161,700 人</td><td><span class="cell-label" aria-hidden="true">2046 年規劃預測人口</span>211,500 人</td><td><span class="cell-label" aria-hidden="true">預測累計增幅</span>30.8%</td></tr></tbody></table>
+<p><a href="data/brisbane-roads/growth.md">規劃人口及原表</a>｜C-029 至 C-033</p>
+</details>
+<details><summary>研究範圍與地圖讀法</summary>
+<p>資料截至布里斯本時間 2026 年 12 月 14 日，含當日。只要官方明列工程的賽事用途，或文件指出工程旨在改善日常壅塞或減少跨區繞路，就納入討論。既有道路用來認路，研究範圍外的工程只說明如何銜接。互動研究地圖中，實線為現有路網示意，虛線為未來走廊，不能用來導航。行政區人口、普查中的工作地點和個別測站各有範圍。</p>
+<p>已確認｜<a href="data/brisbane-roads/network.md">路網盤點</a>與<a href="data/brisbane-roads/synthesis.md">地圖核對</a>｜C-003、C-004、C-005、C-009、C-011、C-017、C-101</p>
+</details>
+</details>
+</section><section class="report-panel" id="c2"><div class="chapter-heading"><h2>2　兩個測站日均車流只差 3 輛次，一年後呢？</h2><a class="chapter-link" href="#toc">回目錄</a></div>
+<p>先找昆州交通及主要道路廳（TMR）在北區的兩個測站。一站在 Gympie Arterial Road 的 Pine River Bridge 上，另一站在 Bruce Highway，位於 Dohles Rocks Road 以南約 500 公尺。</p>
+<figure class="route-demo" id="map-northsites"><div class="south-layout"><div class="route-view" role="img" aria-label="兩站隔得近，記錄的是不同位置 · Bruce Hwy / Pine River">
+<img width="900" height="906" src="../roads-basemaps/northsites.jpg" alt="">
+<svg viewBox="0 0 900 906" aria-hidden="true"><circle class="route-point" cx="481.0" cy="334.0" r="16"/><circle class="route-point" cx="419.7" cy="569.6" r="16"/></svg>
+<span class="pin-label left" style="left:53.44013136073549%;top:36.863410029931266%">Bruce Hwy</span><span class="pin-label right" style="left:46.63168766560555%;top:62.87179757907652%">Pine River</span><span class="route-north">↑ 北</span></div><div><strong>兩站隔得近，記錄的是不同位置</strong><p>北側的 Bruce Highway 測站靠近 Dohles Rocks Road。往南到橋上，是 Gympie Arterial Road 的測站。</p></div></div><figcaption>底圖 © State of Queensland · <a href="https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Basemaps/QldMap_Topo/MapServer">QTopo</a> · <a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0</a></figcaption></figure>
+<p>2024 年，兩站雙向日均車流分別為 167,645 和 167,648 輛次。兩個數字幾乎一樣。到 2025 年，橋上那一站已經比另一站多出 11,320 輛次。</p>
+<div id="plot-north"></div>
+<p>把十年攤開，兩站在 2020 年都出現低點。隔年，橋上的車流已超過 2019 年，Bruce 那一站到 2023 年才超過。只看最後一年，會錯過這段差別。</p>
+<p>同一輛車可能經過兩站，也可能中途轉向。兩站的差額無法告訴我們哪個匝道多了多少車。</p>
+<h3>那麼，上班會多花幾分鐘？</h3>
+<p>測站能記錄有多少車經過，卻不知道你在上高速公路前繞了多遠。要回答這個問題，得把起點移回家門口，在同一時段、同一方向，比較前後兩次到達同一終點所花的時間。</p>
+<p>先到剛才第二個測站附近，看看想從 Dohles Rocks Road 上高速公路的人，還在等哪兩個轉向。</p>
+<details class="chapter-notes"><summary>補充說明與來源</summary>
+<details><summary>看四站的十年變化與缺測年份</summary>
+<p>South Pine Road 的日均車流從 2024 年的 18,822 輛次回升到 2025 年的 22,943 輛次，仍比 2015 年少 1,567 輛次。</p>
+<table class="report-table" data-table=""><thead><tr><th scope="col">年度</th><th scope="col">Pine River 135970</th><th scope="col">Bruce 135995</th><th scope="col">M1 135799</th><th scope="col">South Pine 136193</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">年度</span>2015</td><td><span class="cell-label" aria-hidden="true">Pine River 135970</span>146,085</td><td><span class="cell-label" aria-hidden="true">Bruce 135995</span>146,347</td><td><span class="cell-label" aria-hidden="true">M1 135799</span>146,043</td><td><span class="cell-label" aria-hidden="true">South Pine 136193</span>24,510</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">年度</span>2016</td><td><span class="cell-label" aria-hidden="true">Pine River 135970</span>148,150</td><td><span class="cell-label" aria-hidden="true">Bruce 135995</span>153,808</td><td><span class="cell-label" aria-hidden="true">M1 135799</span>149,586</td><td><span class="cell-label" aria-hidden="true">South Pine 136193</span>25,738</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">年度</span>2017</td><td><span class="cell-label" aria-hidden="true">Pine River 135970</span>152,332</td><td><span class="cell-label" aria-hidden="true">Bruce 135995</span>154,048</td><td><span class="cell-label" aria-hidden="true">M1 135799</span>123,354</td><td><span class="cell-label" aria-hidden="true">South Pine 136193</span>25,054</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">年度</span>2018</td><td><span class="cell-label" aria-hidden="true">Pine River 135970</span>155,901</td><td><span class="cell-label" aria-hidden="true">Bruce 135995</span>155,597</td><td><span class="cell-label" aria-hidden="true">M1 135799</span>—</td><td><span class="cell-label" aria-hidden="true">South Pine 136193</span>—</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">年度</span>2019</td><td><span class="cell-label" aria-hidden="true">Pine River 135970</span>158,844</td><td><span class="cell-label" aria-hidden="true">Bruce 135995</span>161,790</td><td><span class="cell-label" aria-hidden="true">M1 135799</span>—</td><td><span class="cell-label" aria-hidden="true">South Pine 136193</span>—</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">年度</span>2020</td><td><span class="cell-label" aria-hidden="true">Pine River 135970</span>141,525</td><td><span class="cell-label" aria-hidden="true">Bruce 135995</span>149,029</td><td><span class="cell-label" aria-hidden="true">M1 135799</span>—</td><td><span class="cell-label" aria-hidden="true">South Pine 136193</span>17,867</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">年度</span>2021</td><td><span class="cell-label" aria-hidden="true">Pine River 135970</span>161,129</td><td><span class="cell-label" aria-hidden="true">Bruce 135995</span>152,863</td><td><span class="cell-label" aria-hidden="true">M1 135799</span>—</td><td><span class="cell-label" aria-hidden="true">South Pine 136193</span>18,099</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">年度</span>2022</td><td><span class="cell-label" aria-hidden="true">Pine River 135970</span>161,338</td><td><span class="cell-label" aria-hidden="true">Bruce 135995</span>161,086</td><td><span class="cell-label" aria-hidden="true">M1 135799</span>—</td><td><span class="cell-label" aria-hidden="true">South Pine 136193</span>17,704</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">年度</span>2023</td><td><span class="cell-label" aria-hidden="true">Pine River 135970</span>165,884</td><td><span class="cell-label" aria-hidden="true">Bruce 135995</span>165,113</td><td><span class="cell-label" aria-hidden="true">M1 135799</span>—</td><td><span class="cell-label" aria-hidden="true">South Pine 136193</span>19,189</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">年度</span>2024</td><td><span class="cell-label" aria-hidden="true">Pine River 135970</span>167,645</td><td><span class="cell-label" aria-hidden="true">Bruce 135995</span>167,648</td><td><span class="cell-label" aria-hidden="true">M1 135799</span>162,307</td><td><span class="cell-label" aria-hidden="true">South Pine 136193</span>18,822</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">年度</span>2025</td><td><span class="cell-label" aria-hidden="true">Pine River 135970</span>179,550</td><td><span class="cell-label" aria-hidden="true">Bruce 135995</span>168,230</td><td><span class="cell-label" aria-hidden="true">M1 135799</span>167,788</td><td><span class="cell-label" aria-hidden="true">South Pine 136193</span>22,943</td></tr></tbody></table>
+<p>昆州道路普查的 2015 至 2025 年歷史表中，四站位置和座標一致。破折號代表當年沒有新的讀數。M1 Underwood 在 2018 至 2023 年、South Pine Road 在 2018 至 2019 年的紀錄都沿用 2017 年資料，不能解讀成車流沒有變化。十年累計變化為 2025 年日均量除以 2015 年日均量再減一。</p>
+<p>已確認｜<a href="data/brisbane-roads/traffic.md">逐年採集紀錄</a>｜C-103、C-104、C-105、C-106</p>
+</details>
+<details><summary>2025 年車流前三名與增幅最高的一站</summary>
+<p>換到 South Pine Road，單看一年和拉長到十年，方向甚至相反。2025 年日均車流比前一年多了 21.89%，卻仍比 2015 年少了 6.4%。</p>
+<table class="report-table" data-table="lead"><thead><tr><th scope="col">2025 年測站位置</th><th scope="col">雙向年平均每日車流（輛次）</th><th scope="col">比上年增加</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">2025 年測站位置</span>Gympie Arterial Road，Pine River Bridge</td><td><span class="cell-label" aria-hidden="true">雙向年平均每日車流（輛次）</span>179,550</td><td><span class="cell-label" aria-hidden="true">比上年增加</span>7.10%</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">2025 年測站位置</span>Bruce Highway，Dohles Rocks Road 以南 500 公尺</td><td><span class="cell-label" aria-hidden="true">雙向年平均每日車流（輛次）</span>168,230</td><td><span class="cell-label" aria-hidden="true">比上年增加</span>0.35%</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">2025 年測站位置</span>Pacific Motorway（M1），Underwood Road 橋處</td><td><span class="cell-label" aria-hidden="true">雙向年平均每日車流（輛次）</span>167,788</td><td><span class="cell-label" aria-hidden="true">比上年增加</span>3.38%</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">2025 年測站位置</span>South Pine Road，Leitchs Road 與 Linkfield Road 之間</td><td><span class="cell-label" aria-hidden="true">雙向年平均每日車流（輛次）</span>22,943</td><td><span class="cell-label" aria-hidden="true">比上年增加</span>21.89%</td></tr></tbody></table>
+<p>昆州交通及主要道路廳（TMR）於 2026 年 8 月更新道路普查。研究地圖涵蓋五個地方政府區內的 289 個測站，車流統計年度與實際調查年度都是 2025 年。前三列是樣本中日均車流最高的三站，最後一列是 251 個公布年增率的測站中，增幅最大的一站。單年變化不能代表長期趨勢，各站也可能重複計入同一輛車。</p>
+<p>已確認｜<a href="data/brisbane-roads/traffic.md">車流與取樣</a>｜C-049、C-050、C-051、C-052</p>
+</details>
+<details><summary>地圖來源</summary><p>兩站隔得近，記錄的是不同位置 · C-103 · C-104</p></details>
+</details>
+</section><section class="report-panel" id="c3"><div class="chapter-heading"><h2>3　北區｜高速公路就在旁邊，為什麼還要繞？</h2><a class="chapter-link" href="#toc">回目錄</a></div>
+<p>假設你住在 Dohles Rocks Road 附近，早上開車往北上班。出門要有北上入口，傍晚從北邊回來要有南下出口。路中央的分隔帶已經拓寬了，但這一進一出的兩條新匝道，還得等。</p>
+<h3>同樣住在北邊，有人往北開，有人要過河</h3>
+<p>從 Caboolture 沿 Bruce Highway 南下，過了 North Lakes 就接近車流最集中的 Pine River。接下來往哪走，要看目的地。去機場可以走東側的 Gateway Motorway，往內城則可沿 Gympie Road 南下。</p>
+<p>Pine River 橋上的測站能數出經過的車輛，卻看不出駕駛在哪裡工作。換看人口普查，可以知道北邊居民的工作地點分布。</p>
+<table class="report-table" data-table=""><thead><tr><th scope="col">2021 年住在 Moreton Bay North 統計區的就業者在哪裡工作（節錄）</th><th scope="col">人數</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">2021 年住在 Moreton Bay North 統計區的就業者在哪裡工作（節錄）</span>留在同一統計區</td><td><span class="cell-label" aria-hidden="true">人數</span>55,299</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">2021 年住在 Moreton Bay North 統計區的就業者在哪裡工作（節錄）</span>布里斯本北區（Brisbane North）</td><td><span class="cell-label" aria-hidden="true">人數</span>13,657</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">2021 年住在 Moreton Bay North 統計區的就業者在哪裡工作（節錄）</span>布里斯本內城（Brisbane Inner City）</td><td><span class="cell-label" aria-hidden="true">人數</span>10,818</td></tr></tbody></table>
+<p>表列三個工作地區中，留在原統計區工作的人最多。跨區到布里斯本北區工作的人，也比到內城的多。要看道路改善能否讓居民準時上班，除了進城車程，也值得記錄到北區上班要花多久。</p>
+<h3>哪段已動工？哪段只是先留出位置？</h3>
+<figure class="route-demo" id="map-bruce"><div class="south-layout"><div class="route-view" role="img" aria-label="Bruce Highway · A / B">
+<img width="720" height="720" src="../roads-basemaps/bruce.jpg" alt="">
+<svg viewBox="0 0 720 720" aria-hidden="true"><polyline points="353.4,632.7 353.0,627.4 377.7,212.6 374.9,172.7 366.8,138.9 350.6,101.4 342.3,87.3" class="route-halo"/><polyline points="353.4,632.7 353.0,627.4 377.7,212.6 374.9,172.7 366.8,138.9 350.6,101.4 342.3,87.3" class="route-line"/><circle class="route-point" cx="353.4" cy="632.7" r="16"/><circle class="route-point" cx="342.3" cy="87.3" r="16"/></svg>
+<span class="pin-label right" style="left:49.083333333333336%;top:87.87500000000001%">A</span><span class="pin-label left" style="left:47.541666666666664%;top:12.125%">B</span><span class="route-north">↑ 北</span></div><div><strong>Bruce Highway</strong><p><b>A · Dohles Rocks Road<br>B · Anzac Avenue</b></p><p>分隔帶已拓寬。A 點附近的北上入口與南下出口仍待興建。</p></div></div><figcaption>底圖 © State of Queensland · <a href="https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Basemaps/QldMap_Topo/MapServer">QTopo</a> · <a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0</a></figcaption></figure>
+<table class="report-table" data-table="c3-2"><thead><tr><th scope="col">從北往南看</th><th scope="col">截至研究日的進度</th><th scope="col">對日常出行的意義</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">從北往南看</span>Caboolture 西側的 Waraba 一帶</td><td><span class="cell-label" aria-hidden="true">截至研究日的進度</span>Moreton Motorway 從 Elimbah 至 Narangba 已保留超過 30 公里走廊，往南至 Bald Hills 仍在規劃</td><td><span class="cell-label" aria-hidden="true">對日常出行的意義</span>新住宅區將來可能多一個選擇，目前還不能走</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">從北往南看</span>Dohles Rocks Road 至 Anzac Avenue</td><td><span class="cell-label" aria-hidden="true">截至研究日的進度</span>中央分隔帶拓寬完成，後續包括北上入口和南下出口</td><td><span class="cell-label" aria-hidden="true">對日常出行的意義</span>要等匝道開放，才能看附近居民是否少繞路</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">從北往南看</span>Pine River 至 Bracken Ridge</td><td><span class="cell-label" aria-hidden="true">截至研究日的進度</span>Gateway 與 Bruce 第一期合併發包，Bracken Ridge 已有前期工程</td><td><span class="cell-label" aria-hidden="true">對日常出行的意義</span>同一份合約涵蓋多段路，開放時間仍須分段看</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">從北往南看</span>Carseldine 至 Herston</td><td><span class="cell-label" aria-hidden="true">截至研究日的進度</span>Gympie Road 沿線仍在早期規劃，州交通廳明列支援奧運與帕運</td><td><span class="cell-label" aria-hidden="true">對日常出行的意義</span>這條路也有公車行駛，將來可一起看開車時間與公車準點率</td></tr></tbody></table>
+<p>每天要過 Pine River 的人，等的是 Gateway 至 Dohles Rocks Road 第二期的兩座新橋。Bracken Ridge 的前期工程已經開始，卻不能用它來推算新橋何時通車。</p>
+<figure class="route-demo" id="map-gateway"><div class="south-layout"><div class="route-view" role="img" aria-label="Gateway Motorway · A / B">
+<img width="720" height="720" src="../roads-basemaps/gateway.jpg" alt="">
+<svg viewBox="0 0 720 720" aria-hidden="true"><polyline points="632.7,546.5 606.4,537.0 572.9,517.1 519.5,485.9 431.6,462.0 407.9,452.7 385.9,439.0 299.1,370.0 208.5,322.8 131.4,294.2 114.5,284.9 95.0,262.3 87.3,234.6 89.5,212.1 104.3,173.5" class="route-halo"/><polyline points="632.7,546.5 606.4,537.0 572.9,517.1 519.5,485.9 431.6,462.0 407.9,452.7 385.9,439.0 299.1,370.0 208.5,322.8 131.4,294.2 114.5,284.9 95.0,262.3 87.3,234.6 89.5,212.1 104.3,173.5" class="route-line"/><circle class="route-point" cx="632.7" cy="546.5" r="16"/><circle class="route-point" cx="104.3" cy="173.5" r="16"/></svg>
+<span class="pin-label left" style="left:87.87500000000001%;top:75.90277777777777%">A</span><span class="pin-label right" style="left:14.48611111111111%;top:24.09722222222222%">B</span><span class="route-north">↑ 北</span></div><div><strong>Gateway Motorway</strong><p><b>A · Bracken Ridge<br>B · Pine River 南側引道</b></p><p>前期工程在 A 附近。B 在河的南側，第二期兩座新橋不在這條色線內。</p></div></div><figcaption>底圖 © State of Queensland · <a href="https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Basemaps/QldMap_Topo/MapServer">QTopo</a> · <a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0</a></figcaption></figure>
+<p>橋梁經費目前由聯邦與昆州各負擔一半。州府在 <a href="https://statements.qld.gov.au/statements/106532">2026 年 11 月 30 日</a>提出，要讓第二期趕在 2032 年前完成，希望聯邦負擔八成。<a href="https://statements.qld.gov.au/statements/106634">12 月 11 日的公告</a>確認，橋梁經費分攤維持各半，第二期撥款延後。</p>
+<figure class="route-demo" id="map-gympie"><div class="south-layout"><div class="route-view" role="img" aria-label="往市區的 Gympie Road · Carseldine / Herston">
+<img width="900" height="1179" src="../roads-basemaps/gympie.jpg" alt="">
+<svg viewBox="0 0 900 1179" aria-hidden="true"><circle class="route-point" cx="378.0" cy="117.9" r="16"/><circle class="route-point" cx="531.0" cy="1049.3" r="16"/></svg>
+<span class="pin-label right" style="left:42%;top:10%">Carseldine</span><span class="pin-label left" style="left:59%;top:89%">Herston</span><span class="route-north">↑ 北</span></div><div><strong>往市區的 Gympie Road</strong><p>兩點標出規劃研究的兩端地區。既有道路可通行，未來改善方案仍在比較，沒有畫出隧道路線。</p></div></div><figcaption>底圖 © State of Queensland · <a href="https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Basemaps/QldMap_Topo/MapServer">QTopo</a> · <a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0</a></figcaption></figure>
+<p>從這裡往南看，橋和匝道有不同的進度。到了布里斯本南邊，還得先分清楚一件事。新路蓋在你上班的方向，還是剛好在你身後？</p>
+<details class="chapter-notes"><summary>補充說明與來源</summary>
+<details><summary>車流與工作地點怎麼比較？</summary>
+<p>昆州統計局 2022 年 12 月公布的工作地點統計表，依年滿 15 歲的就業居民在普查前一週的主要工作地址分類。統計區採澳洲統計局第四級統計區（SA4），內城涵蓋範圍大於 CBD。無法從工作地址推算有多少人開車過橋。</p>
+<p>已確認｜<a href="data/brisbane-roads/traffic.md">車流</a>、<a href="data/brisbane-roads/commute.md">通勤</a>｜C-049、C-050、C-086、C-094</p>
+</details>
+<details><summary>預留走廊和施工有何差別？</summary>
+<p>保留走廊是為未來道路留出空間，通車還需要設計、施工和開放程序。Moreton 依 2026 年 3 月更新，匝道依 7 月公告，聯合工程依 10 月更新，Gympie Road 依 12 月更新。</p>
+<p>已確認進度，日常效益為推論｜<a href="data/brisbane-roads/delivery.md">分段紀錄</a>、<a href="data/brisbane-roads/games.md">賽事核對</a>｜C-003、C-047、C-048、C-067、C-068、C-070、C-098、C-152、C-153</p>
+</details>
+<details><summary>地圖來源</summary><p>Bruce Highway · C-070</p><p>Gateway Motorway · C-067</p><p>往市區的 Gympie Road · C-098</p></details>
+</details>
+</section><section class="report-panel" id="c4"><div class="chapter-heading"><h2>4　南區｜從 Beenleigh 往北上班，南邊的新路幫得上忙嗎？</h2><a class="chapter-link" href="#toc">回目錄</a></div>
+<p>從 Beenleigh 到布里斯本南區上班，要沿 Pacific Motorway（M1 高速公路）往北開。新聞裡常提到的另一條路 Coomera Connector（M9），第二期在 Beenleigh 以南。即使那一段開放，往北上班的人也不能直接拿它替代眼前的 M1。</p>
+<figure id="map-beenleigh" class="route-demo">
+<div class="south-layout"><div class="route-view" role="img" aria-label="Beenleigh 北邊是通往布里斯本的 M1，M9 第二期兩端都在南邊。">
+<img width="930" height="1080" src="../roads-basemaps/beenleigh.jpg" alt="">
+<svg viewBox="0 0 930 1080" aria-hidden="true"><polyline points="402,389 381,350 354,324 329,275 308,231 252,163 213,126 181,109 145,73 122,29" class="route-halo"/><polyline points="402,389 381,350 354,324 329,275 308,231 252,163 213,126 181,109 145,73 122,29" class="route-line"/><path d="M184 110 l85 12 -29 22 -4 37 Z" class="route-arrow"/><circle class="route-point" cx="388" cy="390" r="21"/><rect class="route-end" x="810" y="799" width="38" height="38"/><rect class="route-end" x="774" y="922" width="38" height="38"/></svg>
+<span class="pin-label right" style="left:17%;top:6%">M1 往布里斯本</span><span class="pin-label right" style="left:29%;top:15%">Daisy Hill</span><span class="pin-label right" style="left:36%;top:25%">Logan Motorway</span><span class="pin-label right" style="left:42%;top:36%">Beenleigh</span><span class="pin-label left" style="left:89%;top:75.7%">Pimpama · Yawalpah Rd</span><span class="pin-label left" style="left:85.3%;top:87.1%">Coomera · Shipper Dr</span><span class="route-north">↑ 北</span></div>
+<div><strong>從 Beenleigh 往北走</strong>
+<p><b>↖ 北上 · 既有 M1</b><br>沿藍線往北，先經 Logan Motorway 交會處，再到 Daisy Hill。這段路可以走，拓寬案的後續財源待確認。</p>
+<p><b>□ 南側 · M9 第二期</b><br>Yawalpah Road (Pimpama) 至 Shipper Drive (Coomera)。兩個方點都在出發地以南，規劃路段無法直接替代北上的 M1。</p>
+</div></div>
+<figcaption>方點標示規劃端點的大致位置。 底圖 © State of Queensland · <a href="https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Basemaps/QldMap_Topo/MapServer">QTopo</a> · <a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0</a></figcaption></figure>
+<h3>把終點從市中心移到南區</h3>
+<p>在 2021 年人口普查裡，住在 Logan–Beaudesert、工作地在 Brisbane South 的人，比到內城工作的多 10,332 人。假設你在南區上班，早上最關心的可能是下交流道時要排多久。只看一路開到市中心的車程，就漏掉了這段等待。</p>
+<h3>北邊改善原路，南邊增加選擇</h3>
+<table class="report-table" data-table="c4-2"><thead><tr><th scope="col">路段</th><th scope="col">研究日能確認的進度</th><th scope="col">還缺什麼</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">路段</span>Daisy Hill 至 Logan Motorway</td><td><span class="cell-label" aria-hidden="true">研究日能確認的進度</span>州交通廳 2026 年 8 月列為規劃中。<a href="https://statements.qld.gov.au/statements/106634">12 月 11 日昆州政府公告</a>，這段 M1 改善案的聯邦資金已取消</td><td><span class="cell-label" aria-hidden="true">還缺什麼</span>後續財源、施工與開放日期</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">路段</span>Pimpama 至 Coomera</td><td><span class="cell-label" aria-hidden="true">研究日能確認的進度</span>Coomera Connector 第二期列入昆州賽事交通建設附表，已徵求設計意向</td><td><span class="cell-label" aria-hidden="true">還缺什麼</span>施工經費仍待協商，未確認通車日</td></tr></tbody></table>
+<h3>留在 M1 的人，要看哪些車會改道？</h3>
+<p>假設有輛車原本會和你一起擠在 M1 上。將來如果 M9 全線通車，這輛車改走新路，你即使繼續走 M1，也可能受益。這是全線建成的假設，不能用來回答只開放第二期能省幾分鐘。</p>
+<p>那麼，常聽到的「每天最多減少 6 萬趟」呢？州府說的是<strong>第一期南段</strong>可能分走的當地行程。若直接從 Underwood 測站扣掉這 6 萬趟，就等於假定每一輛車原本都會開到那裡。</p>
+<p>南區的答案還得等車流改道後才能驗證。回到西區，已經有一個方向真的換了橋。</p>
+<details class="chapter-notes"><summary>補充說明與來源</summary>
+<details><summary>普查能告訴我們哪些事？</summary>
+<table class="report-table" data-table=""><thead><tr><th scope="col">2021 年住在 Logan–Beaudesert 統計區的就業者在哪裡工作（節錄）</th><th scope="col">人數</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">2021 年住在 Logan–Beaudesert 統計區的就業者在哪裡工作（節錄）</span>留在同一統計區</td><td><span class="cell-label" aria-hidden="true">人數</span>65,944</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">2021 年住在 Logan–Beaudesert 統計區的就業者在哪裡工作（節錄）</span>布里斯本南區</td><td><span class="cell-label" aria-hidden="true">人數</span>26,479</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">2021 年住在 Logan–Beaudesert 統計區的就業者在哪裡工作（節錄）</span>布里斯本內城</td><td><span class="cell-label" aria-hidden="true">人數</span>16,147</td></tr></tbody></table>
+<p>昆州統計局 2022 年 12 月公布的普查表記錄住處與主要工作地址。表中只列部分目的地，南區與內城相差 26,479 − 16,147 ＝ 10,332 人。沒有個別路線、出勤頻率或車種。</p>
+<p>已確認｜<a href="data/brisbane-roads/commute.md">工作地對照</a>｜C-093</p>
+</details>
+<details><summary>為何把黃金海岸的工程放進來？</summary>
+<p>州府公告說明聯邦資金變動，還不能據此認定整個 M1 改善案已取消。更南方的 Coomera Connector 第二期連接 Yawalpah Road 和 Shipper Drive，列為區外銜接。昆州法規採 2026 年 7 月 21 日版附表 4 第二部分，投資編號 3646282。設計公告為同年 8 月，經費狀態採 9 月工程頁。第一期的時程不適用於第二期。</p>
+<p>已確認法規列名，分流效果待查｜<a href="data/brisbane-roads/games.md">賽事與通車核對</a>｜C-018、C-061、C-071、C-072、C-097、C-101、C-154</p>
+</details>
+<details><summary>第一期南段公告能回答哪些問題？</summary>
+<table class="report-table" data-table=""><thead><tr><th scope="col">駕駛想知道的事</th><th scope="col">官方資料能回答到哪裡</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">駕駛想知道的事</span>M1 能少多少車？</td><td><span class="cell-label" aria-hidden="true">官方資料能回答到哪裡</span>昆州政府在 2024 年 7 月的第一期南段公告中預估，工程完成後，M1 每天最多可減少 6 萬趟當地行程</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">駕駛想知道的事</span>第二期每天會有多少車？</td><td><span class="cell-label" aria-hidden="true">官方資料能回答到哪裡</span>公告沒有給出第二期的日均車流預測</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">駕駛想知道的事</span>兩條道路合計會多多少車？</td><td><span class="cell-label" aria-hidden="true">官方資料能回答到哪裡</span>還缺同一年、同一範圍內，興建與未興建兩種情境的路網車流</td></tr></tbody></table>
+<p>公告談的是當地行程的分流上限，沒有指定 Underwood 測站。也不能將這項預測套用到第二期，或當成通車後的實測結果。</p>
+<p>官方預測｜<a href="https://statements.qld.gov.au/statements/100979">昆州政府公告</a>｜C-051、C-102</p>
+</details>
+<details><summary>2041 年全線模型｜每天有多少車跨過 Coomera River？</summary>
+<p><strong>有車改道，舊路的車流仍可能比今天多。</strong> 假設某路段今天每天有 10 萬趟車，十年後不蓋新路會有 13 萬趟，蓋了則有 11 萬趟。新路讓舊路每天少承擔 2 萬趟，但和今天相比，開過這裡的車仍多了 1 萬趟。這是示例，實際差額要比較同一路段、同一年度有無新路的兩種情境。</p>
+<table class="report-table" data-table="c4-3"><thead><tr><th scope="col">2041 年 Coomera 河過河路線</th><th scope="col">昆州交通廳預測每日車流</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">2041 年 Coomera 河過河路線</span>M1</td><td><span class="cell-label" aria-hidden="true">昆州交通廳預測每日車流</span>約 19.2 萬輛次</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">2041 年 Coomera 河過河路線</span>Coomera Connector（M9）</td><td><span class="cell-label" aria-hidden="true">昆州交通廳預測每日車流</span>超過 10 萬輛次</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">2041 年 Coomera 河過河路線</span>整體過河需求</td><td><span class="cell-label" aria-hidden="true">昆州交通廳預測每日車流</span>超過 30 萬輛次</td></tr></tbody></table>
+<p>在這個情境裡，即使有了新路，M1 仍承擔大部分過河車流。若想知道蓋了新路以後多了多少車，還要和同一年沒有興建 M9 的情境比較。</p>
+<p>昆州交通廳 2022 年 8 月第一期評估摘要的未來路網段落，討論 Loganholme 到 Nerang 全線發展情境。整體需求是官方另外公布的估計值。兩條路線的車流量都是約數，無法相加得出精確總量。網頁更新於 2025 年 3 月。</p>
+<p>官方預測｜<a href="https://www.tmr.qld.gov.au/projects/coomera-connector-stage-1/business-case-summary">工程評估摘要</a>｜C-107</p>
+</details>
+<details><summary>2041 年全線模型｜M1 在 Logan River 的尖峰車速會怎麼變？</summary>
+<p>昆州交通廳預估，到 2041 年，沿線每 10 趟行程，約 3 到 4 趟會走 M9，其餘 6 到 7 趟仍走 M1。當地短程車有了另一條路，留在 M1 的長途駕駛也可能受益。</p>
+<p>以 <strong>M1 跨越 Logan River 的路段</strong>為例，模型預估沒有 M9 時，尖峰時段的車速約為每小時 24 公里，M9 全線通車後則可達每小時 62 公里。這是模型中改善幅度最大的路段。</p>
+<p>這裡比較的是 Logan River 一段路的尖峰車速。要知道整趟通勤省多少時間，還得把上下交流道和接續道路算進去。</p>
+<p>官方模型預測｜<a href="https://www.tmr.qld.gov.au/projects/coomera-connector-stage-1/business-case-summary">昆州交通廳評估摘要，Planning for the future</a>｜C-102、C-124、C-125</p>
+</details>
+<details><summary>地圖來源</summary><p>從 Beenleigh 往北走 · <a href="https://www.tmr.qld.gov.au/projects/coomera-connector-stage-2-shipper-drive-to-yawalpah-road">TMR 第二期位置圖</a> · C-071、C-018、C-154</p></details>
+</details>
+</section><section class="report-panel" id="c5"><div class="chapter-heading"><h2>5　西區｜早上走新橋，晚上幾點能到家？</h2><a class="chapter-link" href="#toc">回目錄</a></div>
+<p>回到開頭那趟 Jindalee 到 Kenmore 的通勤。先在南岸找到 A，再沿著箭頭過河。下班從 B 出發，回家的車走另一側。</p>
+<figure class="route-demo" id="map-centenary">
+<div class="bridge-pair"><div class="northbound"><strong>早上北上 · A → B</strong><div class="route-view" role="img" aria-label="Jindalee → Kenmore，北向新橋・2025 年底通車">
+<img width="720" height="720" src="../roads-basemaps/bridge.jpg" alt="">
+<svg viewBox="0 0 720 720" aria-hidden="true"><polyline points="320.9,632.7 344.0,381.1 399.1,87.3" class="route-halo"/><polyline points="320.9,632.7 344.0,381.1 399.1,87.3" class="route-line"/><path d="M360 233 l-46 79 36 -10 30 23 Z" class="route-arrow"/><circle cx="320.9" cy="632.7" r="24" class="route-point"/><circle cx="399.1" cy="87.3" r="24" class="route-point"/></svg>
+<span class="pin-label left" style="left:44.56944444444444%;top:87.875%">A · Jindalee</span><span class="pin-label left" style="left:55.43055555555556%;top:12.125%">B · Kenmore 側</span><span class="route-north">↑ 北</span></div><b>Jindalee → Kenmore</b><br>北向新橋・2025 年底通車</div><div class="southbound"><strong>傍晚南下 · B → A</strong><div class="route-view" role="img" aria-label="Kenmore → Jindalee，南向舊橋・整修中">
+<img width="720" height="720" src="../roads-basemaps/bridge.jpg" alt="">
+<svg viewBox="0 0 720 720" aria-hidden="true"><polyline points="399.1,87.3 356.4,369.0 320.9,632.7" class="route-halo"/><polyline points="399.1,87.3 356.4,369.0 320.9,632.7" class="route-line"/><path d="M356 368 l-22 -86 30 21 36 -11 Z" class="route-arrow"/><circle cx="320.9" cy="632.7" r="24" class="route-point"/><circle cx="399.1" cy="87.3" r="24" class="route-point"/></svg>
+<span class="pin-label left" style="left:44.56944444444444%;top:87.875%">A · Jindalee</span><span class="pin-label left" style="left:55.43055555555556%;top:12.125%">B · Kenmore 側</span><span class="route-north">↑ 北</span></div><b>Kenmore → Jindalee</b><br>南向舊橋・整修中</div></div>
+<figcaption>A、B 標示兩岸。 底圖 © State of Queensland · <a href="https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Basemaps/QldMap_Topo/MapServer">QTopo</a> · <a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0</a></figcaption></figure>
+<table class="report-table" data-table="c5-1"><thead><tr><th scope="col">Centenary Bridge 行車方向</th><th scope="col">州交通廳 2026 年 11 月公布的狀態</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">Centenary Bridge 行車方向</span>早上從 Jindalee 往 Kenmore</td><td><span class="cell-label" aria-hidden="true">州交通廳 2026 年 11 月公布的狀態</span>北向新橋已於 2025 年底開放三條車道</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">Centenary Bridge 行車方向</span>晚上從 Kenmore 回 Jindalee</td><td><span class="cell-label" aria-hidden="true">州交通廳 2026 年 11 月公布的狀態</span>南向使用的舊橋仍在整修，目標為三條車道</td></tr></tbody></table>
+<h3>搬到 Ipswich，每天都要往市中心開嗎？</h3>
+<p>把視線往西移到 Ipswich。2021 年普查中，住在 Ipswich 統計區的 162,797 名就業居民裡，87,354 人也在區內工作，占 53.7%。</p>
+<p>假設你在附近上班，全程都不用過河。比起對岸的新橋，你或許更想知道，每天出門接上幹道的那一段，什麼時候能改善？</p>
+<p>回到 Ripley，先找 Cunningham Highway 交流道。沿著 Ripley Road 往南走到 Monterea Road，就是第一期拓寬的路段。</p>
+<figure class="route-demo" id="map-ripley"><div class="south-layout"><div class="route-view" role="img" aria-label="Ripley Road 第一期 · A / B">
+<img width="900" height="1038" src="../roads-basemaps/ripley.jpg" alt="">
+<svg viewBox="0 0 900 1038" aria-hidden="true"><polyline points="347,347 361,375 412,486 456,596" class="route-halo"/><polyline points="347,347 361,375 412,486 456,596" class="route-line"/><circle class="route-point" cx="346.5" cy="346.7" r="16"/><circle class="route-point" cx="456.3" cy="595.8" r="16"/></svg>
+<span class="pin-label left" style="left:38.5%;top:33.4%">A</span><span class="pin-label right" style="left:50.7%;top:57.4%">B</span><span class="route-north">↑ 北</span></div><div><strong>Ripley Road 第一期</strong><p><b>A · Cunningham Highway<br>B · Monterea Road</b></p><p>住在 B 附近，要往北上公路，先走這段。色線沿既有道路標示。</p></div></div><figcaption>底圖 © State of Queensland · <a href="https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Basemaps/QldMap_Topo/MapServer">QTopo</a> · <a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0</a></figcaption></figure>
+<p>2024 年 7 月的協議規劃把這段路拓寬為四車道。Ipswich 市府在 2026 年 5 月證實，工程已於當年初動工。至於四條車道何時全部開放，截至研究日仍未確認。</p>
+<p>到了河口，路口的選擇又不同了。去機場的車要過河，去港口的貨車卻要在過橋前轉出去。</p>
+<details class="chapter-notes"><summary>補充說明與來源</summary>
+<details><summary>舊橋何時能用足三條車道？</summary>
+<p>州交通廳 2025 年 8 月常見問題頁預估整體工程在 2027 年完工。較新的工程頁尚未確認南向三車道開放日。橋梁位置按官方公布的兩端道路定位。</p>
+<p>已確認北向開放，南向日期待查｜<a href="data/brisbane-roads/delivery.md">橋梁工程紀錄</a>｜C-002、C-073、C-074</p>
+</details>
+<details><summary>2036 年的過河需求，能預測排隊多久嗎？</summary>
+<p>北向新橋有三條車道。南向舊橋也以三條為目標，但截至研究日，還沒有能確認的開放日期。即使早上一路順暢，也無法用早上的紀錄替晚上安排接孩子的時間。</p>
+<table class="report-table" data-table="c5-2"><thead><tr><th scope="col">昆州交通廳 2025 年 8 月工程問答</th><th scope="col">每日車流或需求</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">昆州交通廳 2025 年 8 月工程問答</span>文件描述的當時過橋車流</td><td><span class="cell-label" aria-hidden="true">每日車流或需求</span>超過 8.5 萬輛次</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">昆州交通廳 2025 年 8 月工程問答</span>2036 年模型預測的過橋需求</td><td><span class="cell-label" aria-hidden="true">每日車流或需求</span>約 15.2 萬輛次</td></tr></tbody></table>
+<p>這份問答發布時北向新橋還沒開放。模型估計的是未來想從這裡過河的車有多少。要知道早上排隊會不會縮短，還得看尖峰時段有多少車能順利通過橋頭和匝道。</p>
+<p>第一列沒有標明精確觀測年度，第二列也未分列南北向。要估算新橋增加的車流，需要同一預測年、相同方向、有無新橋兩種情境的數據。</p>
+<p>官方需求預測｜<a href="https://www.tmr.qld.gov.au/projects/centenary-bridge-upgrade/frequently-asked-questions">Centenary Bridge 工程問答</a>｜C-073、C-118</p>
+</details>
+<details><summary>這項普查能告訴我們 Ripley 居民走哪條路嗎？</summary>
+<p>普查比較居住地和主要工作地，採用 Ipswich 大統計區（SA4）。第 1 章的人口表按地方政府區統計，Ripley 則是較小的 SA2 統計區。不能把 53.7% 套到 Ripley，也不能從工作地址推算通勤方式或過橋次數。</p>
+<p><a href="data/brisbane-roads/commute.md">2021 年居住地與主要工作地</a>｜C-092</p>
+</details>
+<details><summary>從協議到施工，現場有什麼改變？</summary>
+<p>市府說明，施工團隊在車流旁另闢工區，施作新的北向車道。即使行車動線調整，也不能當作全段完工。</p>
+<p><a href="data/brisbane-roads/growth.md">第一期協議</a> · <a href="https://hdp-au-prod-app-ipsw-shapeyouripswich-files.s3.ap-southeast-2.amazonaws.com/3317/7760/2435/Ripley_and_Fischer_Road_Upgrade_Newsletter_April_2026.pdf#page=1">市府 2026 年 5 月工程通訊</a>｜C-041、C-158</p>
+</details>
+<details><summary>地圖來源</summary><p>早上北上 · A → B · <a href="https://www.tmr.qld.gov.au/projects/centenary-bridge-upgrade">TMR 橋梁工程</a> · C-073</p><p>Ripley Road 第一期 · C-041 · C-158</p></details>
+</details>
+</section><section class="report-panel" id="c6"><div class="chapter-heading"><h2>6　東區｜去機場接人，在哪裡會遇到港口貨車？</h2><a class="chapter-link" href="#toc">回目錄</a></div>
+<p>從市中心往東看河口。北岸有 Brisbane Airport，南岸是貨櫃港。假設你從南邊經 Gateway Motorway 北上去機場，途中會經過通往港區的高速公路交流道。貨車在這裡進出主線，接送旅客的車則繼續過河。</p>
+<figure class="route-demo" id="map-east"><div class="south-layout"><div class="route-view" role="img" aria-label="往北過橋，往東進港 · 機場 / 港口 / 1 / 2 / 3">
+<img width="900" height="812" src="../roads-basemaps/east.jpg" alt="">
+<svg viewBox="0 0 900 812" aria-hidden="true"><circle class="route-point" cx="288.0" cy="219.2" r="16"/><circle class="route-point" cx="657.0" cy="259.8" r="16"/><circle class="route-point" cx="381.3" cy="612.9" r="16"/><circle class="route-point" cx="456.6" cy="525.1" r="16"/><circle class="route-point" cx="544.1" cy="475.9" r="16"/></svg>
+<span class="pin-label above" style="left:32%;top:27%">機場</span><span class="pin-label above" style="left:73%;top:32%">港口</span><span class="pin-label left" style="left:42.368296747410746%;top:75.48501861294488%">1</span><span class="pin-label left" style="left:50.735912093196255%;top:64.67016470246321%">2</span><span class="pin-label right" style="left:60.460421772716884%;top:58.602777520494804%">3</span><span class="route-north">↑ 北</span></div><div><strong>往北過橋，往東進港</strong><p>三個點沿港區高速公路由西往東排列。第 2 站重車數最多，第 3 站重車占比最高。</p><p>1 · Oregon St<br>2 · Lindum Rd<br>3 · Pritchard St</p></div></div><figcaption>底圖 © State of Queensland · <a href="https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Basemaps/QldMap_Topo/MapServer">QTopo</a> · <a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0</a></figcaption></figure>
+<h3>重車占比最高的地方，貨車也最多嗎？</h3>
+<table class="report-table" data-table="c6-1"><thead><tr><th scope="col">2025 年 Port of Brisbane Motorway 雙向年平均每日車流，由西往東</th><th scope="col">全部車輛（輛次／日）</th><th scope="col">重型車（約，輛次／日）</th><th scope="col">重型車占比</th></tr></thead><tbody>
 <tr><td><span class="cell-label" aria-hidden="true">2025 年 Port of Brisbane Motorway 雙向年平均每日車流，由西往東</span>Oregon St 旁</td><td><span class="cell-label" aria-hidden="true">全部車輛（輛次／日）</span>22,026</td><td><span class="cell-label" aria-hidden="true">重型車（約，輛次／日）</span>6,639</td><td><span class="cell-label" aria-hidden="true">重型車占比</span>30.14%</td></tr>
 <tr><td><span class="cell-label" aria-hidden="true">2025 年 Port of Brisbane Motorway 雙向年平均每日車流，由西往東</span>Lindum Rd 以東</td><td><span class="cell-label" aria-hidden="true">全部車輛（輛次／日）</span>30,231</td><td><span class="cell-label" aria-hidden="true">重型車（約，輛次／日）</span>8,265</td><td><span class="cell-label" aria-hidden="true">重型車占比</span>27.34%</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">2025 年 Port of Brisbane Motorway 雙向年平均每日車流，由西往東</span>Pritchard St 出口以東</td><td><span class="cell-label" aria-hidden="true">全部車輛（輛次／日）</span>13,654</td><td><span class="cell-label" aria-hidden="true">重型車（約，輛次／日）</span>6,163</td><td><span class="cell-label" aria-hidden="true">重型車占比</span>45.14%</td></tr>
-</tbody></table>
+<tr><td><span class="cell-label" aria-hidden="true">2025 年 Port of Brisbane Motorway 雙向年平均每日車流，由西往東</span>Pritchard St 出口以東</td><td><span class="cell-label" aria-hidden="true">全部車輛（輛次／日）</span>13,654</td><td><span class="cell-label" aria-hidden="true">重型車（約，輛次／日）</span>6,163</td><td><span class="cell-label" aria-hidden="true">重型車占比</span>45.14%</td></tr></tbody></table>
 <p>在最東邊的測站，每 100 輛車裡約有 45 輛是重型車。若看每天通過的重型車總數，則以 Lindum Rd 以東最多，約 8,265 輛次。要找車流交會壓力大的地方，還得看匝道怎麼接、車輛在哪裡換車道。</p>
+<h3>往機場看匝道，回 Wynnum West 看平交道</h3>
+<p>如果你的目的地在 Wynnum West，就把視線從高速公路移到 Lindum 車站旁。搭火車的人關心能不能順利進站，開車過鐵軌的人想知道還要等多久。兩項工程在同一帶，進度卻不同。</p>
+<figure class="route-demo" id="map-lindum"><div class="south-layout"><div class="route-view" role="img" aria-label="Lindum 平交道與車站 · 平交道 / 車站">
+<img width="900" height="900" src="../roads-basemaps/lindum.jpg" alt="">
+<svg viewBox="0 0 900 900" aria-hidden="true"><circle class="route-point" cx="337.5" cy="594.0" r="16"/><circle class="route-point" cx="435.6" cy="544.5" r="16"/></svg>
+<span class="pin-label left" style="left:37.5%;top:66%">平交道</span><span class="pin-label right" style="left:48.4%;top:60.5%">車站</span><span class="route-north">↑ 北</span></div><div><strong>Lindum 平交道與車站</strong><p>Lindum Road 與 Kianawah Road 相接處有平交道，車站在旁邊。車站無障礙工程與道路改善分別施工。</p></div></div><figcaption>底圖 © State of Queensland · <a href="https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Basemaps/QldMap_Topo/MapServer">QTopo</a> · <a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0</a></figcaption></figure>
+<table class="report-table" data-table="c6-3"><thead><tr><th scope="col">地點</th><th scope="col">已有的證據</th><th scope="col">居民可以觀察什麼</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">地點</span>Gateway 高速公路交流道</td><td><span class="cell-label" aria-hidden="true">已有的證據</span>港方指出，尖峰時匯入與交織車流讓到港時間較難預測</td><td><span class="cell-label" aria-hidden="true">居民可以觀察什麼</span>同一時段出門，抵達時間相差多遠</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">地點</span>Wynnum West 的 Lindum 平交道</td><td><span class="cell-label" aria-hidden="true">已有的證據</span>市府預計 2027 年中開始主體施工</td><td><span class="cell-label" aria-hidden="true">居民可以觀察什麼</span>施工前後，等候通過路口的時間如何變化</td></tr></tbody></table>
+<p>Lindum 的火車站無障礙改善已完成。開車經過附近路口的人，還要看道路工程本身的進度。</p>
+<p>接人趕時間，你也許會選擇付費過橋。如果同一筆費用每天早晚都要付一次，會怎麼選？</p>
+<details class="chapter-notes"><summary>補充說明與來源</summary>
 <details><summary>重型車和港口貨車能畫上等號嗎？</summary>
 <p>TMR 於 2026 年 8 月更新普查資料。測站依序為 136260、160580、162122。重型車（0B 類）可能包含大客車。占比以原始數值計算，表中的重型車輛次則四捨五入至整數。各站都計入雙向車流，差額不能當作駛離出口的車數。</p>
-<p>已確認｜<a href="data/brisbane-roads/east.md">東區測站與分類</a>｜C-075、C-076、C-077、C-078</p></details>
-<h3>港口貨車會增加多少？先看貨櫃走公路還是鐵路</h3>
-<table class="report-table"><thead><tr><th scope="col">布里斯本港及周邊的貨櫃卡車行程</th><th scope="col">每年約多少趟？</th></tr></thead><tbody>
+<p>已確認｜<a href="data/brisbane-roads/east.md">東區測站與分類</a>｜C-075、C-076、C-077、C-078</p>
+</details>
+<details><summary>港口生意增加，能換算成橋上的貨車嗎？</summary>
+<table class="report-table" data-table=""><thead><tr><th scope="col">布里斯本港及周邊的貨櫃卡車行程</th><th scope="col">每年約多少趟？</th></tr></thead><tbody>
 <tr><td><span class="cell-label" aria-hidden="true">布里斯本港及周邊的貨櫃卡車行程</span>2017–18 財年，研究估算</td><td><span class="cell-label" aria-hidden="true">每年約多少趟？</span>接近 400 萬</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">布里斯本港及周邊的貨櫃卡車行程</span>2050 年，假設未追加鐵路貨運投資</td><td><span class="cell-label" aria-hidden="true">每年約多少趟？</span>1,300 萬</td></tr>
-</tbody></table>
+<tr><td><span class="cell-label" aria-hidden="true">布里斯本港及周邊的貨櫃卡車行程</span>2050 年，假設未追加鐵路貨運投資</td><td><span class="cell-label" aria-hidden="true">每年約多少趟？</span>1,300 萬</td></tr></tbody></table>
 <p>一個貨櫃從碼頭運到附近倉庫，途中不一定經過你往機場的交流道。這組數字能說明港區對公路的依賴，卻無法告訴你 Gateway 橋上會多幾輛貨車。</p>
-<details><summary>為什麼這份舊情境不能直接拿來預測今天的路況？</summary>
 <p>Deloitte 的貨運鐵路研究涵蓋港區及大布里斯本周邊的短程貨櫃運輸。港方 2026 年 11 月的規劃文件另以貨櫃吞吐量計算，從 2024 財年約 160 萬個二十呎標準貨櫃（TEU），到 2060 年預測超過 500 萬 TEU。兩份研究採用不同的成長時程。缺少鐵路占比、每趟載量與行駛路線，不能直接換算成某個測站的車流。</p>
-<p>歷史情境與港方預測｜<a href="https://www.portbris.com.au/documents/d/port-of-brisbane/dae-connecting-inland-rail-to-the-port-of-brisbane?download=true">鐵路研究圖 2.7、4.1</a>、<a href="https://www.portbris.com.au/documents/d/port-of-brisbane/pbpl-priority-infrastructure-interface-plan-2026_brisbane-port-land-use-plan-2027-pdf?download=true#page=44">港方規劃圖 7</a>｜C-119、C-120</p></details>
-<details class="comparison"><summary>怎麼分別追蹤兩處的等候時間？</summary>
-<table class="report-table"><thead><tr><th scope="col">地點</th><th scope="col">已有的證據</th><th scope="col">居民可以觀察什麼</th></tr></thead><tbody>
-<tr><td><span class="cell-label" aria-hidden="true">地點</span>Gateway 高速公路交流道</td><td><span class="cell-label" aria-hidden="true">已有的證據</span>港方指出，尖峰時匯入與交織車流讓到港時間較難預測</td><td><span class="cell-label" aria-hidden="true">居民可以觀察什麼</span>同一時段出門，抵達時間相差多遠</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">地點</span>Wynnum West 的 Lindum 平交道</td><td><span class="cell-label" aria-hidden="true">已有的證據</span>市府預計 2027 年中開始主體施工</td><td><span class="cell-label" aria-hidden="true">居民可以觀察什麼</span>施工前後，等候通過路口的時間如何變化</td></tr>
-</tbody></table></details>
-<p>Lindum 的火車站無障礙改善已完成。開車經過附近路口的人，還要看道路工程本身的進度。</p>
+<p>歷史情境與港方預測｜<a href="https://www.portbris.com.au/documents/d/port-of-brisbane/dae-connecting-inland-rail-to-the-port-of-brisbane?download=true">鐵路研究圖 2.7、4.1</a>、<a href="https://www.portbris.com.au/documents/d/port-of-brisbane/pbpl-priority-infrastructure-interface-plan-2026_brisbane-port-land-use-plan-2027-pdf?download=true#page=44">港方規劃圖 7</a>｜C-119、C-120</p>
+</details>
 <details><summary>文件日期與工程範圍</summary>
 <p>港方意見來自 2026 年 11 月的規劃文件，相關土地使用計畫於 12 月進入公開諮詢。平交道時程採市府同年 6 月公告。公告涵蓋整體改善，未分別列出兩筆道路投資的開放日期。</p>
-<p>已確認文件內容，車程效益待查｜<a href="data/brisbane-roads/east.md">東區紀錄</a>、<a href="data/brisbane-roads/games.md">平交道時程</a>｜C-065、C-066、C-081、C-083、C-100</p></details>
-</section><section class="report-panel" id="c7"><div class="chapter-heading"><h2>7　跨區｜從 Springfield 到 Logan，付過路費能省多少時間？</h2><a class="chapter-link" href="#toc">回目錄</a></div>
-<p>從 Springfield 往 Logan 不必繞進市中心，但走 Logan Motorway 要付費。上高速公路前若得繞一段，下交流道後又遇上車陣，光看高速公路上的車速，很難決定這筆錢值不值得花。</p>
-<h3>工程進度 · 2026 年 12 月 14 日</h3>
-<table class="report-table progress"><thead><tr><th scope="col">進度</th><th scope="col">路段與工程</th><th scope="col">對每天開車的人有什麼影響？</th></tr></thead><tbody><tr><td><span class="cell-label" aria-hidden="true">進度</span>已通車</td><td><span class="cell-label" aria-hidden="true">路段與工程</span>Logan Motorway</td><td><span class="cell-label" aria-hidden="true">對每天開車的人有什麼影響？</span>可從 Centenary Motorway 接上往東走。比較收費與其他走法時，要從家門口算到目的地。</td></tr><tr><td><span class="cell-label" aria-hidden="true">進度</span>預留路廊</td><td><span class="cell-label" aria-hidden="true">路段與工程</span>Park Ridge Connector</td><td><span class="cell-label" aria-hidden="true">對每天開車的人有什麼影響？</span>規劃希望分擔 Mount Lindesay Highway 和 Wembley Road 的車流，目前還不能改走。</td></tr><tr><td><span class="cell-label" aria-hidden="true">進度</span>預留路廊</td><td><span class="cell-label" aria-hidden="true">路段與工程</span>Western Ipswich Bypass</td><td><span class="cell-label" aria-hidden="true">對每天開車的人有什麼影響？</span>預留連接 Warrego 和 Cunningham 兩條公路的空間，尚未列入現行施工計畫。</td></tr></tbody></table>
-<a href="#regions">↑ 回五區總覽</a>
-<details class="comparison"><summary>三條跨區道路各自連到哪裡？</summary>
-<table class="report-table"><thead><tr><th scope="col">選擇</th><th scope="col">目前能怎麼用</th></tr></thead><tbody>
+<p>已確認文件內容，車程效益待查｜<a href="data/brisbane-roads/east.md">東區紀錄</a>、<a href="data/brisbane-roads/games.md">平交道時程</a>｜C-065、C-066、C-081、C-083、C-100</p>
+</details>
+<details><summary>地圖來源</summary><p>Lindum 平交道與車站 · <a href="https://www.brisbane.qld.gov.au/content/dam/brisbanecitycouncil/corpwebsite/projects/documents/project-plan-lindum-rail-crossing-upgrade-wynnum-west.pdf">市府工程圖</a> · C-100</p></details>
+</details>
+</section><section class="report-panel" id="c7"><div class="chapter-heading"><h2>7　跨區｜Springfield 到 Logan，需要繞進市中心嗎？</h2><a class="chapter-link" href="#toc">回目錄</a></div>
+<p>從 Springfield 出發，沿 Centenary Motorway 往北，再轉 Logan Motorway 往東，就能避開市中心。這是一條已經能走的收費路線。地圖上另外兩條預留路廊，目前還不能列入導航的選項。</p>
+<figure class="route-demo" id="map-logan"><div class="south-layout"><div class="route-view" role="img" aria-label="Logan Motorway · A / B">
+<img width="900" height="540" src="../roads-basemaps/logan.jpg" alt="">
+<svg viewBox="0 0 900 540" aria-hidden="true"><polyline points="109.1,154.4 121.4,165.6 125.7,168.1 133.5,171.1 136.1,172.8 138.2,174.8 148.6,189.1 153.6,200.0 156.1,203.9 161.2,209.8 167.2,218.2 167.2,218.2 171.3,221.9 176.0,224.8 180.2,226.3 195.0,230.6 200.2,231.6 222.5,233.6 242.3,239.1 246.5,241.0 249.4,242.7 257.1,249.3 260.6,251.7 263.8,253.4 270.3,255.4 279.0,256.7 285.6,256.9 290.3,256.2 304.1,252.5 308.1,252.2 313.2,252.4 407.5,268.2 410.5,269.0 418.2,272.1 422.0,272.9 433.0,273.1 453.9,276.3 458.3,276.0 467.1,273.9 470.2,273.8 472.9,274.2 478.0,276.5 489.2,284.5 508.8,297.5 513.0,299.8 519.4,302.2 539.0,306.3 554.8,311.5 561.4,314.8 582.6,328.6 587.8,331.2 594.7,332.7 604.2,333.0 612.5,335.0 619.2,336.1 626.5,336.4 633.1,335.8 633.1,335.9 640.1,334.4 665.9,327.2 672.0,326.5 679.4,326.8 711.4,331.3 717.7,331.5 728.1,330.5 733.1,331.2 736.1,332.3 738.9,334.0 740.9,335.7 742.8,338.2 744.5,342.3 746.1,353.3 748.2,359.3 750.8,363.5 762.0,377.7 765.6,380.4 770.0,382.2 790.9,385.6" class="route-halo"/><polyline points="109.1,154.4 121.4,165.6 125.7,168.1 133.5,171.1 136.1,172.8 138.2,174.8 148.6,189.1 153.6,200.0 156.1,203.9 161.2,209.8 167.2,218.2 167.2,218.2 171.3,221.9 176.0,224.8 180.2,226.3 195.0,230.6 200.2,231.6 222.5,233.6 242.3,239.1 246.5,241.0 249.4,242.7 257.1,249.3 260.6,251.7 263.8,253.4 270.3,255.4 279.0,256.7 285.6,256.9 290.3,256.2 304.1,252.5 308.1,252.2 313.2,252.4 407.5,268.2 410.5,269.0 418.2,272.1 422.0,272.9 433.0,273.1 453.9,276.3 458.3,276.0 467.1,273.9 470.2,273.8 472.9,274.2 478.0,276.5 489.2,284.5 508.8,297.5 513.0,299.8 519.4,302.2 539.0,306.3 554.8,311.5 561.4,314.8 582.6,328.6 587.8,331.2 594.7,332.7 604.2,333.0 612.5,335.0 619.2,336.1 626.5,336.4 633.1,335.8 633.1,335.9 640.1,334.4 665.9,327.2 672.0,326.5 679.4,326.8 711.4,331.3 717.7,331.5 728.1,330.5 733.1,331.2 736.1,332.3 738.9,334.0 740.9,335.7 742.8,338.2 744.5,342.3 746.1,353.3 748.2,359.3 750.8,363.5 762.0,377.7 765.6,380.4 770.0,382.2 790.9,385.6" class="route-line"/><circle class="route-point" cx="109.1" cy="154.4" r="16"/><circle class="route-point" cx="790.9" cy="385.6" r="16"/></svg>
+<span class="pin-label right" style="left:12.122222222222222%;top:28.59259259259259%">A</span><span class="pin-label left" style="left:87.87777777777778%;top:71.4074074074074%">B</span><span class="route-north">↑ 北</span></div><div><strong>Logan Motorway</strong><p><b>A · Ipswich Motorway<br>B · Pacific Motorway (M1)</b></p><p>這是收費道路全段。從 Springfield 來的車由 Centenary Motorway 接入，未必走完全程。</p></div></div><figcaption>底圖 © State of Queensland · <a href="https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Basemaps/QldMap_Topo/MapServer">QTopo</a> · <a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0</a></figcaption></figure>
+<table class="report-table" data-table="c7-1"><thead><tr><th scope="col">選擇</th><th scope="col">目前能怎麼用</th></tr></thead><tbody>
 <tr><td><span class="cell-label" aria-hidden="true">選擇</span>Logan Motorway</td><td><span class="cell-label" aria-hidden="true">目前能怎麼用</span>西側銜接 Ipswich Motorway，往東可接 M1。比較路線時要把通行費算進去</td></tr>
 <tr><td><span class="cell-label" aria-hidden="true">選擇</span>Park Ridge Connector</td><td><span class="cell-label" aria-hidden="true">目前能怎麼用</span>規劃希望分擔 Mount Lindesay Highway 與 Wembley Road 的車流，仍屬預留走廊</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">選擇</span>西側的 Western Ipswich Bypass</td><td><span class="cell-label" aria-hidden="true">目前能怎麼用</span>預留連接 Warrego 與 Cunningham 兩條公路的路廊，尚未列入現行施工計畫</td></tr>
-</tbody></table></details>
-<p>想先算每月多花多少錢，可以直接看<a href="#c8">第 8 章的收費試算</a>。</p>
+<tr><td><span class="cell-label" aria-hidden="true">選擇</span>西側的 Western Ipswich Bypass</td><td><span class="cell-label" aria-hidden="true">目前能怎麼用</span>預留連接 Warrego 與 Cunningham 兩條公路的路廊，尚未列入現行施工計畫</td></tr></tbody></table>
+<h3>如果要比較，從家門口開始計時</h3>
+<p>不妨把行程拆成三段。先記從住處到入口，再記高速公路上花多久，最後是下交流道到目的地。若要和免費路線比較，兩次都從同一個地方出發，挑相同的平日和時段，直到抵達同一個終點才停表。</p>
+<h3>同樣增加 8.8%，哪一年變化最大？</h3>
+<p>比較兩條路，也得看你從哪一年開始算。2022 到 2025 年，Gateway 北段和 Ipswich Motorway 兩個測站的日均車流都增加約 8.8%。只看頭尾兩年，會以為變化差不多。</p>
+<p>回到 Springfield。走 Logan Motorway 能省幾分鐘，得看你從哪裡上、在哪裡下。知道出入口後，倒是有一筆帳現在就能算。</p>
+<details class="chapter-notes"><summary>補充說明與來源</summary>
 <details><summary>為什麼沒有列出省下的分鐘數？</summary>
 <p>市府 2026 年 10 月的車程資料涵蓋 Inner City Bypass 西向的早、晚尖峰。路段不同，兩個時段也都缺少可比的離峰基準，無法用來估算這趟跨區行程能省幾分鐘。第 8 章列出各收費點的單次費率與每月試算。</p>
-<p>已確認路網，跨區省時待查｜<a href="data/brisbane-roads/network.md">路網</a>、<a href="data/brisbane-roads/traffic.md">車程</a>｜C-009、C-010、C-015、C-021、C-024、C-026、C-054、C-055</p></details>
-<h3>跨區車流增加，能推算上班要多花幾分鐘嗎？</h3>
-<p>從 2022 到 2025 年，Ipswich Motorway 靠 Railway Terrace 的測站，平均每天多了 10,323 輛車經過。Gateway 北段的測站也多了 9,161 輛。兩站的車流都逐年增加。</p>
-<table class="report-table"><thead><tr><th scope="col">路段（雙向日均車流，輛次）</th><th scope="col">2022</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">三年增幅</th></tr></thead><tbody>
+<p>已確認路網，跨區省時待查｜<a href="data/brisbane-roads/network.md">路網</a>、<a href="data/brisbane-roads/traffic.md">車程</a>｜C-009、C-010、C-015、C-021、C-024、C-026、C-054、C-055</p>
+</details>
+<details><summary>看逐年測站數字與收費道路紀錄</summary>
+<p>Gateway 北段在 2022 到 2023 年增幅最大，Ipswich Motorway 則在隔年。這兩個測站分別在另外兩條幹道上，無法用來估算 Springfield 到 Logan 的車程。</p>
+<table class="report-table" data-table="c7-2"><thead><tr><th scope="col">路段（雙向日均車流，輛次）</th><th scope="col">2022</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">三年增幅</th></tr></thead><tbody>
 <tr><td><span class="cell-label" aria-hidden="true">路段（雙向日均車流，輛次）</span>Ipswich Motorway，Railway Terrace 對面</td><td><span class="cell-label" aria-hidden="true">2022</span>117,415</td><td><span class="cell-label" aria-hidden="true">2023</span>120,642</td><td><span class="cell-label" aria-hidden="true">2024</span>126,185</td><td><span class="cell-label" aria-hidden="true">2025</span>127,738</td><td><span class="cell-label" aria-hidden="true">三年增幅</span>8.8%</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">路段（雙向日均車流，輛次）</span>Gateway Motorway 北段</td><td><span class="cell-label" aria-hidden="true">2022</span>104,194</td><td><span class="cell-label" aria-hidden="true">2023</span>110,872</td><td><span class="cell-label" aria-hidden="true">2024</span>112,362</td><td><span class="cell-label" aria-hidden="true">2025</span>113,355</td><td><span class="cell-label" aria-hidden="true">三年增幅</span>8.8%</td></tr>
-</tbody></table>
+<tr><td><span class="cell-label" aria-hidden="true">路段（雙向日均車流，輛次）</span>Gateway Motorway 北段</td><td><span class="cell-label" aria-hidden="true">2022</span>104,194</td><td><span class="cell-label" aria-hidden="true">2023</span>110,872</td><td><span class="cell-label" aria-hidden="true">2024</span>112,362</td><td><span class="cell-label" aria-hidden="true">2025</span>113,355</td><td><span class="cell-label" aria-hidden="true">三年增幅</span>8.8%</td></tr></tbody></table>
 <p>如果你常走 Logan Motorway，也可以看營運商公布的收費道路日均車流。兩條路都有成長，Logan 的增幅較大。</p>
-<table class="report-table"><thead><tr><th scope="col">收費道路</th><th scope="col">2024 財年</th><th scope="col">2025 財年</th><th scope="col">年增幅</th></tr></thead><tbody>
+<div id="plot-cross"></div>
+<table class="report-table" data-table="network"><thead><tr><th scope="col">收費道路</th><th scope="col">2024 財年</th><th scope="col">2025 財年</th><th scope="col">年增幅</th></tr></thead><tbody>
 <tr><td><span class="cell-label" aria-hidden="true">收費道路</span>Logan Motorway</td><td><span class="cell-label" aria-hidden="true">2024 財年</span>約 20.5 萬次／日</td><td><span class="cell-label" aria-hidden="true">2025 財年</span>約 20.9 萬次／日</td><td><span class="cell-label" aria-hidden="true">年增幅</span>1.8%</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">收費道路</span>Gateway Motorway</td><td><span class="cell-label" aria-hidden="true">2024 財年</span>約 12.8 萬次／日</td><td><span class="cell-label" aria-hidden="true">2025 財年</span>約 12.8 萬次／日</td><td><span class="cell-label" aria-hidden="true">年增幅</span>0.5%</td></tr>
-</tbody></table>
+<tr><td><span class="cell-label" aria-hidden="true">收費道路</span>Gateway Motorway</td><td><span class="cell-label" aria-hidden="true">2024 財年</span>約 12.8 萬次／日</td><td><span class="cell-label" aria-hidden="true">2025 財年</span>約 12.8 萬次／日</td><td><span class="cell-label" aria-hidden="true">年增幅</span>0.5%</td></tr></tbody></table>
 <p>兩張表的 Gateway 數字為什麼不同？第一張只計算經過北段一個地點的車流，第二張按營運商的收費道路範圍統計。要判斷自己上班會不會更塞，還得看同一路段、同一尖峰時段的車程。</p>
-<details><summary>測站在哪裡？為什麼兩年都是 12.8 萬還有成長？</summary>
 <p>昆州交通廳測站 140035 和 136411 採曆年雙向年平均每日交通量，只列實際調查年度與車流統計年度相同的紀錄。Logan Motorway 在本次取樣中未找到同名測站。營運商採截至 6 月的財年，日均數四捨五入到千次，增幅沿用原表。</p>
-<p>已確認歷年車流｜<a href="data/brisbane-roads/traffic.md">測站資料</a>、<a href="https://www.transurban.com/content/dam/investor-centre/03/250820-TQ-SIX-FY25-investor-presentation.pdf#page=45">營運商簡報第 45 頁</a>｜C-121、C-122、C-123</p></details>
-</section><section class="report-panel" id="c8"><div class="chapter-heading"><h2>8　改走新路，要付多少通行費？</h2><a class="chapter-link" href="#toc">回目錄</a></div>
-<h3>六項工程的通車進度與收費</h3>
-<p>資料截至 2026 年 12 月 14 日。先找自己常走的方向，再看開放時間與收費。</p>
-<table class="report-table"><thead><tr><th scope="col">工程</th><th scope="col">何時能走？</th><th scope="col">這一段要付費嗎？</th><th scope="col">哪些人可能受益？</th></tr></thead><tbody>
+<p>已確認歷年車流｜<a href="data/brisbane-roads/traffic.md">測站資料</a>、<a href="https://www.transurban.com/content/dam/investor-centre/03/250820-TQ-SIX-FY25-investor-presentation.pdf#page=45">營運商簡報第 45 頁</a>｜C-121、C-122、C-123</p>
+</details>
+<details><summary>地圖來源</summary><p>Logan Motorway · C-015</p></details>
+</details>
+</section><section class="report-panel" id="c8"><div class="chapter-heading"><h2>8　每天來回，通行費一個月差多少？</h2><a class="chapter-link" href="#toc">回目錄</a></div>
+<p>假設每月通勤 20 天，去回都經過 Loganlea 收費點。一輛小客車每次 2.28 澳元，40 次就是 91.20 澳元。若走另一個入口，先查行程會經過哪幾個收費點。</p>
+<h3>換到 Gateway 橋，每月怎麼算？</h3>
+<table class="report-table" data-table=""><thead><tr><th scope="col">收費點</th><th scope="col">小客車單次（澳元）</th><th scope="col">每月通過 40 次（澳元）</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">收費點</span>Murarrie（Gateway 橋）</td><td><span class="cell-label" aria-hidden="true">小客車單次（澳元）</span>6.02</td><td><span class="cell-label" aria-hidden="true">每月通過 40 次（澳元）</span>240.80</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">收費點</span>Loganlea</td><td><span class="cell-label" aria-hidden="true">小客車單次（澳元）</span>2.28</td><td><span class="cell-label" aria-hidden="true">每月通過 40 次（澳元）</span>91.20</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">收費點</span>Heathwood／Paradise Road</td><td><span class="cell-label" aria-hidden="true">小客車單次（澳元）</span>3.76</td><td><span class="cell-label" aria-hidden="true">每月通過 40 次（澳元）</span>150.40</td></tr></tbody></table>
+<p>假設每月通勤 20 天，去程和回程各經過一次 Murarrie，光是這一站就要 240.80 澳元。走 Logan Motorway 的人要先確認上下交流道，表中各列分開試算，不能一律相加。</p>
+<h3>避開一座收費橋，全程就免費嗎？</h3>
+<table class="report-table" data-table=""><thead><tr><th scope="col">想比較的行程</th><th scope="col">已核對的收費路線</th><th scope="col">避開收費時要再查什麼？</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">想比較的行程</span>從 Wynnum Road 一帶北上去機場</td><td><span class="cell-label" aria-hidden="true">已核對的收費路線</span>從 Wynnum Road 進入 Gateway Motorway，過橋後可從 Moreton Drive 下高速公路</td><td><span class="cell-label" aria-hidden="true">避開收費時要再查什麼？</span>Captain Cook Bridge 或 William Jolly Bridge 過橋本身免通行費，但都要往市區繞。還要檢查接往機場的路段有沒有進入收費隧道。</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">想比較的行程</span>從 Springfield 方向往 Loganlea</td><td><span class="cell-label" aria-hidden="true">已核對的收費路線</span>可從 Centenary Motorway 接 Logan Motorway 東行，在 Loganlea Road 下高速公路</td><td><span class="cell-label" aria-hidden="true">避開收費時要再查什麼？</span>要按同一出發地和目的地核對地方道路。現有出入口表不足以確認全程免費的走法。</td></tr></tbody></table>
+<p>以去機場為例，若為了省下過橋費改走市區，後段卻開進 AirportlinkM7，仍會產生通行費。比較時要看全程經過哪些收費點。</p>
+<p>平日過橋，知道入口、出口和費率，大致就能抓出這筆支出。到了比賽那一天，還多一個問題。車子能開到場館門口嗎？</p>
+<details class="chapter-notes"><summary>補充說明與來源</summary>
+<details><summary>費率適用哪些車？</summary>
+<p>採用 Linkt 於 2026 年 6 月 17 日公告、7 月 1 日生效的布里斯本第二類小客車含稅費率。每月金額為單次費率乘以 40，未計其他費用、油費或折扣。</p>
+<p>已確認費率，月費為情境試算｜<a href="https://www.linkt.com.au/using-toll-roads/news/toll-and-fee-changes-1-july-2026/brisbane">Linkt 費率公告</a>｜C-108</p>
+</details>
+<details><summary>這兩座橋適合所有去機場的人嗎？</summary>
+<p>布里斯本市府 2026 年 6 月的 Story Bridge 報告列出多處過河通道。對照州交通廳收費道路名錄，表列兩座市區橋梁不收通行費。市府研究的是封橋分流，沒有比較本例的機場車程。這裡只列候選過河點，尚未驗證同起訖的全程替代線或尖峰時間。</p>
+<p>已確認出入口與收費道路，繞行效果待查｜<a href="data/brisbane-roads/network.md">過河通道</a>、<a href="https://www.tmr.qld.gov.au/business-industry/Transport-sectors/Toll-roads">州交通廳名錄</a>、<a href="https://www.linkt.com.au/using-toll-roads/about-brisbane-toll-roads/gateway-motorway.html/brisbane">Gateway 出入口</a>、<a href="https://www.linkt.com.au/using-toll-roads/about-brisbane-toll-roads/logan-motorway/brisbane">Logan 出入口</a>｜C-014、C-015、C-113、C-114、C-115</p>
+</details>
+<details><summary>查六項工程的開放方向與收費</summary>
+<p><a href="#map-east">Gateway 周邊</a> · <a href="#map-logan">Logan 收費路段</a> · <a href="#map-centenary">Centenary 過橋方向</a></p>
+<table class="report-table" data-table="c8-1"><thead><tr><th scope="col">工程</th><th scope="col">何時能走？</th><th scope="col">這一段要付費嗎？</th><th scope="col">哪些人可能受益？</th></tr></thead><tbody>
 <tr><td><span class="cell-label" aria-hidden="true">工程</span>西區・Centenary Bridge</td><td><span class="cell-label" aria-hidden="true">何時能走？</span><strong>北向已於 2025 年底開放</strong>。南向舊橋整修中，三車道開放日待確認</td><td><span class="cell-label" aria-hidden="true">這一段要付費嗎？</span>過橋免通行費</td><td><span class="cell-label" aria-hidden="true">哪些人可能受益？</span>從 Jindalee 往 Kenmore 的北向通勤族</td></tr>
 <tr><td><span class="cell-label" aria-hidden="true">工程</span>北區・Bruce Highway，Dohles Rocks Road 一帶</td><td><span class="cell-label" aria-hidden="true">何時能走？</span>中央分隔帶拓寬已完成。新增北上入口、南下出口的開放日待確認</td><td><span class="cell-label" aria-hidden="true">這一段要付費嗎？</span>Bruce Highway 現行免通行費。續走 Gateway 須另看收費點</td><td><span class="cell-label" aria-hidden="true">哪些人可能受益？</span>住在交流道附近，常往北出門、從北邊回家的居民</td></tr>
 <tr><td><span class="cell-label" aria-hidden="true">工程</span>東區・Lindum 平交道改善</td><td><span class="cell-label" aria-hidden="true">何時能走？</span>預計 <strong>2027 年中動工</strong>，開放日待確認</td><td><span class="cell-label" aria-hidden="true">這一段要付費嗎？</span>現有路口免通行費</td><td><span class="cell-label" aria-hidden="true">哪些人可能受益？</span>每天在 Wynnum West 穿越鐵路的居民</td></tr>
 <tr><td><span class="cell-label" aria-hidden="true">工程</span>南區・M9 第二期，Pimpama 至 Coomera</td><td><span class="cell-label" aria-hidden="true">何時能走？</span>規劃設計中，施工經費仍待協商，通車日未定</td><td><span class="cell-label" aria-hidden="true">這一段要付費嗎？</span><strong>待確認</strong></td><td><span class="cell-label" aria-hidden="true">哪些人可能受益？</span>常在兩地往返、目前走 M1 的居民</td></tr>
 <tr><td><span class="cell-label" aria-hidden="true">工程</span>北區・Moreton Motorway</td><td><span class="cell-label" aria-hidden="true">何時能走？</span>Elimbah 至 Narangba 已保留走廊，往南至 Bald Hills 仍在規劃，通車日未定</td><td><span class="cell-label" aria-hidden="true">這一段要付費嗎？</span><strong>待確認</strong></td><td><span class="cell-label" aria-hidden="true">哪些人可能受益？</span>Waraba、Caboolture 西側往南通勤的居民</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">工程</span>北區・Gympie Road，Herston 至 Carseldine</td><td><span class="cell-label" aria-hidden="true">何時能走？</span>走廊改善仍在早期規劃，尚無新路開放日期</td><td><span class="cell-label" aria-hidden="true">這一段要付費嗎？</span><strong>新方案待確認</strong>。舊隧道構想曾提出收費</td><td><span class="cell-label" aria-hidden="true">哪些人可能受益？</span>沿線開車或搭公車往返北區的居民</td></tr>
-</tbody></table>
+<tr><td><span class="cell-label" aria-hidden="true">工程</span>北區・Gympie Road，Herston 至 Carseldine</td><td><span class="cell-label" aria-hidden="true">何時能走？</span>走廊改善仍在早期規劃，尚無新路開放日期</td><td><span class="cell-label" aria-hidden="true">這一段要付費嗎？</span><strong>新方案待確認</strong>。舊隧道構想曾提出收費</td><td><span class="cell-label" aria-hidden="true">哪些人可能受益？</span>沿線開車或搭公車往返北區的居民</td></tr></tbody></table>
 <p>表中只列工程所在路段。即使過橋免費，途中接上其他收費道路仍可能付費。西區曾預估整體工程在 2027 年完工，東區則預計同年開始主體施工，兩者都不能當作開放行車日期。</p>
-<details><summary>怎麼判斷是否收費、哪些人可能受益？</summary>
 <p>現有道路對照昆州交通廳收費名錄。新方案標為「待確認」，表示已核對的工程頁未列收費決定。可能受益者依行車方向和沿線地點推估，尚無同一起訖的實測省時資料。</p>
-<p>工程進度與現行收費｜<a href="data/brisbane-roads/delivery.md">分段紀錄</a>、<a href="data/brisbane-roads/games.md">東區時程</a>、<a href="https://www.tmr.qld.gov.au/business-industry/Transport-sectors/Toll-roads">州交通廳收費名錄</a>｜C-047、C-070、C-072、C-073、C-074、C-098、C-100、C-110、C-111、C-112、C-113、C-126</p></details>
-<h3>Gympie Road 以前提過收費，現在怎麼看？</h3>
+<p>工程進度與現行收費｜<a href="data/brisbane-roads/delivery.md">分段紀錄</a>、<a href="data/brisbane-roads/games.md">東區時程</a>、<a href="https://www.tmr.qld.gov.au/business-industry/Transport-sectors/Toll-roads">州交通廳收費名錄</a>｜C-047、C-070、C-072、C-073、C-074、C-098、C-100、C-110、C-111、C-112、C-113、C-126</p>
+</details>
+<details><summary>Gympie Road 曾經提過收費，現在怎麼看？</summary>
 <p>2023 年，州政府提出研究 Kedron 至 Carseldine 的隧道，當時表示興建隧道需要收費。2026 年的規劃範圍向南延伸到 Herston，還在研究多種改善方式。舊隧道的收費構想不能用來判斷未來走地面道路要不要付費。</p>
-<details><summary>「待確認」怎麼判斷？</summary>
 <p>逐案核對州交通廳的 <a href="https://www.tmr.qld.gov.au/projects/coomera-connector-stage-2-shipper-drive-to-yawalpah-road">M9 第二期</a>、<a href="https://www.tmr.qld.gov.au/projects/north-brisbane-bruce-highway-western-alternative-planning">Moreton Motorway</a> 和 <a href="https://www.tmr.qld.gov.au/projects/gympie-road-planning-program">Gympie Road</a> 工程頁，更新月份依序為 2026 年 9 月、3 月、12 月。頁面未列收費決定，不能據此列為免費，也不能推定其他文件沒有相關決定。</p>
-<p>已確認文件範圍，最終收費待查｜<a href="https://statements.qld.gov.au/statements/97905">2023 年隧道公告</a>｜C-047、C-072、C-098、C-109、C-110、C-111、C-112</p></details>
-<h3>不走 Gateway 橋，還能從哪裡過河？</h3>
-<table class="report-table"><thead><tr><th scope="col">想比較的行程</th><th scope="col">已核對的收費路線</th><th scope="col">避開收費時要再查什麼？</th></tr></thead><tbody>
-<tr><td><span class="cell-label" aria-hidden="true">想比較的行程</span>從 Wynnum Road 一帶北上去機場</td><td><span class="cell-label" aria-hidden="true">已核對的收費路線</span>從 Wynnum Road 進入 Gateway Motorway，過橋後可從 Moreton Drive 下高速公路</td><td><span class="cell-label" aria-hidden="true">避開收費時要再查什麼？</span>Captain Cook Bridge 或 William Jolly Bridge 過橋本身免通行費，但都要往市區繞。還要檢查接往機場的路段有沒有進入收費隧道。</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">想比較的行程</span>從 Springfield 方向往 Loganlea</td><td><span class="cell-label" aria-hidden="true">已核對的收費路線</span>可從 Centenary Motorway 接 Logan Motorway 東行，在 Loganlea Road 下高速公路</td><td><span class="cell-label" aria-hidden="true">避開收費時要再查什麼？</span>要按同一出發地和目的地核對地方道路。現有出入口表不足以確認全程免費的走法。</td></tr>
-</tbody></table>
-<p>以去機場為例，若為了省下過橋費改走市區，後段卻開進 AirportlinkM7，仍會產生通行費。比較時要看全程經過哪些收費點。</p>
-<details><summary>這兩座橋適合所有去機場的人嗎？</summary>
-<p>布里斯本市府 2026 年 6 月的 Story Bridge 報告列出多處過河通道。對照州交通廳收費道路名錄，表列兩座市區橋梁不收通行費。市府研究的是封橋分流，沒有比較本例的機場車程。這裡只列候選過河點，尚未驗證同起訖的全程替代線或尖峰時間。</p>
-<p>已確認出入口與收費道路，繞行效果待查｜<a href="data/brisbane-roads/network.md">過河通道</a>、<a href="https://www.tmr.qld.gov.au/business-industry/Transport-sectors/Toll-roads">州交通廳名錄</a>、<a href="https://www.linkt.com.au/using-toll-roads/about-brisbane-toll-roads/gateway-motorway.html/brisbane">Gateway 出入口</a>、<a href="https://www.linkt.com.au/using-toll-roads/about-brisbane-toll-roads/logan-motorway/brisbane">Logan 出入口</a>｜C-014、C-015、C-113、C-114、C-115</p></details>
-<h3>每天往返一次，過 Gateway 橋一個月要多少錢？</h3>
-<table class="report-table"><thead><tr><th scope="col">收費點</th><th scope="col">小客車單次（澳元）</th><th scope="col">每月通過 40 次（澳元）</th></tr></thead><tbody>
-<tr><td><span class="cell-label" aria-hidden="true">收費點</span>Murarrie（Gateway 橋）</td><td><span class="cell-label" aria-hidden="true">小客車單次（澳元）</span>6.02</td><td><span class="cell-label" aria-hidden="true">每月通過 40 次（澳元）</span>240.80</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">收費點</span>Loganlea</td><td><span class="cell-label" aria-hidden="true">小客車單次（澳元）</span>2.28</td><td><span class="cell-label" aria-hidden="true">每月通過 40 次（澳元）</span>91.20</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">收費點</span>Heathwood／Paradise Road</td><td><span class="cell-label" aria-hidden="true">小客車單次（澳元）</span>3.76</td><td><span class="cell-label" aria-hidden="true">每月通過 40 次（澳元）</span>150.40</td></tr>
-</tbody></table>
-<p>假設每月通勤 20 天，去程和回程各經過一次 Murarrie，光是這一站就要 240.80 澳元。走 Logan Motorway 的人要先確認上下交流道，表中各列分開試算，不能一律相加。</p>
-<details><summary>費率適用哪些車？</summary>
-<p>採用 Linkt 於 2026 年 6 月 17 日公告、7 月 1 日生效的布里斯本第二類小客車含稅費率。每月金額為單次費率乘以 40，未計其他費用、油費或折扣。</p>
-<p>已確認費率，月費為情境試算｜<a href="https://www.linkt.com.au/using-toll-roads/news/toll-and-fee-changes-1-july-2026/brisbane">Linkt 費率公告</a>｜C-108</p></details>
-</section><section class="report-panel" id="c9"><div class="chapter-heading"><h2>9　奧運散場後，哪一趟路值得再走一次？</h2><a class="chapter-link" href="#toc">回目錄</a></div>
-<p>M9 第二期列入奧運相關法規，Gympie Road 的規劃也明列支援賽事。至於 Pine River 新橋，州府談的是能否趕在 2032 年前完工。這三案都沒有可核實的賽前通車日期，光憑這些文件也無法指定哪條路通往哪座場館的觀眾入口。對每天開車的人來說，等新路開放後，最值得記錄的是平常那趟路花了多久。</p>
-<h3>奧運場館附近，平常有多少車？</h3><p>去 Chandler 看比賽，附近 Old Cleveland Road 的測站平均每天有 55,535 輛次經過。往東看 Birkdale，激流中心附近的測站約有 15,748 輛次。這些數字包含週末，能幫你認識周邊道路平常的使用量，無法預測散場時要排多久。</p><table class="report-table"><thead><tr><th scope="col">場館區</th><th scope="col">最近的樣本測站</th><th scope="col">直線約距</th><th scope="col">2025 年雙向日均輛次</th></tr></thead><tbody><tr><td><span class="cell-label" aria-hidden="true">場館區</span>Victoria Park・布里斯本體育場、國家水上中心</td><td><span class="cell-label" aria-hidden="true">最近的樣本測站</span>Pacific Motorway（136070）</td><td><span class="cell-label" aria-hidden="true">直線約距</span>1.7 公里</td><td><span class="cell-label" aria-hidden="true">2025 年雙向日均輛次</span>104,698</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Chandler / Belmont・Chandler 運動園區、Belmont 射擊中心</td><td><span class="cell-label" aria-hidden="true">最近的樣本測站</span>Old Cleveland Rd（135769）</td><td><span class="cell-label" aria-hidden="true">直線約距</span>1.6 公里</td><td><span class="cell-label" aria-hidden="true">2025 年雙向日均輛次</span>55,535</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Birkdale・Redland 激流中心</td><td><span class="cell-label" aria-hidden="true">最近的樣本測站</span>Birkdale Rd（131679）</td><td><span class="cell-label" aria-hidden="true">直線約距</span>1.0 公里</td><td><span class="cell-label" aria-hidden="true">2025 年雙向日均輛次</span>15,748</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Tennyson・昆士蘭網球中心</td><td><span class="cell-label" aria-hidden="true">最近的樣本測站</span>Ipswich Motorway（140043）</td><td><span class="cell-label" aria-hidden="true">直線約距</span>3.7 公里</td><td><span class="cell-label" aria-hidden="true">2025 年雙向日均輛次</span>54,280</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Logan Central・Logan 室內運動中心</td><td><span class="cell-label" aria-hidden="true">最近的樣本測站</span>Springwood Connection Rd（136224）</td><td><span class="cell-label" aria-hidden="true">直線約距</span>0.4 公里</td><td><span class="cell-label" aria-hidden="true">2025 年雙向日均輛次</span>23,115</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Petrie・Moreton Bay 室內運動中心</td><td><span class="cell-label" aria-hidden="true">最近的樣本測站</span>Redcliffe Rd（135987）</td><td><span class="cell-label" aria-hidden="true">直線約距</span>0.2 公里</td><td><span class="cell-label" aria-hidden="true">2025 年雙向日均輛次</span>32,198</td></tr>
-</tbody></table><p>以 Tennyson 的昆士蘭網球中心為例，最近的樣本測站仍在約 3.7 公里外的 Ipswich Motorway。不能把高速公路車流當成場館門口的車流。同樣地，Gympie Road 規劃延伸到主場館所在的 Herston，官方明列支援賽事，但尚不能據此判定觀眾能沿這條路直接開到場館停車。</p><details><summary>場館和測站怎麼配對？</summary><p>沿用大眾運輸篇第 5 章的場館區示意點，選取五個研究行政區內的六組，未納入黃金海岸一組和陽光海岸兩組。每組從 289 個測站按直線距離取最近一站。更換入口或增加測站可能改變結果。</p><p><a href="../roads-map.html#venues">場館地圖</a> · <a href="https://giica.au/venues">GIICA 場館名錄</a> · <a href="data/brisbane-roads/games.md">配對紀錄</a>｜C-098、C-127、C-128、C-129、C-130、C-131、C-132、C-133</p></details>
-<h3 id="access">開車看比賽，車要停在哪裡？</h3><p>先看球場當天開不開放停車。以 Tennyson 的昆士蘭網球中心為例，平常去打球可以免費停車，遇到大型活動，場內停車場就不開放。若要改搭接駁車，查路線時要把目的地設在轉乘點。</p><p>下表依場館日常指引和 GIICA 於 2025 年 3 月提出的交通評估整理。接駁點是當時的規劃構想，2032 年的班次、觀眾車位與停車費仍待確認。</p><table class="report-table"><thead><tr><th scope="col">場館區</th><th scope="col">出發前先查哪裡？</th><th scope="col">2025 年評估的賽時交通構想</th></tr></thead><tbody><tr><td><span class="cell-label" aria-hidden="true">場館區</span>Victoria Park</td><td><span class="cell-label" aria-hidden="true">出發前先查哪裡？</span>從 Exhibition 站步行到主場館</td><td><span class="cell-label" aria-hidden="true">2025 年評估的賽時交通構想</span>評估提出新步道銜接車站和 Brisbane Metro。觀眾停車待確認。</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Chandler／Belmont</td><td><span class="cell-label" aria-hidden="true">出發前先查哪裡？</span>Chandler 園區可從 Tilley Road 或 Old Cleveland Road 進入，設有停車位。</td><td><span class="cell-label" aria-hidden="true">2025 年評估的賽時交通構想</span>評估指出 Tilley Road 車流與 Old Cleveland Road 接駁車需要協調。Belmont 平日正門是 Old Cleveland Road 上的 Memorial Gate，賽時入口待確認。</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Birkdale</td><td><span class="cell-label" aria-hidden="true">出發前先查哪裡？</span>先看 Birkdale 火車站和 Carindale 轉運站</td><td><span class="cell-label" aria-hidden="true">2025 年評估的賽時交通構想</span>評估提出在 Birkdale 站停車轉乘，並利用 Carindale 轉運。車位與班次待確認。</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Tennyson</td><td><span class="cell-label" aria-hidden="true">出發前先查哪裡？</span>網球中心一年中大部分時間都可從 King Arthur Terrace 進場免費停車，大型活動期間停車場不開放。</td><td><span class="cell-label" aria-hidden="true">2025 年評估的賽時交通構想</span>評估提出從 Corinda 站和 Rocklea 停車轉乘點接駁，並改善 Yeerongpilly 站到球場的通行能力。</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Logan Central</td><td><span class="cell-label" aria-hidden="true">出發前先查哪裡？</span>從 Woodridge 站前往室內運動中心</td><td><span class="cell-label" aria-hidden="true">2025 年評估的賽時交通構想</span>評估提出增加車站可容納的旅客人數，並從 Browns Plains、Daisy Hill 停車轉乘，另以 Darra 站為轉運點。</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Petrie</td><td><span class="cell-label" aria-hidden="true">出發前先查哪裡？</span>從 Petrie 站前往室內運動中心</td><td><span class="cell-label" aria-hidden="true">2025 年評估的賽時交通構想</span>評估提出安排接駁車，方便旅客在車站停車後轉乘。場館旁能否停車仍待確認。</td></tr>
-</tbody></table><p>Chandler 和 Petrie 的車位數，能告訴我們什麼？2024 年評估記載，Chandler 園區當時有三座停車場，共 1,100 格。Petrie 室內運動中心則預計設置超過 300 格（GIICA 場館頁未標日期）。兩份資料都沒有說明賽時會開放幾格給觀眾。</p><p>施工也會改變平日的選擇。Logan 市府公告，靠近 Jacaranda Avenue 與 Democracy Way 新館用地的 PCYC 門前小停車場，自 2026 年 1 月 30 日起停止對外開放。Victoria Park 的 2026 年 11 月公告則列出 Bowen Bridge Road 與 Gregory Terrace 附近的人行道小型工程。</p><p>Birkdale 的進度要看工程表上的階段。Redland 市府在 2025–26 年度把園區北側道路和東側停車場列為設計項目。開車前往的觀眾還得等開放日期和收費公告。</p><p>從 Chandler 轉車去 Belmont，要在哪裡換車？2024 年園區評估提出在 Chandler 園內設臨時轉乘站。按這份方案，Tilley Road 部分路段會在賽時封閉，供臨時轉運站使用。賽後會留下的是 Old Cleveland Road 與 Ring Road 交會處的永久轉運站。</p><p>Logan 的規劃則能看出平日怎麼到球場。2024 年 9 月的商業論證估計，從 Woodridge 站步行到新館約 750 公尺。車輛規劃從 Jacaranda Avenue 進出，南側新停車場加上 Democracy Way 既有車位，合計規劃 252 格供社區使用。</p><p>截至 2026 年 12 月 14 日，本文查閱的六區資料仍無法確認賽時接駁班次、票價或觀眾停車費。</p><p>通行費和停車費分開算。假設開小客車去 Chandler，去程和回程各經過一次 Gateway 橋的 Murarrie 收費點，按 2026 年 7 月費率合計 12.04 澳元。若行程沒經過該站，就不用付這筆錢。這個例子未計其他收費點、停車或接駁費。</p><p>賽後可以先看兩段路。到 Tennyson 打球的人，從 Yeerongpilly 站走到球場是否更方便？住在 Chandler 附近的人，活動散場時經過 Tilley Road 路口要等多久？前者可量步行時間，後者可比較有活動和沒活動的同時段車程。</p><details><summary>停車與接駁資料來源</summary><p><a href="https://giica.au/uploads/documents/100%20Day%20Review%20Report%20-%208%20March%202025%20APPROVED.pdf">GIICA 百日評估</a> · <a href="https://sleemansports.com.au/plan-your-visit/getting-here">Chandler 交通指引</a> · <a href="https://www.queenslandtenniscentre.com.au/about/faqs/">網球中心常見問題</a> · <a href="https://qldrifle.com/war-memorial/">Belmont 正門</a> · <a href="https://q2032-public-assets.s3.ap-southeast-2.amazonaws.com/documents/chandler-sports-precinct-pvr-summary_16052024.pdf#page=4">Chandler 2024 評估</a> · <a href="https://giica.au/venues/moreton-bay-indoor-sports-centre">Petrie 場館計畫</a> · <a href="https://www.logan.qld.gov.au/community/community-services-and-support/sport-and-recreation/planning/logan-indoor-sports-centre">Logan 市府施工問答</a> · <a href="https://www.redland.qld.gov.au/files/assets/public/v/2/about-council/documents/strategy-planning-and-policy/council-plans-and-financial-information/annual-capital-works-program/documents/2025_2026_annual_capital_works_program.pdf#page=15">Redland 年度工程表</a> · <a href="https://giica.au/uploads/documents/20261015_VP_Construction%20Notice_November%202026.pdf#page=2">Victoria Park 施工公告</a> · <a href="https://q2032-public-assets.s3.ap-southeast-2.amazonaws.com/documents/chandler-sports-precinct-pvr-summary_16052024.pdf#page=7">Chandler 轉運方案 §2.6</a> · <a href="https://web.archive.org/web/20250430041023id_/https://cdn.giica.au/documents/Logan%20Indoor%20Sports%20Centre%20Public%20Facing%20DBC%20Summary-1.pdf#page=8">Logan 商業論證 §§2.5–2.6</a>｜C-108、C-134、C-135、C-136、C-137、C-138、C-139、C-140、C-141、C-142 至 C-151</p></details>
-<h3>我常走的舊路，哪些車可能改走新路？</h3>
-<table class="report-table"><thead><tr><th scope="col">你現在走的路</th><th scope="col">哪些車可能改道？</th><th scope="col">對通勤有什麼意義？</th></tr></thead><tbody>
-<tr><td><span class="cell-label" aria-hidden="true">你現在走的路</span>Gympie Road</td><td><span class="cell-label" aria-hidden="true">哪些車可能改道？</span>2024 年的收費隧道模型估計，到 2046 年每天約 17,300 趟轉走隧道</td><td><span class="cell-label" aria-hidden="true">對通勤有什麼意義？</span>地面道路可能騰出空間，但也可能有其他車補進來</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">你現在走的路</span>Gateway Motorway</td><td><span class="cell-label" aria-hidden="true">哪些車可能改道？</span>同一模型估計，每天約 11,800 趟轉走北區隧道</td><td><span class="cell-label" aria-hidden="true">對通勤有什麼意義？</span>要看你走的路段和時段，無法直接從第 7 章北段測站扣除</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">你現在走的路</span>M1</td><td><span class="cell-label" aria-hidden="true">哪些車可能改道？</span>M9 第一期南段公告預估，每天最多分走 6 萬趟當地行程</td><td><span class="cell-label" aria-hidden="true">對通勤有什麼意義？</span>即使繼續走 M1，部分過河路段也可能更順。第 4 章另列全線建成的速度預測</td></tr>
-</tbody></table>
-<p><strong>有車改道，舊路的車流仍可能比今天多。</strong> 假設某路段今天每天有 10 萬趟車，十年後不蓋新路會有 13 萬趟，蓋了則有 11 萬趟。新路讓舊路每天少承擔 2 萬趟，但和今天相比，開過這裡的車仍多了 1 萬趟。這只是算例，表中三條路都還缺同一路段可直接比較的兩組車流。</p>
-<p>西區的新橋預測談的是過河需求，東區的港口研究談的是貨櫃運輸需求。兩者都無法直接回答附近哪條舊路會少多少車。</p>
-<h3>下次回來看，先問每天走這條路的人</h3>
-<table class="report-table"><thead><tr><th scope="col">走廊</th><th scope="col">目前能確認的進展</th><th scope="col">賽後值得追蹤的一趟路</th></tr></thead><tbody>
+<p>已確認文件範圍，最終收費待查｜<a href="https://statements.qld.gov.au/statements/97905">2023 年隧道公告</a>｜C-047、C-072、C-098、C-109、C-110、C-111、C-112</p>
+</details>
+</details>
+</section><section class="report-panel" id="c9"><div class="chapter-heading"><h2>9　奧運散場後，回到每天那趟路</h2><a class="chapter-link" href="#toc">回目錄</a></div>
+<h3>2032 年前，哪些路能走？</h3>
+<p>現在就能確認的，是前面走過的 Centenary 北向新橋，以及既有的 M1 和 Logan Motorway。至於三項常被放在一起談的工程，文件給的是三種不同的訊息。</p>
+<table class="report-table" data-table=""><thead><tr><th scope="col">工程</th><th scope="col">文件說到哪裡</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">工程</span>M9 第二期</td><td><span class="cell-label" aria-hidden="true">文件說到哪裡</span>列入賽事相關法規</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">工程</span>Gympie Road</td><td><span class="cell-label" aria-hidden="true">文件說到哪裡</span>規劃目標包括支援奧運與帕運</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">工程</span>Pine River 新橋</td><td><span class="cell-label" aria-hidden="true">文件說到哪裡</span>州府提出賽前完工所需的經費條件，後續撥款延後</td></tr></tbody></table>
+<p>截至研究日，三者都還沒有能核實的賽前通車日期。安排觀賽行程時，先別把它們算進去。</p>
+<h3>去 Belmont 看比賽，車能開到哪裡？</h3>
+<p>假設你打算先到 Chandler，再轉車去 Belmont。把地圖放大到 Tilley Road。平常可以開過的路，賽時可能正是讓觀眾下車轉乘的地方。</p>
+<p><a href="../roads-map.html#venues">打開場館地圖，找 Chandler 與 Belmont</a></p>
+<h3>下次回來，記下兩趟車程</h3>
+<p>匝道開放後，原先得繞路的人還要繞嗎？舊橋整修完成後，下班回家的人能早一點到嗎？要追蹤這些變化，可以先從下面幾趟路開始。</p>
+<table class="report-table" data-table="c9-4"><thead><tr><th scope="col">走廊</th><th scope="col">目前能確認的進展</th><th scope="col">賽後值得追蹤的一趟路</th></tr></thead><tbody>
 <tr><td><span class="cell-label" aria-hidden="true">走廊</span>北</td><td><span class="cell-label" aria-hidden="true">目前能確認的進展</span>Gympie Road 有賽事任務，Dohles Rocks Road 一帶的新增匝道列為後續工程</td><td><span class="cell-label" aria-hidden="true">賽後值得追蹤的一趟路</span>從北邊住宅區到北區上班，下交流道還要排多久？</td></tr>
 <tr><td><span class="cell-label" aria-hidden="true">走廊</span>南</td><td><span class="cell-label" aria-hidden="true">目前能確認的進展</span>Coomera 第二期列入賽事附表，施工經費待協商</td><td><span class="cell-label" aria-hidden="true">賽後值得追蹤的一趟路</span>從 Logan 往南區上班，尖峰車程穩定了嗎？</td></tr>
 <tr><td><span class="cell-label" aria-hidden="true">走廊</span>西</td><td><span class="cell-label" aria-hidden="true">目前能確認的進展</span>新橋北向已開放，南向仍整修</td><td><span class="cell-label" aria-hidden="true">賽後值得追蹤的一趟路</span>同一戶人家，早上過河和晚上回家各花多久？</td></tr>
 <tr><td><span class="cell-label" aria-hidden="true">走廊</span>東</td><td><span class="cell-label" aria-hidden="true">目前能確認的進展</span>港方指出匝道交織問題，平交道有施工規劃</td><td><span class="cell-label" aria-hidden="true">賽後值得追蹤的一趟路</span>去機場接人或進港送貨，需要多留多少緩衝時間？</td></tr>
-<tr><td><span class="cell-label" aria-hidden="true">走廊</span>跨區</td><td><span class="cell-label" aria-hidden="true">目前能確認的進展</span>已有東西向高速公路，其他走廊仍預留</td><td><span class="cell-label" aria-hidden="true">賽後值得追蹤的一趟路</span>從 Springfield 到 Logan，收費道路和替代路線各花多少時間與費用？</td></tr>
-</tbody></table>
-<p>西區最適合先做通車前後的追蹤，因為已經知道哪個方向改走新橋。南北兩側則提醒我們，評估道路時若把終點一律設在市中心，就看不到以北區或南區為終點的通勤需求。</p>
-<p>等到賽事結束，再回到 Jindalee。早上出門能準時到，晚上回家也不用為了過橋多留一段時間，這才是居民每天感受得到的改變。</p>
+<tr><td><span class="cell-label" aria-hidden="true">走廊</span>跨區</td><td><span class="cell-label" aria-hidden="true">目前能確認的進展</span>已有東西向高速公路，其他走廊仍預留</td><td><span class="cell-label" aria-hidden="true">賽後值得追蹤的一趟路</span>從 Springfield 到 Logan，收費道路和替代路線各花多少時間與費用？</td></tr></tbody></table>
+<p>最後回到 Jindalee。1964 年，這裡的人多了一座能過河的橋。六十多年後，站在同一段河岸，我們想知道的問題已經細到早晚兩個方向。</p>
+<p>如果你每天都走這段路，現在就能記下兩個時間。早上從家裡到 Kenmore 花多久？傍晚從同一個地方出發，幾點回到家？</p>
+<p>等南向舊橋整修完成，挑幾個相同的平日，在同一時間出發，再把這段路走一遍。翻回今天的紀錄，看看傍晚過了河，能不能早一點到家。</p>
+<details class="chapter-notes"><summary>補充說明與來源</summary>
+<details><summary>六組場館，平常如何抵達、賽時怎麼轉乘？</summary>
+<p>先看球場當天開不開放停車。以 Tennyson 的昆士蘭網球中心為例，平常去打球可以免費停車，遇到大型活動，場內停車場就不開放。若要改搭接駁車，查路線時要把目的地設在轉乘點。</p>
+<p>下表依場館日常指引和 GIICA 於 2025 年 3 月提出的交通評估整理。接駁點是當時的規劃構想，2032 年的班次、觀眾車位與停車費仍待確認。</p>
+<p>截至 2026 年 12 月 14 日，本文查閱的六區資料仍無法確認賽時接駁班次、票價或觀眾停車費。</p>
+<table class="report-table" data-table="access"><thead><tr><th scope="col">場館區</th><th scope="col">出發前先查哪裡？</th><th scope="col">2025 年評估的賽時交通構想</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Victoria Park</td><td><span class="cell-label" aria-hidden="true">出發前先查哪裡？</span>從 Exhibition 站步行到主場館</td><td><span class="cell-label" aria-hidden="true">2025 年評估的賽時交通構想</span>評估提出新步道銜接車站和 Brisbane Metro。觀眾停車待確認。</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Chandler／Belmont</td><td><span class="cell-label" aria-hidden="true">出發前先查哪裡？</span>Chandler 園區可從 Tilley Road 或 Old Cleveland Road 進入，設有停車位。</td><td><span class="cell-label" aria-hidden="true">2025 年評估的賽時交通構想</span>評估指出 Tilley Road 車流與 Old Cleveland Road 接駁車需要協調。Belmont 平日正門是 Old Cleveland Road 上的 Memorial Gate，賽時入口待確認。</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Birkdale</td><td><span class="cell-label" aria-hidden="true">出發前先查哪裡？</span>先看 Birkdale 火車站和 Carindale 轉運站</td><td><span class="cell-label" aria-hidden="true">2025 年評估的賽時交通構想</span>評估提出在 Birkdale 站停車轉乘，並利用 Carindale 轉運。車位與班次待確認。</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Tennyson</td><td><span class="cell-label" aria-hidden="true">出發前先查哪裡？</span>網球中心一年中大部分時間都可從 King Arthur Terrace 進場免費停車，大型活動期間停車場不開放。</td><td><span class="cell-label" aria-hidden="true">2025 年評估的賽時交通構想</span>評估提出從 Corinda 站和 Rocklea 停車轉乘點接駁，並改善 Yeerongpilly 站到球場的通行能力。</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Logan Central</td><td><span class="cell-label" aria-hidden="true">出發前先查哪裡？</span>從 Woodridge 站前往室內運動中心</td><td><span class="cell-label" aria-hidden="true">2025 年評估的賽時交通構想</span>評估提出增加車站可容納的旅客人數，並從 Browns Plains、Daisy Hill 停車轉乘，另以 Darra 站為轉運點。</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Petrie</td><td><span class="cell-label" aria-hidden="true">出發前先查哪裡？</span>從 Petrie 站前往室內運動中心</td><td><span class="cell-label" aria-hidden="true">2025 年評估的賽時交通構想</span>評估提出安排接駁車，方便旅客在車站停車後轉乘。場館旁能否停車仍待確認。</td></tr></tbody></table>
+<p>Chandler 和 Petrie 的車位數，能告訴我們什麼？2024 年評估記載，Chandler 園區當時有三座停車場，共 1,100 格。Petrie 室內運動中心則預計設置超過 300 格（GIICA 場館頁未標日期）。兩份資料都沒有說明賽時會開放幾格給觀眾。</p>
+<p>施工也會改變平日的選擇。Logan 市府公告，靠近 Jacaranda Avenue 與 Democracy Way 新館用地的 PCYC 門前小停車場，自 2026 年 1 月 30 日起停止對外開放。Victoria Park 的 2026 年 11 月公告則列出 Bowen Bridge Road 與 Gregory Terrace 附近的人行道小型工程。</p>
+<p>Birkdale 的進度要看工程表上的階段。Redland 市府在 2025–26 年度把園區北側道路和東側停車場列為設計項目。開車前往的觀眾還得等開放日期和收費公告。</p>
+<p>Logan 的規劃則能看出平日怎麼到球場。2024 年 9 月的商業論證估計，從 Woodridge 站步行到新館約 750 公尺。車輛規劃從 Jacaranda Avenue 進出，南側新停車場加上 Democracy Way 既有車位，合計規劃 252 格供社區使用。</p>
+<p>通行費和停車費分開算。假設開小客車去 Chandler，去程和回程各經過一次 Gateway 橋的 Murarrie 收費點，按 2026 年 7 月費率合計 12.04 澳元。若行程沒經過該站，就不用付這筆錢。這個例子未計其他收費點、停車或接駁費。</p>
+<p><a href="https://giica.au/uploads/documents/100%20Day%20Review%20Report%20-%208%20March%202025%20APPROVED.pdf">GIICA 百日評估</a> · <a href="https://sleemansports.com.au/plan-your-visit/getting-here">Chandler 交通指引</a> · <a href="https://www.queenslandtenniscentre.com.au/about/faqs/">網球中心常見問題</a> · <a href="https://qldrifle.com/war-memorial/">Belmont 正門</a> · <a href="https://q2032-public-assets.s3.ap-southeast-2.amazonaws.com/documents/chandler-sports-precinct-pvr-summary_16052024.pdf#page=4">Chandler 2024 評估</a> · <a href="https://giica.au/venues/moreton-bay-indoor-sports-centre">Petrie 場館計畫</a> · <a href="https://www.logan.qld.gov.au/community/community-services-and-support/sport-and-recreation/planning/logan-indoor-sports-centre">Logan 市府施工問答</a> · <a href="https://www.redland.qld.gov.au/files/assets/public/v/2/about-council/documents/strategy-planning-and-policy/council-plans-and-financial-information/annual-capital-works-program/documents/2025_2026_annual_capital_works_program.pdf#page=15">Redland 年度工程表</a> · <a href="https://giica.au/uploads/documents/20261015_VP_Construction%20Notice_November%202026.pdf#page=2">Victoria Park 施工公告</a> · <a href="https://q2032-public-assets.s3.ap-southeast-2.amazonaws.com/documents/chandler-sports-precinct-pvr-summary_16052024.pdf#page=7">Chandler 轉運方案 §2.6</a> · <a href="https://web.archive.org/web/20250430041023id_/https://cdn.giica.au/documents/Logan%20Indoor%20Sports%20Centre%20Public%20Facing%20DBC%20Summary-1.pdf#page=8">Logan 商業論證 §§2.5–2.6</a>｜C-108、C-134、C-135、C-136、C-137、C-138、C-139、C-140、C-141、C-142 至 C-151</p>
+</details>
+<details><summary>場館旁的測站離入口多遠？</summary>
+<p>去 Chandler 看比賽，附近 Old Cleveland Road 的測站平均每天有 55,535 輛次經過。往東看 Birkdale，激流中心附近的測站約有 15,748 輛次。這些數字包含週末，能幫你認識周邊道路平常的使用量，無法預測散場時要排多久。</p>
+<p>2024 年的園區評估提出，賽時封閉 Tilley Road 部分路段，設臨時轉運站。方案裡另有一座永久轉運站，位置在 Old Cleveland Road 與 Ring Road 交會處。對住在附近的人來說，賽後值得再去看的是後面這一站。</p>
+<table class="report-table" data-table="c9-1"><thead><tr><th scope="col">場館區</th><th scope="col">最近的樣本測站</th><th scope="col">直線約距</th><th scope="col">2025 年雙向日均輛次</th></tr></thead><tbody>
+<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Victoria Park・布里斯本體育場、國家水上中心</td><td><span class="cell-label" aria-hidden="true">最近的樣本測站</span>Pacific Motorway（136070）</td><td><span class="cell-label" aria-hidden="true">直線約距</span>1.7 公里</td><td><span class="cell-label" aria-hidden="true">2025 年雙向日均輛次</span>104,698</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Chandler / Belmont・Chandler 運動園區、Belmont 射擊中心</td><td><span class="cell-label" aria-hidden="true">最近的樣本測站</span>Old Cleveland Rd（135769）</td><td><span class="cell-label" aria-hidden="true">直線約距</span>1.6 公里</td><td><span class="cell-label" aria-hidden="true">2025 年雙向日均輛次</span>55,535</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Birkdale・Redland 激流中心</td><td><span class="cell-label" aria-hidden="true">最近的樣本測站</span>Birkdale Rd（131679）</td><td><span class="cell-label" aria-hidden="true">直線約距</span>1.0 公里</td><td><span class="cell-label" aria-hidden="true">2025 年雙向日均輛次</span>15,748</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Tennyson・昆士蘭網球中心</td><td><span class="cell-label" aria-hidden="true">最近的樣本測站</span>Ipswich Motorway（140043）</td><td><span class="cell-label" aria-hidden="true">直線約距</span>3.7 公里</td><td><span class="cell-label" aria-hidden="true">2025 年雙向日均輛次</span>54,280</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Logan Central・Logan 室內運動中心</td><td><span class="cell-label" aria-hidden="true">最近的樣本測站</span>Springwood Connection Rd（136224）</td><td><span class="cell-label" aria-hidden="true">直線約距</span>0.4 公里</td><td><span class="cell-label" aria-hidden="true">2025 年雙向日均輛次</span>23,115</td></tr>
+<tr><td><span class="cell-label" aria-hidden="true">場館區</span>Petrie・Moreton Bay 室內運動中心</td><td><span class="cell-label" aria-hidden="true">最近的樣本測站</span>Redcliffe Rd（135987）</td><td><span class="cell-label" aria-hidden="true">直線約距</span>0.2 公里</td><td><span class="cell-label" aria-hidden="true">2025 年雙向日均輛次</span>32,198</td></tr></tbody></table>
+<p>以 Tennyson 的昆士蘭網球中心為例，最近的樣本測站仍在約 3.7 公里外的 Ipswich Motorway。不能把高速公路車流當成場館門口的車流。同樣地，Gympie Road 規劃延伸到主場館所在的 Herston，官方明列支援賽事，但尚不能據此判定觀眾能沿這條路直接開到場館停車。</p>
+<p>沿用大眾運輸篇第 5 章的場館區示意點，選取五個研究行政區內的六組，未納入黃金海岸一組和陽光海岸兩組。每組從 289 個測站按直線距離取最近一站。更換入口或增加測站可能改變結果。</p>
+<p><a href="../roads-map.html#venues">場館地圖</a> · <a href="https://giica.au/venues">GIICA 場館名錄</a> · <a href="data/brisbane-roads/games.md">配對紀錄</a>｜C-098、C-127、C-128、C-129、C-130、C-131、C-132、C-133</p>
+</details>
 <details><summary>哪些結論仍待驗證？</summary>
 <p>上述追蹤順序依目前查到的工程進度而定。缺少相同起訖、方向、時段和可比期間的前後車程，本文不比較哪項工程最省時或投資效益最高。未查到賽事任務的路段仍可能服務觀眾，沒有公布開放日期也無法據此認定延誤。</p>
-<p>研究推論｜<a href="data/brisbane-roads/synthesis.md">綜合核對</a>｜C-070、C-072、C-073、C-081、C-093、C-094、C-097、C-098、C-100、C-102、C-117、C-118、C-119、C-152、C-153</p></details></section></main><script src="../../../scripts/site.js"></script><script>
+<p>研究推論｜<a href="data/brisbane-roads/synthesis.md">綜合核對</a>｜C-070、C-072、C-073、C-081、C-093、C-094、C-097、C-098、C-100、C-102、C-118、C-119、C-152、C-153</p>
+</details>
+</details></section></main>
+
+<script src="../../../scripts/report-core.js"></script>
+<script>
+(() => {
+  const charts = ReportCore.createCharts(value => value, () => true);
+  const figures = {"population": {"title": "三地人口相較 2020 年的累計增幅（%）", "type": "line", "suffix": "%", "data": {"categories": ["2020", "2021", "2022", "2023", "2024", "2025"], "series": [{"label": "Ipswich", "colorVar": "--chart-1", "data": [0.0, 2.9, 6.7, 10.4, 14.3, 18.3]}, {"label": "Logan", "colorVar": "--chart-2", "data": [0.0, 2.0, 5.4, 9.7, 13.9, 17.4]}, {"label": "Brisbane", "colorVar": "--chart-3", "data": [0.0, -0.0, 1.5, 4.6, 7.1, 8.8]}]}}, "north": {"title": "北邊兩個測站的雙向日均車流（輛次）", "type": "line", "suffix": "", "data": {"categories": ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], "series": [{"label": "Pine River Bridge", "colorVar": "--chart-1", "data": [146085, 148150, 152332, 155901, 158844, 141525, 161129, 161338, 165884, 167645, 179550]}, {"label": "Bruce Highway", "colorVar": "--chart-2", "data": [146347, 153808, 154048, 155597, 161790, 149029, 152863, 161086, 165113, 167648, 168230]}]}}, "cross": {"title": "跨區幹道的雙向日均車流（輛次）", "type": "line", "suffix": "", "data": {"categories": ["2022", "2023", "2024", "2025"], "series": [{"label": "Ipswich Motorway", "colorVar": "--chart-1", "data": [117415, 120642, 126185, 127738]}, {"label": "Gateway Motorway 北段", "colorVar": "--chart-2", "data": [104194, 110872, 112362, 113355]}]}}};
+  Object.entries(figures).forEach(([id, chart]) => {
+    document.getElementById('plot-' + id).appendChild(charts.build(chart));
+  });
+  charts.draw(true);
+})();
+</script>
+<script src="../../../scripts/site.js"></script><script>
 let folded = [];
 window.addEventListener('beforeprint', () => {
   folded = [...document.querySelectorAll('details:not([open])')];
